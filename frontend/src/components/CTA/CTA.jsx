@@ -4,7 +4,7 @@ function CTA() {
   return (
     <section className="cta-section">
       <div className="cta-container">
-        <span className="cta-tag">Get Started Tpday</span>
+        <span className="cta-tag">Get Started Today</span>
         <h2>
           Your Next Opportunity Starts
           <span> With a Great Resume.</span>

@@ -15,7 +15,7 @@ function Navbar() {
         <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
           <a href="#home">Home</a>
           <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
+          <a href="#how-it-works">How It Works</a>
         </div>
         <div className={`navbar-actions ${menuOpen ? "active":""}`}>
           <button className="login-button">Login</button>

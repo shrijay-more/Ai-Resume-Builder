@@ -1,23 +1,17 @@
-import Navbar from "./components/Navbar/Navbar.jsx"
-import Hero from "./components/Hero/Hero.jsx"
-import ResumeShowcase from "./components/ResumeShowcase/ResumeShowcase.jsx"
-import Features from "./components/Features/Features.jsx"
-import HowitWorks from "./components/HowItWorks/HowitWorks.jsx"
-import CTA from "./components/CTA/CTA.jsx"
-import Footer from "./components/Footer/Footer.jsx"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home/Home.jsx";
+import Login from "./pages/Login/Login.jsx";
+import Register from "./pages/Register/Register.jsx";
 function App() {
-
   return (
-    <div>
-      <Navbar/>
-      <Hero/>
-      <ResumeShowcase/>
-      <Features/>
-      <HowitWorks/>
-      <CTA/>
-      <Footer/>
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/register" element={<Register/>}/>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

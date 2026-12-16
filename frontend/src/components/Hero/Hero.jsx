@@ -1,0 +1,67 @@
+
+import "./Hero.css";
+
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="hero-container">
+
+        {/* Left side: Hero content */}
+        <div className="hero-content">
+          <span className="hero-tag">
+            AI-Powered Resume Builder
+          </span>
+
+          <h1>
+            Build a Resume That
+            <span> Gets You Noticed.</span>
+          </h1>
+
+          <p className="hero-description">
+            Create professional, ATS-friendly resumes with the power of AI.
+            Showcase your skills, highlight your achievements, and take the
+            next step in your career.
+          </p>
+
+          <div className="hero-buttons">
+            <button className="hero-primary-btn">
+              Build My Resume
+            </button>
+
+            <button className="hero-secondary-btn">
+              Explore Features
+            </button>
+          </div>
+        </div>
+
+        {/* Right side: Resume preview and AI card */}
+        <div className="hero-visual">
+          <img
+            src="/resume-preview.jpg"
+            alt="ResumeCraft professional resume preview"
+            className="resume-image"
+          />
+
+          <div className="ai-suggestion-card">
+            <div className="ai-card-header">
+              <span>✦</span>
+              <h3>AI Professional Summary</h3>
+            </div>
+
+            <p>
+              Create a professional summary tailored to your skills,
+              experience and career goals.
+            </p>
+
+            <span className="ai-card-label">
+              Powered by Gemini AI
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+export default Hero;

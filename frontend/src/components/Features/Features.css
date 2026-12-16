@@ -1,0 +1,129 @@
+
+.features-section {
+  width: 100%;
+  padding: 90px 60px;
+  background-color: #f8fafc;
+}
+
+.features-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Section Heading */
+.features-heading {
+  max-width: 750px;
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.features-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.features-heading h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  color: #172033;
+  margin: 20px 0;
+  font-weight: 800;
+}
+
+.features-heading h2 span {
+  color: #16a34a;
+}
+
+.features-heading p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+/* Feature Cards Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Individual Feature Card */
+.feature-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* Feature Icon */
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 12px;
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+/* Feature Title */
+.feature-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+  color: #172033;
+}
+
+/* Feature Description */
+.feature-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 900px) {
+  .features-section {
+    padding: 70px 35px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .features-section {
+    padding: 55px 20px;
+  }
+
+  .features-heading h2 {
+    font-size: 30px;
+  }
+
+  .features-heading p {
+    font-size: 14px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 25px;
+  }
+}

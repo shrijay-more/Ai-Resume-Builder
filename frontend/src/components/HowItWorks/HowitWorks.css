@@ -1,0 +1,134 @@
+.how-it-works {
+  width: 100%;
+  padding: 90px 60px;
+  background-color: #ffffff;
+}
+
+.how-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.how-heading {
+  max-width: 750px;
+  text-align: center;
+  margin: 0 auto 65px;
+}
+
+.how-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.how-heading h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  color: #172033;
+  margin: 20px 0;
+  font-weight: 800;
+}
+
+.how-heading h2 span {
+  color: #16a34a;
+}
+
+.how-heading p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.step-card {
+  position: relative;
+  text-align: center;
+  padding: 35px 25px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.step-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 16px;
+  font-size: 30px;
+}
+
+.step-number {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #16a34a;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-size: 20px;
+  color: #172033;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+@media(max-width:900px){
+  .how-it-works{
+    padding: 70px 35px;
+  }
+
+  .steps-container{
+    gap: 20px;
+  }
+
+  .step-card{
+    padding: 30px 18px;
+  }
+}
+
+@media(max-width:600px){
+  .how-it-works{
+    padding: 55px 20px;
+  }
+  .how-heading h2{
+    font-size: 30px;
+  }
+  .how-heading p{
+    font-size: 14px;
+  }
+
+  .steps-container{
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .step-card{
+    padding: 30px 22px;
+  }
+}

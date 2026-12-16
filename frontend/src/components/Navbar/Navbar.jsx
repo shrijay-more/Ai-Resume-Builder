@@ -13,7 +13,7 @@ function Navbar() {
           ☰
         </button>
         <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
-          <a href="/">Home</a>
+          <a href="#home">Home</a>
           <a href="#features">Features</a>
           <a href="#how-it-works">How it works</a>
         </div>

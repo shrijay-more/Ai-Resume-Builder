@@ -11,3 +11,12 @@ body {
   background-color: #f8fafc;
   color: #172033;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+#features,
+#how-it-works {
+  scroll-margin-top: 90px;
+}

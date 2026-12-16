@@ -47,7 +47,7 @@ const features = [
 function Features() {
   return (
     <>
-      <section className="features-section">
+      <section className="features-section" id="features">
         <div className="features-container">
           <div className="features-heading">
             <span className="features-tag">Powerful features</span>

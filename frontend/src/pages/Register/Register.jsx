@@ -1,8 +1,122 @@
+import { useState } from "react";
 import "./Register.css";
+
 function Register() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   return (
-    <div>
-      <h1>Register Page</h1>
+    <div className="register-page">
+
+      <div className="register-container">
+
+        <div className="register-header">
+          <h2>ResumeCraft</h2>
+          <h1>Create Your Account</h1>
+          <p>Start building professional resumes that stand out.</p>
+        </div>
+
+        <form className="register-form">
+
+          <div className="form-group">
+            <label htmlFor="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="registerEmail">Email Address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="registerPassword">Password</label>
+
+            <div className="password-input">
+              <input
+                type={showPassword ? "text" : "password"}
+                id="registerPassword"
+                name="password"
+                placeholder="Create a password"
+                required
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="confirmPassword">Confirm Password</label>
+
+            <div className="password-input">
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setShowConfirmPassword(!showConfirmPassword)
+                }
+              >
+                {showConfirmPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" className="register-submit-btn">
+            Create Account
+          </button>
+
+          <div className="register-divider">
+            <span>OR</span>
+          </div>
+
+          <button type="button" className="google-register-btn">
+            <span>G</span>
+            Continue with Google
+          </button>
+
+        </form>
+
+        <p className="login-link">
+          Already have an account? <a href="/login">Login</a>
+        </p>
+
+      </div>
+
+      {/* Right side - Promotional panel */}
+      <div className="register-banner">
+
+        <h1>Build Your Future, One Resume at a Time.</h1>
+
+        <p>
+          Create, customise and manage your professional resumes
+          with tools designed to help you move forward in your career.
+        </p>
+
+      </div>
+
     </div>
   );
 }

@@ -1,0 +1,264 @@
+.register-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #ffffff;
+}
+
+
+.register-container {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 45px 45px;
+}
+
+.register-header {
+  margin-bottom: 28px;
+}
+
+.register-header h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #16a34a;
+  margin-bottom: 25px;
+}
+
+.register-header h1 {
+  font-size: 29px;
+  font-weight: 800;
+  color: #172033;
+  margin-bottom: 10px;
+}
+
+.register-header p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.register-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.register-form .form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.register-form .form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #172033;
+  background-color: #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register-form .form-group input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.register-form .form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.register-form .password-input {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.register-form .password-input input {
+  padding-right: 65px;
+}
+
+.register-form .password-input button {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+.register-submit-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 5px;
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.register-submit-btn:hover {
+  background-color: #15803d;
+  transform: translateY(-2px);
+}
+
+
+.register-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.register-divider::before,
+.register-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #e2e8f0;
+}
+
+
+.google-register-btn {
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.google-register-btn:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.google-register-btn span {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4285f4;
+}
+
+
+.login-link {
+  margin-top: 23px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.login-link a {
+  text-decoration: none;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  color: #15803d;
+}
+
+/* Right side - Promotional panel */
+.register-banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px;
+  background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+}
+
+.register-banner h1 {
+  max-width: 480px;
+  font-size: 44px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #14532d;
+  margin-bottom: 22px;
+}
+
+.register-banner p {
+  max-width: 450px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+
+@media (max-width: 900px) {
+  .register-container {
+    padding: 40px 30px;
+  }
+
+  .register-banner {
+    padding: 40px;
+  }
+
+  .register-banner h1 {
+    font-size: 35px;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .register-container {
+    max-width: 500px;
+    padding: 45px 25px;
+  }
+
+  .register-banner {
+    min-height: 250px;
+    padding: 40px 25px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .register-banner h1 {
+    font-size: 30px;
+  }
+
+  .register-banner p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .register-container {
+    padding: 35px 20px;
+  }
+
+  .register-header h1 {
+    font-size: 25px;
+  }
+
+  .register-banner h1 {
+    font-size: 26px;
+  }
+}

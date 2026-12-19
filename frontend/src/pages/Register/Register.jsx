@@ -1,23 +1,68 @@
 import { useState } from "react";
 import "./Register.css";
+import API from "../../services/api.js";
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+
+    // check password confirmation
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Password must contain at least 8 characters.");
+    }
+
+    try {
+      setLoading(true);
+      const response = await API.post("/auth/register", {
+        fullName,
+        email,
+        password,
+      });
+
+      setMessage(response?.data?.message || "Registration Successful");
+      setFullName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          "Registration failed. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="register-page">
-
       <div className="register-container">
-
         <div className="register-header">
           <h2>ResumeCraft</h2>
           <h1>Create Your Account</h1>
           <p>Start building professional resumes that stand out.</p>
         </div>
 
-        <form className="register-form">
-
+        <form className="register-form" onSubmit={handleRegister}>
           <div className="form-group">
             <label htmlFor="fullName">Full Name</label>
             <input
@@ -25,6 +70,8 @@ function Register() {
               id="fullName"
               name="fullName"
               placeholder="Enter your full name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
               required
             />
           </div>
@@ -36,19 +83,22 @@ function Register() {
               id="registerEmail"
               name="email"
               placeholder="Enter your email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
 
           <div className="form-group">
             <label htmlFor="registerPassword">Password</label>
-
             <div className="password-input">
               <input
                 type={showPassword ? "text" : "password"}
                 id="registerPassword"
                 name="password"
                 placeholder="Create a password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
 
@@ -70,22 +120,29 @@ function Register() {
                 id="confirmPassword"
                 name="confirmPassword"
                 placeholder="Confirm your password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 required
               />
 
               <button
                 type="button"
-                onClick={() =>
-                  setShowConfirmPassword(!showConfirmPassword)
-                }
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? "Hide" : "Show"}
               </button>
             </div>
           </div>
 
-          <button type="submit" className="register-submit-btn">
-            Create Account
+          {error && <p className="form-error">{error}</p>}
+          {message && <p className="form-success">{message}</p>}
+
+          <button
+            type="submit"
+            className="register-submit-btn"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
 
           <div className="register-divider">
@@ -96,27 +153,22 @@ function Register() {
             <span>G</span>
             Continue with Google
           </button>
-
         </form>
 
         <p className="login-link">
           Already have an account? <a href="/login">Login</a>
         </p>
-
       </div>
 
       {/* Right side - Promotional panel */}
       <div className="register-banner">
-
         <h1>Build Your Future, One Resume at a Time.</h1>
 
         <p>
-          Create, customise and manage your professional resumes
-          with tools designed to help you move forward in your career.
+          Create, customise and manage your professional resumes with tools
+          designed to help you move forward in your career.
         </p>
-
       </div>
-
     </div>
   );
 }

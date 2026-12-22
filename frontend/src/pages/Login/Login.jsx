@@ -30,6 +30,7 @@ function Login() {
 
       // Redirect after successful login
       navigate("/dashboard")
+      
     }catch(error){
       setError(error.response?.data?.message || "Login failed. Please check your credentials")
     }finally{
@@ -102,7 +103,6 @@ function Login() {
           disabled={loading}>
             {loading ? "Loggin in..." :"Login"}
           </button>
-
           <div className="login-divider">
             <span>OR</span>
           </div>

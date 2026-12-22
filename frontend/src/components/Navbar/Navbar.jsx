@@ -34,7 +34,7 @@ function Navbar() {
         <div className={`navbar-actions ${menuOpen ? "active" : ""}`}>
           {isAuthenticated ? (
             <button
-              className="dashboard-btn"
+              className="dashboard-button"
               onClick={() => navigate("/dashboard")}
             >
               Dashoboard

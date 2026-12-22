@@ -1,6 +1,10 @@
 import "./CTA.css";
 import { useNavigate } from "react-router-dom";
+import useAuth from "../../context/useAuth";
+
 function CTA() {
+  const {isAuthenticated} = useAuth();
+
   const navigate = useNavigate();
 
   return (
@@ -15,7 +19,7 @@ function CTA() {
           Create a professional resume that showcases your skills and helps you
           take the next step in your career.
         </p>
-        <button className="cta-button" onClick={() => navigate("/register")}>
+        <button className="cta-button" onClick={() => navigate(isAuthenticated? "/dashboard":"/register")}>
           Build My Resume 
           <span>→</span>
         </button>

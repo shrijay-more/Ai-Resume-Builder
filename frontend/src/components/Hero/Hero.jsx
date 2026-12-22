@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import "./Hero.css";
+import useAuth from "../../context/useAuth";
 
 function Hero() {
   const navigate = useNavigate();
+  const {isAuthenticated} = useAuth()
 
   const handleExploreFeatures = () => {
     const featuresSection = document.getElementById("features");
@@ -34,7 +36,7 @@ function Hero() {
           <div className="hero-buttons">
             <button
               className="hero-primary-btn"
-              onClick={() => navigate("/register")}
+              onClick={() => navigate(isAuthenticated ? "/dashboard":"/register")}
             >
               Build My Resume
             </button>

@@ -5,6 +5,8 @@ import ForgotPassword from "./pages/ForgotPassword/ForgotPassword.jsx";
 import Register from "./pages/Register/Register.jsx";
 import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import Dashboard from "./pages/Dashboard/Dashboard.jsx";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 
 function App() {
   return (
@@ -16,6 +18,11 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password/:token" element={<ResetPassword />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+          </Route>
+          
         </Routes>
       </AuthProvider>
     </BrowserRouter>

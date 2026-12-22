@@ -1,6 +1,8 @@
 import "./CTA.css";
-
+import { useNavigate } from "react-router-dom";
 function CTA() {
+  const navigate = useNavigate();
+
   return (
     <section className="cta-section">
       <div className="cta-container">
@@ -13,8 +15,8 @@ function CTA() {
           Create a professional resume that showcases your skills and helps you
           take the next step in your career.
         </p>
-        <button className="cta-button">
-          Build My Resume
+        <button className="cta-button" onClick={() => navigate("/register")}>
+          Build My Resume 
           <span>→</span>
         </button>
         <div className="cta-note">

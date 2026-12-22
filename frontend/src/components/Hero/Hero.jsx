@@ -1,16 +1,24 @@
-
+import { useNavigate } from "react-router-dom";
 import "./Hero.css";
 
 function Hero() {
+  const navigate = useNavigate();
+
+  const handleExploreFeatures = () => {
+    const featuresSection = document.getElementById("features");
+
+    if (featuresSection) {
+      featuresSection.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  };
   return (
     <section className="hero" id="home">
       <div className="hero-container">
-
         {/* Left side: Hero content */}
         <div className="hero-content">
-          <span className="hero-tag">
-            AI-Powered Resume Builder
-          </span>
+          <span className="hero-tag">AI-Powered Resume Builder</span>
 
           <h1>
             Build a Resume That
@@ -19,16 +27,22 @@ function Hero() {
 
           <p className="hero-description">
             Create professional, ATS-friendly resumes with the power of AI.
-            Showcase your skills, highlight your achievements, and take the
-            next step in your career.
+            Showcase your skills, highlight your achievements, and take the next
+            step in your career.
           </p>
 
           <div className="hero-buttons">
-            <button className="hero-primary-btn">
+            <button
+              className="hero-primary-btn"
+              onClick={() => navigate("/register")}
+            >
               Build My Resume
             </button>
 
-            <button className="hero-secondary-btn">
+            <button
+              className="hero-secondary-btn"
+              onClick={handleExploreFeatures}
+            >
               Explore Features
             </button>
           </div>
@@ -49,16 +63,13 @@ function Hero() {
             </div>
 
             <p>
-              Create a professional summary tailored to your skills,
-              experience and career goals.
+              Create a professional summary tailored to your skills, experience
+              and career goals.
             </p>
 
-            <span className="ai-card-label">
-              Powered by Gemini AI
-            </span>
+            <span className="ai-card-label">Powered by Gemini AI</span>
           </div>
         </div>
-
       </div>
     </section>
   );

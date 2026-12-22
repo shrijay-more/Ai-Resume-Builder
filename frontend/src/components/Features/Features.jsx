@@ -46,31 +46,29 @@ const features = [
 
 function Features() {
   return (
-    <>
-      <section className="features-section" id="features">
-        <div className="features-container">
-          <div className="features-heading">
-            <span className="features-tag">Powerful features</span>
-            <h2>
-              Everything You Need to Build a<span> Better Resume.</span>
-            </h2>
-            <p>
-              Powerful tools to help you create, manage and improve your resume
-              with confidence.
-            </p>
-          </div>
-          <div className="feature-grid">
-            {features.map((feature) => (
-              <div className="feature-card" key={feature.id}>
-                <div className="feature-icon">{feature.icon}</div>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-              </div>
-            ))}
-          </div>
+    <section className="features-section" id="features">
+      <div className="features-container">
+        <div className="features-heading">
+          <span className="features-tag">Powerful features</span>
+          <h2>
+            Everything You Need to Build a<span> Better Resume.</span>
+          </h2>
+          <p>
+            Powerful tools to help you create, manage and improve your resume
+            with confidence.
+          </p>
         </div>
-      </section>
-    </>
+        <div className="feature-grid">
+          {features.map((feature) => (
+            <div className="feature-card" key={feature.id}>
+              <div className="feature-icon">{feature.icon}</div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

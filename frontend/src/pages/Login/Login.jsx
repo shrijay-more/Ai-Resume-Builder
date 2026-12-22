@@ -1,9 +1,41 @@
 import "./Login.css";
-import { useState } from "react";
+import API from "../../services/api.js"
+import {useNavigate, Link} from "react-router-dom"
+import useAuth from "../../context/useAuth.js";
+import {useState } from "react";
 
 function Login() {
+  const {login} = useAuth()
+  const [remeberMe, setRememberMe] = useState(false)
+  const navigate = useNavigate()
   const [showPassword, setShowPassword] = useState(false);
+  const [email,setEmail] = useState("")
+  const [password , setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState("")
 
+  const handleLogin = async(e) =>{
+    e.preventDefault()
+    setError("")
+    try{
+      setLoading(true)
+      const response = await API.post("/auth/login",{
+        email,
+        password
+      })
+      const {token, user} = response.data
+
+      // update authentication context
+      login(token,user,remeberMe)
+
+      // Redirect after successful login
+      navigate("/dashboard")
+    }catch(error){
+      setError(error.response?.data?.message || "Login failed. Please check your credentials")
+    }finally{
+      setLoading(false)
+    }
+  }
   return (
     <div className="login-page">
       {/*Left side - login form*/}
@@ -12,7 +44,7 @@ function Login() {
           <h2>ResumeCraft</h2>
           <p>Welcome back! Please login to your account</p>
         </div>
-        <form className="login-form">
+        <form className="login-form" onSubmit={handleLogin}>
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -20,6 +52,8 @@ function Login() {
               id="email"
               name="email"
               placeholder="Enter your email address"
+              value={email}
+              onChange={(e)=> setEmail(e.target.value)}
               required
             />
           </div>
@@ -35,6 +69,8 @@ function Login() {
                 id="password"
                 name="password"
                 placeholder="Enter your password"
+                value={password}
+                onChange={(e)=> setPassword(e.target.value)}
                 required
               />
               <button
@@ -48,14 +84,25 @@ function Login() {
 
           <div className="login-options">
             <label className="remember-me">
-              <input type="checkbox" name="rememberMe"/>
+              <input 
+              type="checkbox" 
+              name="rememberMe"
+              checked={remeberMe}
+              onChange={(e)=> setRememberMe(e.target.checked)}
+              />
                 Remember Me
             </label>
           </div>
 
-          <button type="submit" className="login-submit-btn">
-            Login
+          {error && <p className="form-error">{error}</p>}
+
+          <button 
+          type="submit" 
+          className="login-submit-btn"
+          disabled={loading}>
+            {loading ? "Loggin in..." :"Login"}
           </button>
+
           <div className="login-divider">
             <span>OR</span>
           </div>
@@ -65,7 +112,7 @@ function Login() {
           </button>
         </form>
         <p className="register-link">
-          Don't have an account? <a href="/register">Create Account</a>
+          Don't have an account? <Link to="/register">Create Account</Link>
         </p>
       </div>
       <div className="login-banner">

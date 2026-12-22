@@ -1,17 +1,14 @@
-
 import { createContext, useState } from "react";
-
+import API from "../services/api.js";
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const getStoredAuth = () => {
     const token =
-      localStorage.getItem("token") ||
-      sessionStorage.getItem("token");
+      localStorage.getItem("token") || sessionStorage.getItem("token");
 
     const userData =
-      localStorage.getItem("user") ||
-      sessionStorage.getItem("user");
+      localStorage.getItem("user") || sessionStorage.getItem("user");
 
     return {
       token,
@@ -34,7 +31,27 @@ export function AuthProvider({ children }) {
     setAuth({ token, user });
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      if (auth.token) {
+        await API.post(
+          "/auth/logout",
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${auth.token}`,
+            },
+          },
+        );
+      }
+    } catch (error) {
+      console.error("Backend logout failed:", error.message);
+    } finally {
+      clearAuth()
+    }
+  };
+
+  const clearAuth = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
@@ -52,6 +69,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: !!auth.token,
         login,
         logout,
+        clearAuth
       }}
     >
       {children}

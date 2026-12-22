@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
 import API from "../../services/api.js";
+import useAuth from "../../context/useAuth.js";
 
 function Register() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -12,15 +16,17 @@ function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    setMessage("");
     setError("");
 
+    if (fullName.trim().length < 2) {
+      setError("Full name must contain at least 2 characters.");
+      return;
+    }
     // check password confirmation
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
@@ -29,21 +35,24 @@ function Register() {
 
     if (password.length < 8) {
       setError("Password must contain at least 8 characters.");
+      return;
     }
 
     try {
       setLoading(true);
       const response = await API.post("/auth/register", {
-        fullName,
-        email,
+        fullName: fullName.trim(),
+        email: email.trim(),
         password,
       });
+      const { token, user } = response.data;
 
-      setMessage(response?.data?.message || "Registration Successful");
-      setFullName("");
-      setEmail("");
-      setPassword("");
-      setConfirmPassword("");
+      login(token, user, false);
+
+      navigate("/dashboard", {
+        replace: true,
+      });
+
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -136,8 +145,6 @@ function Register() {
           </div>
 
           {error && <p className="form-error">{error}</p>}
-          {message && <p className="form-success">{message}</p>}
-
           <button
             type="submit"
             className="register-submit-btn"

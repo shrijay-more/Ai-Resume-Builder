@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
 import API from "../../services/api.js";
 import useAuth from "../../context/useAuth.js";
+import GoogleAuth from "../../components/GoogleAuth/GoogleAuth.jsx";
 
 function Register() {
   const navigate = useNavigate();
@@ -52,7 +53,6 @@ function Register() {
       navigate("/dashboard", {
         replace: true,
       });
-
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -156,11 +156,7 @@ function Register() {
           <div className="register-divider">
             <span>OR</span>
           </div>
-
-          <button type="button" className="google-register-btn">
-            <span>G</span>
-            Continue with Google
-          </button>
+          <GoogleAuth />
         </form>
 
         <p className="login-link">

@@ -1,42 +1,45 @@
 import "./Login.css";
-import API from "../../services/api.js"
-import {useNavigate, Link} from "react-router-dom"
+import API from "../../services/api.js";
+import { useNavigate, Link } from "react-router-dom";
 import useAuth from "../../context/useAuth.js";
-import {useState } from "react";
+import { useState } from "react";
+import GoogleAuth from "../../components/GoogleAuth/GoogleAuth.jsx";
 
 function Login() {
-  const {login} = useAuth()
-  const [remeberMe, setRememberMe] = useState(false)
-  const navigate = useNavigate()
+  const { login } = useAuth();
+  const [rememberMe, setRememberMe] = useState(false);
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-  const [email,setEmail] = useState("")
-  const [password , setPassword] = useState("")
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState("")
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState("");
 
-  const handleLogin = async(e) =>{
-    e.preventDefault()
-    setError("")
-    try{
-      setLoading(true)
-      const response = await API.post("/auth/login",{
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
+    try {
+      setLoading(true);
+      const response = await API.post("/auth/login", {
         email,
-        password
-      })
-      const {token, user} = response.data
+        password,
+      });
+      const { token, user } = response.data;
 
       // update authentication context
-      login(token,user,remeberMe)
+      login(token, user, rememberMe);
 
       // Redirect after successful login
-      navigate("/dashboard")
-      
-    }catch(error){
-      setError(error.response?.data?.message || "Login failed. Please check your credentials")
-    }finally{
-      setLoading(false)
+      navigate("/dashboard");
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+          "Login failed. Please check your credentials",
+      );
+    } finally {
+      setLoading(false);
     }
-  }
+  };
   return (
     <div className="login-page">
       {/*Left side - login form*/}
@@ -54,7 +57,7 @@ function Login() {
               name="email"
               placeholder="Enter your email address"
               value={email}
-              onChange={(e)=> setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
@@ -71,7 +74,7 @@ function Login() {
                 name="password"
                 placeholder="Enter your password"
                 value={password}
-                onChange={(e)=> setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
               <button
@@ -85,31 +88,25 @@ function Login() {
 
           <div className="login-options">
             <label className="remember-me">
-              <input 
-              type="checkbox" 
-              name="rememberMe"
-              checked={remeberMe}
-              onChange={(e)=> setRememberMe(e.target.checked)}
+              <input
+                type="checkbox"
+                name="rememberMe"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
               />
-                Remember Me
+              Remember Me
             </label>
           </div>
 
           {error && <p className="form-error">{error}</p>}
 
-          <button 
-          type="submit" 
-          className="login-submit-btn"
-          disabled={loading}>
-            {loading ? "Loggin in..." :"Login"}
+          <button type="submit" className="login-submit-btn" disabled={loading}>
+            {loading ? "Loggin in..." : "Login"}
           </button>
           <div className="login-divider">
             <span>OR</span>
           </div>
-          <button type="button" className="google-login-btn">
-            <span>G</span>
-            Continue with Google
-          </button>
+          <GoogleAuth rememberMe={rememberMe} />
         </form>
         <p className="register-link">
           Don't have an account? <Link to="/register">Create Account</Link>

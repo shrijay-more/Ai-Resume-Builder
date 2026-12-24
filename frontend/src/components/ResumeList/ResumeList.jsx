@@ -3,7 +3,13 @@ import { Plus } from "lucide-react";
 import ResumeCard from "../ResumeCard/ResumeCard.jsx";
 import EmptyResumeState from "../EmptyResumeState/EmptyResumeState.jsx";
 
-function ResumeList({ resumes = [], onCreateResume, onEdit, onDelete }) {
+function ResumeList({
+  resumes = [],
+  onCreateResume,
+  onEdit,
+  onDelete,
+  deletingResumeId = null,
+}) {
   return (
     <section className="resume-list">
       <div className="resume-list-header">
@@ -38,6 +44,8 @@ function ResumeList({ resumes = [], onCreateResume, onEdit, onDelete }) {
               resume={resume}
               onEdit={onEdit}
               onDelete={onDelete}
+              isDeleting={deletingResumeId === resume._id}
+              isDeleteInProgress={Boolean(deletingResumeId)}
             />
           ))}
         </div>

@@ -8,6 +8,7 @@ import ResumeList from "../../components/ResumeList/ResumeList.jsx";
 import { useState, useEffect } from "react";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import API from "../../services/api.js";
+import TemplateSelectionModal from "../../components/TemplateSelectionModal/TemplateSelectionModal.jsx";
 
 function Dashboard() {
   const { user, logout } = useAuth();
@@ -18,6 +19,11 @@ function Dashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [createError, setCreateError] = useState("");
+  const [deletingResumeId, setDeletingResumeId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
 
   const handleLogout = async () => {
     await logout();
@@ -27,15 +33,69 @@ function Dashboard() {
   };
 
   const handleCreateResume = () => {
-    console.log("Create resume clicked");
+    setCreateError("");
+    setIsTemplateModalOpen(true);
+  };
+  const handleCloseTemplateModal = () => {
+    if (isCreating) return;
+    setIsTemplateModalOpen(false);
+    setCreateError("");
+  };
+
+  const handleTemplateContinue = async (selectedTemplate) => {
+    if (!selectedTemplate || isCreating) return;
+
+    try {
+      setIsCreating(true);
+      setCreateError("");
+      const response = await API.post("/resumes", {
+        selectedTemplate,
+      });
+
+      const newResume = response.data.resume;
+      setResumes((previousResumes) => [newResume, ...previousResumes]);
+      setIsTemplateModalOpen(false);
+    } catch (error) {
+      setCreateError(
+        error?.response?.data?.message ||
+          "Failed to create resume. Please try again!",
+      );
+    } finally {
+      setIsCreating(false);
+    }
   };
 
   const handleEditResume = (resumeId) => {
     console.log("Edit resume:", resumeId);
   };
 
-  const handleDeleteResume = (resumeId) => {
-    console.log("Delete resume:", resumeId);
+  const handleDeleteResume = async (resumeId) => {
+    if (deletingResumeId) return;
+    const resumeToDelete = resumes.find((resume) => resume._id === resumeId);
+
+    if (!resumeToDelete) return;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${resumeToDelete.title}"? This action cannot be undone.`,
+    );
+
+    if (!confirmed) return;
+    try {
+      setDeletingResumeId(resumeId);
+      setDeleteError("");
+
+      await API.delete(`/resumes/${resumeId}`);
+      setResumes((previousResumes) =>
+        previousResumes.filter((resume) => resume._id !== resumeId),
+      );
+    } catch (error) {
+      setDeleteError(
+        error.response?.data?.message ||
+          "Failed to delete the resume. Please try again",
+      );
+    } finally {
+      setDeletingResumeId(null);
+    }
   };
 
   const openSidebar = () => {
@@ -85,10 +145,7 @@ function Dashboard() {
       .catch((error) => {
         if (controller.signal.aborted) return;
 
-        setError(
-          error.response?.data?.message ||
-            "Failed to fetch resumes."
-        );
+        setError(error.response?.data?.message || "Failed to fetch resumes.");
       })
       .finally(() => {
         if (!controller.signal.aborted) {
@@ -110,6 +167,14 @@ function Dashboard() {
 
   return (
     <div className="dashboard-layout">
+      {isTemplateModalOpen && (
+        <TemplateSelectionModal
+          onClose={handleCloseTemplateModal}
+          onContinue={handleTemplateContinue}
+          isCreating={isCreating}
+          error={createError}
+        />
+      )}
       <DashboardSidebar
         onLogout={handleLogout}
         isOpen={isSidebarOpen}
@@ -134,7 +199,11 @@ function Dashboard() {
 
         <main className="dashboard-content">
           <DashboardWelcome user={user} />
-
+          {deleteError && (
+            <p className="dashboard-action-error" role="alert">
+              {deleteError}
+            </p>
+          )}
           {isLoading ? (
             <div className="dashboard-loading" role="status">
               <LoaderCircle
@@ -172,6 +241,7 @@ function Dashboard() {
               onCreateResume={handleCreateResume}
               onEdit={handleEditResume}
               onDelete={handleDeleteResume}
+              deletingResumeId={deletingResumeId}
             />
           )}
         </main>

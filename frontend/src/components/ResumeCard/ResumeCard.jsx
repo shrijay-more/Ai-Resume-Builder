@@ -1,7 +1,13 @@
 import "./ResumeCard.css";
-import { FileText, Pencil, Trash2, Clock } from "lucide-react";
+import { FileText, Pencil, Trash2, Clock, LoaderCircle } from "lucide-react";
 
-function ResumeCard({ resume, onEdit, onDelete }) {
+function ResumeCard({
+  resume,
+  onEdit,
+  onDelete,
+  isDeleting = false,
+  isDeleteInProgress = false,
+}) {
   const templateName = resume.selectedTemplate || "professional";
 
   const updatedDate = resume.updatedAt
@@ -33,6 +39,7 @@ function ResumeCard({ resume, onEdit, onDelete }) {
             type="button"
             className="resume-edit-button"
             onClick={() => onEdit(resume._id)}
+            disabled={isDeleting}
           >
             <Pencil size={16} />
             <span>Edit Resume</span>
@@ -42,10 +49,19 @@ function ResumeCard({ resume, onEdit, onDelete }) {
             type="button"
             className="resume-delete-button"
             onClick={() => onDelete(resume._id)}
-            aria-label={`Delete ${resume.title || "resume"}`}
-            title="Delete Resume"
+            disabled={isDeleteInProgress}
+            aria-label={
+              isDeleting
+                ? "Deleting resume"
+                : `Delete ${resume.title || "resume"}`
+            }
+            title={isDeleting ? "Deleting..." : "Delete Resume"}
           >
-            <Trash2 size={18} />
+            {isDeleting ? (
+              <LoaderCircle size={18} className="resume-delete-spinner" />
+            ) : (
+              <Trash2 size={18} />
+            )}
           </button>
         </div>
       </div>

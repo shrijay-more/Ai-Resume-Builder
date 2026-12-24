@@ -1,14 +1,15 @@
 import "./Login.css";
 import API from "../../services/api.js";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import useAuth from "../../context/useAuth.js";
 import { useState } from "react";
 import GoogleAuth from "../../components/GoogleAuth/GoogleAuth.jsx";
-
+import getRedirectPath from "../../utils/getRedirectPath.js";
 function Login() {
   const { login } = useAuth();
   const [rememberMe, setRememberMe] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,12 +26,11 @@ function Login() {
         password,
       });
       const { token, user } = response.data;
-
-      // update authentication context
       login(token, user, rememberMe);
 
-      // Redirect after successful login
-      navigate("/dashboard");
+      navigate(getRedirectPath(location), {
+        replace: true,
+      });
     } catch (error) {
       setError(
         error.response?.data?.message ||

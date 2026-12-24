@@ -8,6 +8,7 @@ import { AuthProvider } from "./context/AuthContext.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 import NotFound from "./pages/Error/NotFound.jsx";
+import PublicRoute from "./components/publicRoute/publicRoute.jsx";
 
 function App() {
   return (
@@ -15,15 +16,19 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
+
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<Login />} />
+
+            <Route path="/register" element={<Register />} />
+
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+          </Route>
           <Route path="/reset-password/:token" element={<ResetPassword />} />
-          <Route path="*" element={<NotFound/>} />
+          <Route path="*" element={<NotFound />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
-          
         </Routes>
       </AuthProvider>
     </BrowserRouter>

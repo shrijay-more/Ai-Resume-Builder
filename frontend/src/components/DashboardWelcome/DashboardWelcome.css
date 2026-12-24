@@ -1,0 +1,98 @@
+.dashboard-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.welcome-heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #172033;
+  margin-bottom: 8px;
+}
+
+.welcome-heading p {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(
+    135deg,
+    #f0fdf4,
+    #dcfce7
+  );
+  border: 1px solid #bbf7d0;
+  border-radius: 16px;
+}
+
+.welcome-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.welcome-banner-content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #14532d;
+  margin-bottom: 12px;
+}
+
+.welcome-banner-content p {
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+.create-resume-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #15803d;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.create-resume-button:hover {
+  background-color: #166534;
+  transform: translateY(-2px);
+}
+
+.create-resume-button:active {
+  transform: translateY(0);
+}
+
+.create-resume-button:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 3px;
+}
+
+.welcome-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #bbf7d0;
+  color: #15803d;
+}

@@ -1,6 +1,7 @@
 import "./Footer.css";
-
+import { useNavigate } from "react-router-dom";
 function Footer() {
+  const navigate = useNavigate()
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -19,8 +20,8 @@ function Footer() {
         </div>
         <div className="footer-links">
           <h3>Account</h3>
-          <a href="/login">Login</a>
-          <a href="/register">Register</a>
+          <a onClick={()=> navigate("/login")}>Login</a>
+          <a onClick={()=> navigate("/register")}>Register</a>
         </div>
       </div>
       <div className="footer-bottom">

@@ -101,12 +101,6 @@
   color: #b91c1c;
 }
 
-@media (max-width: 768px) {
-  .dashboard-sidebar {
-    display: none;
-  }
-}
-
 .sidebar-brand-row {
   display: flex;
   align-items: center;

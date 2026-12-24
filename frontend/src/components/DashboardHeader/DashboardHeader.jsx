@@ -1,6 +1,12 @@
 import "./DashboardHeader.css";
+import { Menu } from "lucide-react";
 
-function DashboardHeader({ user, title = "Dashboard" }) {
+function DashboardHeader({
+  user,
+  title = "Dashboard",
+  onMenuClick,
+  isSidebarOpen,
+}) {
   const initials =
     user?.fullName
       ?.trim()
@@ -12,9 +18,22 @@ function DashboardHeader({ user, title = "Dashboard" }) {
 
   return (
     <header className="dashboard-header">
-      <div className="dashboard-header-title">
-        <h2>{title}</h2>
-        <p>Manage your workspace</p>
+      <div className="dashboard-header-left">
+        <button
+          type="button"
+          className="dashboard-menu-button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          aria-expanded={isSidebarOpen}
+          aria-controls="dashboard-sidebar"
+        >
+          <Menu size={24} />
+        </button>
+
+        <div className="dashboard-header-title">
+          <h2>{title}</h2>
+          <p>Manage your workspace</p>
+        </div>
       </div>
 
       <div className="dashboard-header-user">

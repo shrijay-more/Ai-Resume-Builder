@@ -1,0 +1,96 @@
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.resume-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.resume-list-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resume-list-heading h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.resume-list-heading p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+}
+
+.create-resume-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #15803d;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.create-resume-button:hover {
+  background-color: #166534;
+  transform: translateY(-2px);
+}
+
+.create-resume-button:active {
+  transform: translateY(0);
+}
+
+.create-resume-button:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .resume-list {
+    gap: 20px;
+  }
+
+  .resume-grid {
+    gap: 16px;
+  }
+
+  .resume-list-heading h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-list-header .create-resume-button {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}

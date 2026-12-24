@@ -4,7 +4,6 @@
   min-height: 100vh;
 }
 
-
 .dashboard-workspace {
   display: flex;
   flex-direction: column;
@@ -23,7 +22,51 @@
 
 .dashboard-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
   padding: 32px;
   background-color: #f8fafc;
 }
 
+@media (max-width: 1024px) {
+  .dashboard-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .dashboard-content {
+    padding: 24px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 16px;
+    gap: 20px;
+  }
+}
+
+.dashboard-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .dashboard-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+  }
+}

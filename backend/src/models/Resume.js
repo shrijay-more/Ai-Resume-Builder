@@ -1,4 +1,8 @@
 import mongoose from "mongoose";
+import {
+  SUPPORTED_TEMPLATES,
+  DEFAULT_TEMPLATE,
+} from "../constants/resumeTemplates.js";
 
 // Education Schema
 const educationSchema = new mongoose.Schema({
@@ -120,13 +124,12 @@ const resumeSchema = new mongoose.Schema(
       default: "Untitled Resume",
       trim: true,
     },
-
     selectedTemplate: {
       type: String,
-      enum: ["professional"],
-      default: "professional",
+      enum: SUPPORTED_TEMPLATES,
+      default: DEFAULT_TEMPLATE,
+      required: true,
     },
-
     // Profile Section
     profile: {
       firstName: {

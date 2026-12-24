@@ -2,10 +2,24 @@ import Resume from "../models/Resume.js";
 import mongoose from "mongoose";
 import cloudinary from "../config/cloudinary.js";
 import { Readable } from "stream";
+import {
+  SUPPORTED_TEMPLATES,
+  DEFAULT_TEMPLATE,
+} from "../constants/resumeTemplates.js";
 
 export const createResume = async (req, res) => {
   try {
-    // Get the users name from the authenticated account
+    const { selectedTemplate = DEFAULT_TEMPLATE } = req.body ?? {};
+
+    // Validate the selected template
+    if (!SUPPORTED_TEMPLATES.includes(selectedTemplate)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid resume template",
+      });
+    }
+
+    // Get the user's name from the authenticated account
     const nameParts = req.user.fullName.trim().split(/\s+/);
 
     const firstName = nameParts.shift();
@@ -13,6 +27,7 @@ export const createResume = async (req, res) => {
 
     const resume = await Resume.create({
       userId: req.user._id,
+      selectedTemplate,
       profile: {
         firstName,
         lastName,
@@ -27,13 +42,13 @@ export const createResume = async (req, res) => {
     });
   } catch (error) {
     console.error("Resume creation error:", error.message);
+
     return res.status(500).json({
       success: false,
       message: "Failed to create resume",
     });
   }
 };
-
 export const getUserResumes = async (req, res) => {
   try {
     const resumes = await Resume.find({

@@ -1,7 +1,13 @@
 import "./ResumeEditorForm.css";
 import { useState } from "react";
-import { UserRound, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  UserRound,
+  ChevronDown,
+  ChevronUp,
+  GraduationCap,
+} from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
+import Education from "./Education/Education.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -11,6 +17,9 @@ function ResumeEditorForm({
   isUploadingPicture,
   isRemovingPicture,
   pictureError,
+  onAddEducation,
+  onEducationChange,
+  onRemoveEducation,
 }) {
   const [activeSection, setActiveSection] = useState("personalDetails");
 
@@ -21,9 +30,11 @@ function ResumeEditorForm({
   };
 
   const isPersonalDetailsOpen = activeSection === "personalDetails";
+  const isEducationOpen = activeSection === "education";
 
   return (
     <div className="resume-editor-form">
+      {/* Personal Details Section */}
       <div className="editor-form-section">
         <button
           type="button"
@@ -32,17 +43,22 @@ function ResumeEditorForm({
           aria-expanded={isPersonalDetailsOpen}
           aria-controls="personal-details-content"
         >
-          <div className="editor-section-title">
+          <span className="editor-section-title">
             <UserRound size={20} />
             <span>Personal Details</span>
-          </div>
+          </span>
+
           {isPersonalDetailsOpen ? (
             <ChevronUp size={18} />
           ) : (
             <ChevronDown size={18} />
           )}
         </button>
-        <div id="personal-details-content" hidden={!isPersonalDetailsOpen}>
+
+        <div
+          id="personal-details-content"
+          hidden={!isPersonalDetailsOpen}
+        >
           <PersonalDetails
             profile={resume.profile || {}}
             onChange={onProfileChange}
@@ -51,6 +67,37 @@ function ResumeEditorForm({
             isUploadingPicture={isUploadingPicture}
             isRemovingPicture={isRemovingPicture}
             pictureError={pictureError}
+          />
+        </div>
+      </div>
+
+      {/* Education Section */}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${isEducationOpen ? "section-active" : ""}`}
+          onClick={() => toggleSection("education")}
+          aria-expanded={isEducationOpen}
+          aria-controls="education-content"
+        >
+          <span className="editor-section-title">
+            <GraduationCap size={20} />
+            <span>Education</span>
+          </span>
+
+          {isEducationOpen ? (
+            <ChevronUp size={18} />
+          ) : (
+            <ChevronDown size={18} />
+          )}
+        </button>
+
+        <div id="education-content" hidden={!isEducationOpen}>
+          <Education
+            education={resume.education || []}
+            onAdd={onAddEducation}
+            onChange={onEducationChange}
+            onRemove={onRemoveEducation}
           />
         </div>
       </div>

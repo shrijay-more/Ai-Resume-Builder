@@ -147,6 +147,52 @@ function ResumeEditorContent({ id }) {
       setIsRemovingPicture(false);
     }
   };
+
+  const handleAddEducation = () => {
+    const newEduaction = {
+      clientID: crypto.randomUUID(),
+      degree: "",
+      institution: "",
+      fieldOfStudy: "",
+      startDate: "",
+      endDate: "",
+      currentlyStudying: false,
+      grade: "",
+      description: "",
+    };
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      education: [...(previousResume.education || []), newEduaction],
+    }));
+  };
+
+  const handleEducationChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      education: previousResume.education.map((education, educationIndex) =>
+        educationIndex === index
+          ? {
+              ...education,
+              [field]: value,
+              ...(field === "currentlyStudying" && value
+                ? { endDate: "" }
+                : {}),
+            }
+          : education,
+      ),
+    }));
+  };
+
+  const handleRemoveEducation = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      education: previousResume.education.filter(
+        (_, educationIndex) => educationIndex !== index,
+      ),
+    }));
+  };
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -197,6 +243,9 @@ function ResumeEditorContent({ id }) {
               isUploadingPicture={isUploadingPicture}
               isRemovingPicture={isRemovingPicture}
               pictureError={pictureError}
+              onAddEducation={handleAddEducation}
+              onEducationChange={handleEducationChange}
+              onRemoveEducation={handleRemoveEducation}
             />
           </section>
           <section className="editor-preview-panel">

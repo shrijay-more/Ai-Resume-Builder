@@ -1,26 +1,40 @@
 .resume-editor {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background-color: #f8fafc;
 }
+
+/* Loading and error wrapper */
 
 .editor-status-wrapper {
   width: 100%;
   padding: 32px;
+  min-height: 0;
+  overflow-y: auto;
 }
+
+/* Editor workspace */
 
 .editor-workspace {
   display: grid;
   grid-template-columns: minmax(0, 45%) minmax(0, 55%);
   flex: 1;
   width: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
+
+/* Left form panel */
+
 .editor-form-panel {
   min-width: 0;
+  min-height: 0;
   padding: 28px;
   background-color: #ffffff;
   border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
 }
 
 .editor-panel-heading {
@@ -40,21 +54,17 @@
   line-height: 1.5;
 }
 
-.editor-placeholder {
-  padding: 32px 20px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 10px;
-  color: #64748b;
-  font-size: 14px;
-  text-align: center;
-}
+/* Right preview panel */
+
 .editor-preview-panel {
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+  min-height: 0;
   padding: 28px;
   background-color: #f1f5f9;
+  overflow-y: auto;
 }
 
 .editor-preview-heading {
@@ -63,6 +73,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .editor-preview-heading h2 {
@@ -81,12 +92,17 @@
   text-transform: capitalize;
 }
 
+/* Resume preview canvas */
+
 .editor-preview-canvas {
   display: flex;
   justify-content: center;
   width: 100%;
   min-width: 0;
+  flex-shrink: 0;
 }
+
+/* Temporary A4 resume preview */
 
 .editor-preview-placeholder {
   width: 100%;
@@ -110,6 +126,7 @@
   color: #64748b;
 }
 
+/* Loading and error states */
 
 .editor-loading,
 .editor-error {
@@ -142,6 +159,8 @@
   line-height: 1.6;
 }
 
+/* Loading spinner */
+
 .editor-spinner {
   color: #15803d;
   animation: editor-spin 0.8s linear infinite;
@@ -151,15 +170,19 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .editor-spinner {
     animation: none;
   }
 }
+
+/* Error icon and retry button */
 
 .editor-error-icon {
   color: #dc2626;
@@ -192,6 +215,7 @@
   outline-offset: 3px;
 }
 
+/* Tablet responsiveness */
 
 @media (max-width: 1024px) {
   .editor-form-panel,
@@ -204,9 +228,18 @@
   }
 }
 
+/* Mobile responsiveness */
+
 @media (max-width: 768px) {
+  .resume-editor {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
   .editor-workspace {
     grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
   }
 
   .editor-form-panel {
@@ -214,10 +247,18 @@
     border-bottom: 1px solid #e2e8f0;
   }
 
+  .editor-form-panel,
+  .editor-preview-panel,
+  .editor-status-wrapper {
+    overflow-y: visible;
+  }
+
   .editor-status-wrapper {
     padding: 20px;
   }
 }
+
+/* Small mobile screens */
 
 @media (max-width: 480px) {
   .editor-form-panel,

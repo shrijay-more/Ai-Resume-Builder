@@ -4,6 +4,8 @@ import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import { useState, useEffect } from "react";
 import API from "../../services/api.js";
 import ResumeEditorHeader from "../../components/ResumeEditorHeader/ResumeEditorHeader.jsx";
+import ResumeEditorForm from "../../components/ResumeEditorForm/ResumeEditorForm.jsx";
+
 function ResumeEditor() {
   const { id } = useParams();
   return <ResumeEditorContent key={id} id={id} />;
@@ -61,6 +63,15 @@ function ResumeEditorContent({ id }) {
     navigate("/dashboard");
   };
 
+  const handleProfileChange = async (field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      profile: {
+        ...previousResume.profile,
+        [field]: value,
+      },
+    }));
+  };
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -103,9 +114,10 @@ function ResumeEditorContent({ id }) {
               <h2>Resume Details</h2>
               <p>Build your professional resume.</p>
             </div>
-            <div className="editor-placeholder">
-              Resume forms will appear here.
-            </div>
+            <ResumeEditorForm
+              resume={resume}
+              onProfileChange={handleProfileChange}
+            />
           </section>
           <section className="editor-preview-panel">
             <div className="editor-preview-heading">
@@ -117,9 +129,36 @@ function ResumeEditorContent({ id }) {
             <div className="editor-preview-canvas">
               <div className="editor-preview-placeholder">
                 <h2>
-                  {resume.profile?.firstName} {resume.profile?.lastName}
+                  {[resume.profile?.firstName, resume.profile?.lastName]
+                    .filter(Boolean)
+                    .join(" ") || "Your Name"}
                 </h2>
-                <p>{resume.profile?.email}</p>
+
+                {resume.profile?.professionalTitle && (
+                  <p>{resume.profile.professionalTitle}</p>
+                )}
+
+                <p>
+                  {[resume.profile?.email, resume.profile?.phone]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </p>
+
+                <p>
+                  {[resume.profile?.city, resume.profile?.country]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+
+                {resume.profile?.linkedinUrl && (
+                  <p>{resume.profile.linkedinUrl}</p>
+                )}
+
+                {resume.profile?.githubUrl && <p>{resume.profile.githubUrl}</p>}
+
+                {resume.profile?.portfolioUrl && (
+                  <p>{resume.profile.portfolioUrl}</p>
+                )}
               </div>
             </div>
           </section>

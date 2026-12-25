@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "./Hero.css";
-import useAuth from "../../context/useAuth";
+import useAuth from "../../../context/useAuth.js";
 
 function Hero() {
   const navigate = useNavigate();

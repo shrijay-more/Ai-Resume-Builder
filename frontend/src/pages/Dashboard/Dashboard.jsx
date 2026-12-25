@@ -1,9 +1,9 @@
 import "./Dashboard.css";
 import useAuth from "../../context/useAuth.js";
 import { useNavigate } from "react-router-dom";
-import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar.jsx";
-import DashboardHeader from "../../components/DashboardHeader/DashboardHeader.jsx";
-import DashboardWelcome from "../../components/DashboardWelcome/DashboardWelcome.jsx";
+import DashboardSidebar from "../../components/Dashboard/DashboardSidebar/DashboardSidebar.jsx";
+import DashboardHeader from "../../components/Dashboard/DashboardHeader/DashboardHeader.jsx";
+import DashboardWelcome from "../../components/Dashboard/DashboardWelcome/DashboardWelcome.jsx";
 import ResumeList from "../../components/ResumeList/ResumeList.jsx";
 import { useState, useEffect } from "react";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";

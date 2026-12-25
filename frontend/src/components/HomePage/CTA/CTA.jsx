@@ -1,6 +1,6 @@
 import "./CTA.css";
 import { useNavigate } from "react-router-dom";
-import useAuth from "../../context/useAuth";
+import useAuth from "../../../context/useAuth.js";
 
 function CTA() {
   const {isAuthenticated} = useAuth();

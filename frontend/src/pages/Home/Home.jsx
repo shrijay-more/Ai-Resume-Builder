@@ -1,11 +1,10 @@
-import Navbar from "../../components/Navbar/Navbar.jsx";
-import Hero from "../../components/Hero/Hero.jsx";
+import Navbar from "../../components/HomePage/Navbar/Navbar.jsx";
+import Hero from "../../components/HomePage/Hero/Hero.jsx";
 import ResumeShowcase from "../../components/ResumeShowcase/ResumeShowcase.jsx";
-import Features from "../../components/Features/Features.jsx";
-import HowItWorks from "../../components/HowItWorks/HowItWorks.jsx";
-import CTA from "../../components/CTA/CTA.jsx";
-import Footer from "../../components/Footer/Footer.jsx";
-
+import Features from "../../components/HomePage/Features/Features.jsx";
+import HowitWorks from "../../components/HomePage/HowItWorks/HowitWorks.jsx";
+import CTA from "../../components/HomePage/CTA/CTA.jsx";
+import Footer from "../../components/HomePage/Footer/Footer.jsx";
 function Home() {
   return (
     <>
@@ -13,7 +12,7 @@ function Home() {
       <Hero />
       <ResumeShowcase />
       <Features />
-      <HowItWorks />
+      <HowitWorks />
       <CTA />
       <Footer />
     </>

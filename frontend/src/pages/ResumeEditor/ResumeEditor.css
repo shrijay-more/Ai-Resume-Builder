@@ -1,60 +1,115 @@
 .resume-editor {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
   min-height: 100vh;
-  padding: 32px;
   background-color: #f8fafc;
 }
 
-.resume-editor h1 {
-  font-size: 28px;
-  font-weight: 700;
+.editor-status-wrapper {
+  width: 100%;
+  padding: 32px;
+}
+
+.editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+  flex: 1;
+  width: 100%;
+}
+.editor-form-panel {
+  min-width: 0;
+  padding: 28px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+}
+
+.editor-panel-heading {
+  margin-bottom: 24px;
+}
+
+.editor-panel-heading h2 {
+  font-size: 22px;
+  font-weight: 600;
   color: #172033;
 }
 
-.resume-editor p {
+.editor-panel-heading p {
+  margin-top: 6px;
   font-size: 14px;
   color: #64748b;
+  line-height: 1.5;
+}
+
+.editor-placeholder {
+  padding: 32px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+.editor-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 28px;
+  background-color: #f1f5f9;
+}
+
+.editor-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.editor-preview-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.editor-template-label {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.editor-preview-canvas {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.editor-preview-placeholder {
+  width: 100%;
+  max-width: 794px;
+  aspect-ratio: 210 / 297;
+  padding: 32px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
   overflow-wrap: anywhere;
 }
 
-.editor-back-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 16px;
-  border: 1px solid #bbf7d0;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #15803d;
-  font-family: inherit;
+.editor-preview-placeholder h2 {
+  font-size: 24px;
+  color: #172033;
+}
+
+.editor-preview-placeholder p {
+  margin-top: 8px;
   font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  color: #64748b;
 }
 
-.editor-back-button:hover {
-  background-color: #f0fdf4;
-}
-
-.editor-back-button:focus-visible {
-  outline: 3px solid #86efac;
-  outline-offset: 3px;
-}
-
-@media (max-width: 768px) {
-  .resume-editor {
-    padding: 20px;
-  }
-
-  .resume-editor h1 {
-    font-size: 24px;
-  }
-}
 
 .editor-loading,
 .editor-error {
@@ -87,26 +142,26 @@
   line-height: 1.6;
 }
 
-.editor-spinner{
-   color: #15803d;
-   animation: editor-spin 0.8s linear infinite;
+.editor-spinner {
+  color: #15803d;
+  animation: editor-spin 0.8s linear infinite;
 }
 
-@keyframes editor-spin{
-  from{
+@keyframes editor-spin {
+  from {
     transform: rotate(0deg);
   }
-  to{
+  to {
     transform: rotate(360deg);
   }
 }
- @media(prefers-reduced-motion: reduce){
-  .editor-spinner{
+@media (prefers-reduced-motion: reduce) {
+  .editor-spinner {
     animation: none;
   }
- }
+}
 
- .editor-error-icon {
+.editor-error-icon {
   color: #dc2626;
 }
 
@@ -135,4 +190,43 @@
 .editor-retry-button:focus-visible {
   outline: 3px solid #86efac;
   outline-offset: 3px;
+}
+
+
+@media (max-width: 1024px) {
+  .editor-form-panel,
+  .editor-preview-panel {
+    padding: 20px;
+  }
+
+  .editor-status-wrapper {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .editor-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-form-panel {
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .editor-status-wrapper {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .editor-form-panel,
+  .editor-preview-panel,
+  .editor-status-wrapper {
+    padding: 16px;
+  }
+
+  .editor-preview-placeholder {
+    padding: 20px;
+  }
 }

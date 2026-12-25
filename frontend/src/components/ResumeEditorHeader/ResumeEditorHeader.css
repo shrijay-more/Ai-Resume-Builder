@@ -1,0 +1,159 @@
+.resume-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.editor-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-header-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #15803d;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.editor-header-back:hover {
+  background-color: #f0fdf4;
+}
+
+.editor-header-info {
+  min-width: 0;
+}
+
+.editor-header-info h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172033;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editor-header-info p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.editor-save-button,
+.editor-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.editor-save-button {
+  border: 1px solid #bbf7d0;
+  background-color: #ffffff;
+  color: #15803d;
+}
+
+.editor-download-button {
+  border: 1px solid #15803d;
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.editor-save-button:not(:disabled):hover {
+  background-color: #f0fdf4;
+}
+
+.editor-download-button:not(:disabled):hover {
+  background-color: #166534;
+}
+
+.editor-save-button:disabled,
+.editor-download-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.editor-header-back:focus-visible,
+.editor-save-button:focus-visible,
+.editor-download-button:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .resume-editor-header {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .editor-header-info h1 {
+    font-size: 17px;
+  }
+
+  .editor-header-info p {
+    display: none;
+  }
+
+  .editor-header-actions {
+    gap: 8px;
+  }
+
+  .editor-save-button,
+  .editor-download-button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-editor-header {
+    flex-wrap: wrap;
+  }
+
+  .editor-header-left {
+    flex-basis: 100%;
+  }
+
+  .editor-header-actions {
+    width: 100%;
+  }
+
+  .editor-save-button,
+  .editor-download-button {
+    flex: 1;
+  }
+}

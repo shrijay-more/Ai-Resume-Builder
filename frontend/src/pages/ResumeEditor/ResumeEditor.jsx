@@ -1,9 +1,9 @@
 import "./ResumeEditor.css";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
+import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import { useState, useEffect } from "react";
 import API from "../../services/api.js";
-
+import ResumeEditorHeader from "../../components/ResumeEditorHeader/ResumeEditorHeader.jsx";
 function ResumeEditor() {
   const { id } = useParams();
   return <ResumeEditorContent key={id} id={id} />;
@@ -57,63 +57,73 @@ function ResumeEditorContent({ id }) {
     setRetryCount((previousCount) => previousCount + 1);
   };
 
+  const handleBack = () => {
+    navigate("/dashboard");
+  };
+
   return (
     <div className="resume-editor">
-      <button
-        type="button"
-        className="editor-back-button"
-        onClick={() => navigate("/dashboard")}
-      >
-        <ArrowLeft size={20} />
-        <span>Back to Dashboard</span>
-      </button>
-
-      <h1>Resume Editor</h1>
-
+      <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
       {isLoading ? (
-        <div className="editor-loading">
-          <LoaderCircle
-            size={36}
-            className="editor-spinner"
-            aria-hidden="true"
-          />
-          <h3>Loading your resume...</h3>
-          <p>Please wait a moment.</p>
+        <div className="editor-status-wrapper">
+          <div className="editor-loading" role="status">
+            <LoaderCircle
+              size={36}
+              className="editor-spinner"
+              aria-hidden="true"
+            />
+            <h3>Loading your resume...</h3>
+            <p>Please wait a moment</p>
+          </div>
         </div>
-      ) : error ? (
-        <div className="editor-error">
-          <CircleAlert
-            size={36}
-            className="editor-error-icon"
-            aria-hidden="true"
-          />
-          <h3>Unable to load resume</h3>
-          <p role="alert">{error}</p>
-          <button
-            type="button"
-            className="editor-retry-button"
-            onClick={handleRetry}
-          >
-            <RefreshCw size={16}/>
+      ) : error || !resume ? (
+        <div className="editor-status-wrapper">
+          <div className="editor-error">
+            <CircleAlert
+              size={36}
+              className="editor-error-icon"
+              aria-hidden="true"
+            />
+            <h3>Unable to load resume</h3>
+            <p role="alert">{error || "No resume data available"}</p>
+            <button
+              type="button"
+              className="editor-retry-button"
+              onClick={handleRetry}
+            >
+              <RefreshCw size={16} />
               <span>Try Again</span>
-          </button>
-        </div>
-      ) : resume ? (
-        <div>
-          <h2>{resume.title}</h2>
-
-          <p>Resume ID: {resume._id}</p>
-
-          <p>Template: {resume.selectedTemplate}</p>
-
-          <p>First Name: {resume.profile?.firstName}</p>
-
-          <p>Last Name: {resume.profile?.lastName}</p>
-
-          <p>Email: {resume.profile?.email}</p>
+            </button>
+          </div>
         </div>
       ) : (
-        <p>No resume data available.</p>
+        <main className="editor-workspace">
+          <section className="editor-form-panel">
+            <div className="editor-panel-heading">
+              <h2>Resume Details</h2>
+              <p>Build your professional resume.</p>
+            </div>
+            <div className="editor-placeholder">
+              Resume forms will appear here.
+            </div>
+          </section>
+          <section className="editor-preview-panel">
+            <div className="editor-preview-heading">
+              <h2>Live Preview</h2>
+              <span className="editor-template-label">
+                {resume.selectedTemplate}
+              </span>
+            </div>
+            <div className="editor-preview-canvas">
+              <div className="editor-preview-placeholder">
+                <h2>
+                  {resume.profile?.firstName} {resume.profile?.lastName}
+                </h2>
+                <p>{resume.profile?.email}</p>
+              </div>
+            </div>
+          </section>
+        </main>
       )}
     </div>
   );

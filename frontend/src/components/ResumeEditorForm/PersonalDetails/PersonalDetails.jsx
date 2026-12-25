@@ -1,8 +1,25 @@
 import "./PersonalDetails.css";
+import ProfilePicture from "./ProfilePicture/ProfilePicture.jsx";
 
-function PersonalDetails({ profile, onChange }) {
+function PersonalDetails({
+  profile,
+  onChange,
+  onPictureUpload,
+  onPictureRemove,
+  isUploadingPicture,
+  isRemovingPicture,
+  pictureError,
+}) {
   return (
     <div className="personal-details-form">
+      <ProfilePicture
+        picture={profile.profilePicture}
+        onUpload={onPictureUpload}
+        onRemove={onPictureRemove}
+        isUploading={isUploadingPicture}
+        isRemoving={isRemovingPicture}
+        error={pictureError}
+      />
       <div className="personal-details-grid">
         <div className="personal-details-field">
           <label htmlFor="firstName">First Name</label>

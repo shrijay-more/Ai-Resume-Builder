@@ -126,6 +126,36 @@
   color: #64748b;
 }
 
+.preview-profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+}
+
+.preview-profile-info {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.preview-profile-with-picture {
+  justify-content: space-between;
+}
+
+.preview-profile-with-picture .preview-profile-info {
+  text-align: left;
+}
+
+.preview-profile-picture {
+  display: block;
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
 /* Loading and error states */
 
 .editor-loading,
@@ -269,5 +299,13 @@
 
   .editor-preview-placeholder {
     padding: 20px;
+  }
+  .preview-profile-header {
+    gap: 12px;
+  }
+
+  .preview-profile-picture {
+    width: 64px;
+    height: 80px;
   }
 }

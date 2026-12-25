@@ -13,11 +13,14 @@ function ResumeEditor() {
 
 function ResumeEditorContent({ id }) {
   const navigate = useNavigate();
-
   const [resume, setResume] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const [isUploadingPicture, setIsUploadingPicture] = useState(false);
+  const [isRemovingPicture, setIsRemovingPicture] = useState(false);
+  const [pictureError, setPictureError] = useState("");
+
   // Fetch individual resume data
   useEffect(() => {
     const controller = new AbortController();
@@ -63,7 +66,7 @@ function ResumeEditorContent({ id }) {
     navigate("/dashboard");
   };
 
-  const handleProfileChange = async (field, value) => {
+  const handleProfileChange = (field, value) => {
     setResume((previousResume) => ({
       ...previousResume,
       profile: {
@@ -71,6 +74,78 @@ function ResumeEditorContent({ id }) {
         [field]: value,
       },
     }));
+  };
+
+  const handlePictureUpload = async (file) => {
+    if (!file || isUploadingPicture || isRemovingPicture) {
+      return;
+    }
+    setPictureError("");
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      setPictureError("Only JPEG, PNG and WebP images are allowed.");
+      return;
+    }
+
+    const maxSize = 5 * 1024 * 1024;
+
+    if (file.size > maxSize) {
+      setPictureError("Image size must not exceed 5 MB.");
+      return;
+    }
+
+    try {
+      setIsUploadingPicture(true);
+      const formData = new FormData();
+      formData.append("profilePicture", file);
+      const response = await API.post(
+        `/resumes/${id}/profile-picture`,
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        },
+      );
+
+      handleProfileChange("profilePicture", response.data.profilePicture);
+    } catch (error) {
+      setPictureError(
+        error.response?.data?.message || "Failed to upload profile picture",
+      );
+    } finally {
+      setIsUploadingPicture(false);
+    }
+  };
+
+  const handlePictureRemove = async () => {
+    if (
+      !resume?.profile?.profilePicture ||
+      isUploadingPicture ||
+      isRemovingPicture
+    ) {
+      return;
+    }
+    try {
+      setIsRemovingPicture(true);
+      setPictureError("");
+      await API.delete(`/resumes/${id}/profile-picture`);
+      setResume((previousResume) => ({
+        ...previousResume,
+        profile: {
+          ...previousResume.profile,
+          profilePicture: null,
+          profilePicturePublicId: null,
+        },
+      }));
+    } catch (error) {
+      setPictureError(
+        error.response?.data?.message || "Failed to delete the profile picture",
+      );
+    } finally {
+      setIsRemovingPicture(false);
+    }
   };
   return (
     <div className="resume-editor">
@@ -117,6 +192,11 @@ function ResumeEditorContent({ id }) {
             <ResumeEditorForm
               resume={resume}
               onProfileChange={handleProfileChange}
+              onPictureUpload={handlePictureUpload}
+              onPictureRemove={handlePictureRemove}
+              isUploadingPicture={isUploadingPicture}
+              isRemovingPicture={isRemovingPicture}
+              pictureError={pictureError}
             />
           </section>
           <section className="editor-preview-panel">
@@ -128,37 +208,57 @@ function ResumeEditorContent({ id }) {
             </div>
             <div className="editor-preview-canvas">
               <div className="editor-preview-placeholder">
-                <h2>
-                  {[resume.profile?.firstName, resume.profile?.lastName]
-                    .filter(Boolean)
-                    .join(" ") || "Your Name"}
-                </h2>
+                <div
+                  className={`preview-profile-header ${
+                    resume.profile?.profilePicture
+                      ? "preview-profile-with-picture"
+                      : ""
+                  }`}
+                >
+                  <div className="preview-profile-info">
+                    <h2>
+                      {[resume.profile?.firstName, resume.profile?.lastName]
+                        .filter(Boolean)
+                        .join(" ") || "Your Name"}
+                    </h2>
 
-                {resume.profile?.professionalTitle && (
-                  <p>{resume.profile.professionalTitle}</p>
-                )}
+                    {resume.profile?.professionalTitle && (
+                      <p>{resume.profile.professionalTitle}</p>
+                    )}
 
-                <p>
-                  {[resume.profile?.email, resume.profile?.phone]
-                    .filter(Boolean)
-                    .join(" | ")}
-                </p>
+                    <p>
+                      {[resume.profile?.email, resume.profile?.phone]
+                        .filter(Boolean)
+                        .join(" | ")}
+                    </p>
 
-                <p>
-                  {[resume.profile?.city, resume.profile?.country]
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
+                    <p>
+                      {[resume.profile?.city, resume.profile?.country]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
 
-                {resume.profile?.linkedinUrl && (
-                  <p>{resume.profile.linkedinUrl}</p>
-                )}
+                    {resume.profile?.linkedinUrl && (
+                      <p>{resume.profile.linkedinUrl}</p>
+                    )}
 
-                {resume.profile?.githubUrl && <p>{resume.profile.githubUrl}</p>}
+                    {resume.profile?.githubUrl && (
+                      <p>{resume.profile.githubUrl}</p>
+                    )}
 
-                {resume.profile?.portfolioUrl && (
-                  <p>{resume.profile.portfolioUrl}</p>
-                )}
+                    {resume.profile?.portfolioUrl && (
+                      <p>{resume.profile.portfolioUrl}</p>
+                    )}
+                  </div>
+
+                  {resume.profile?.profilePicture && (
+                    <img
+                      src={resume.profile.profilePicture}
+                      alt="Resume profile"
+                      className="preview-profile-picture"
+                    />
+                  )}
+                </div>
               </div>
             </div>
           </section>

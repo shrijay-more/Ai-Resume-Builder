@@ -1,9 +1,17 @@
 import "./ResumeEditorForm.css";
 import { useState } from "react";
-import { UserRound, ChevronDown, ChevronUp} from "lucide-react";
+import { UserRound, ChevronDown, ChevronUp } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 
-function ResumeEditorForm({ resume, onProfileChange }) {
+function ResumeEditorForm({
+  resume,
+  onProfileChange,
+  onPictureUpload,
+  onPictureRemove,
+  isUploadingPicture,
+  isRemovingPicture,
+  pictureError,
+}) {
   const [activeSection, setActiveSection] = useState("personalDetails");
 
   const toggleSection = (section) => {
@@ -36,8 +44,13 @@ function ResumeEditorForm({ resume, onProfileChange }) {
         </button>
         <div id="personal-details-content" hidden={!isPersonalDetailsOpen}>
           <PersonalDetails
-            profile={resume.profile}
+            profile={resume.profile || {}}
             onChange={onProfileChange}
+            onPictureUpload={onPictureUpload}
+            onPictureRemove={onPictureRemove}
+            isUploadingPicture={isUploadingPicture}
+            isRemovingPicture={isRemovingPicture}
+            pictureError={pictureError}
           />
         </div>
       </div>

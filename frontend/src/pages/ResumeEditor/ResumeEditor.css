@@ -245,6 +245,81 @@
   outline-offset: 3px;
 }
 
+.preview-education-section {
+  margin-top: 24px;
+  text-align: left;
+  color: #111111;
+}
+
+.preview-section-heading {
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #111111;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.preview-education-entry {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.preview-education-entry:last-child {
+  margin-bottom: 0;
+}
+
+.preview-education-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.preview-education-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-education-info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.preview-education-meta {
+  flex-shrink: 0;
+  max-width: 45%;
+  text-align: right;
+}
+.editor-preview-placeholder .preview-education-info p,
+.editor-preview-placeholder .preview-education-meta p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.preview-field-of-study {
+  font-style: italic;
+}
+
+.preview-education-description {
+  margin-top: 6px;
+  padding-left: 20px;
+  list-style-type: square;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.preview-education-description li {
+  margin-bottom: 3px;
+}
+
+.preview-education-description li:last-child {
+  margin-bottom: 0;
+}
 /* Tablet responsiveness */
 
 @media (max-width: 1024px) {
@@ -307,5 +382,26 @@
   .preview-profile-picture {
     width: 64px;
     height: 80px;
+  }
+  .preview-education-header {
+    gap: 8px;
+  }
+
+  .preview-education-section {
+    margin-top: 18px;
+  }
+
+  .preview-section-heading {
+    font-size: 13px;
+  }
+
+  .preview-education-info h4 {
+    font-size: 12px;
+  }
+
+  .editor-preview-placeholder .preview-education-info p,
+  .editor-preview-placeholder .preview-education-meta p,
+  .preview-education-description {
+    font-size: 11px;
   }
 }

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import API from "../../services/api.js";
 import ResumeEditorHeader from "../../components/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditorForm/ResumeEditorForm.jsx";
+import formatResumeDate from "../../utils/fornatResumeDate.js";
 
 function ResumeEditor() {
   const { id } = useParams();
@@ -193,6 +194,17 @@ function ResumeEditorContent({ id }) {
     }));
   };
 
+  const visibleEducation = (resume?.education || []).filter(
+    (entry) =>
+      entry.degree?.trim() ||
+      entry.institution?.trim() ||
+      entry.fieldOfStudy?.trim() ||
+      entry.startDate ||
+      entry.endDate ||
+      entry.grade?.trim() ||
+      entry.description?.trim(),
+  );
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -308,6 +320,66 @@ function ResumeEditorContent({ id }) {
                     />
                   )}
                 </div>
+                {visibleEducation.length > 0 && (
+                  <section className="preview-education-section">
+                    <h3 className="preview-section-heading">Education</h3>
+
+                    {visibleEducation.map((entry) => {
+                      const startDate = formatResumeDate(entry.startDate);
+
+                      const endDate = entry.currentlyStudying
+                        ? "Present"
+                        : formatResumeDate(entry.endDate);
+
+                      const dateRange = [startDate, endDate]
+                        .filter(Boolean)
+                        .join(" – ");
+
+                      return (
+                        <div
+                          className="preview-education-entry"
+                          key={entry._id || entry.clientId}
+                        >
+                          <div className="preview-education-header">
+                            <div className="preview-education-info">
+                              {entry.degree?.trim() && (
+                                <h4>❖ {entry.degree}</h4>
+                              )}
+
+                              {entry.institution?.trim() && (
+                                <p>{entry.institution}</p>
+                              )}
+
+                              {entry.fieldOfStudy?.trim() && (
+                                <p className="preview-field-of-study">
+                                  {entry.fieldOfStudy}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="preview-education-meta">
+                              {dateRange && <p>{dateRange}</p>}
+
+                              {entry.grade?.trim() && <p>{entry.grade}</p>}
+                            </div>
+                          </div>
+
+                          {entry.description?.trim() && (
+                            <ul className="preview-education-description">
+                              {entry.description
+                                .split(/\r?\n/)
+                                .map((line) => line.trim())
+                                .filter(Boolean)
+                                .map((line, index) => (
+                                  <li key={index}>{line}</li>
+                                ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </section>
+                )}
               </div>
             </div>
           </section>

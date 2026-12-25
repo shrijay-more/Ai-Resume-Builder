@@ -3,10 +3,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import { useState, useEffect } from "react";
 import API from "../../services/api.js";
-import ResumeEditorHeader from "../../components/ResumeEditorHeader/ResumeEditorHeader.jsx";
-import ResumeEditorForm from "../../components/ResumeEditorForm/ResumeEditorForm.jsx";
-import formatResumeDate from "../../utils/fornatResumeDate.js";
-
+import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
+import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
+import formatResumeDate from "../../utils/fornatResumeDate.js"
 function ResumeEditor() {
   const { id } = useParams();
   return <ResumeEditorContent key={id} id={id} />;

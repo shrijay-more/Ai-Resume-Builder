@@ -8,7 +8,7 @@ import ResumeList from "../../components/Dashboard/ResumeList/ResumeList.jsx";
 import { useState, useEffect } from "react";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import API from "../../services/api.js";
-import TemplateSelectionModal from "../../components/TemplateSelectionModal/TemplateSelectionModal.jsx";
+import TemplateSelectionModal from "../../components/Dashboard/TemplateSelectionModal/TemplateSelectionModal.jsx"
 
 function Dashboard() {
   const { user, logout } = useAuth();

@@ -1,0 +1,220 @@
+.work-experience-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.work-experience-empty-message {
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.work-experience-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.work-experience-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.work-experience-entry-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.work-experience-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.work-experience-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.work-experience-field input,
+.work-experience-field select,
+.work-experience-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Placeholder Styles */
+.work-experience-field input::placeholder,
+.work-experience-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Hover States */
+.work-experience-field input:not(:disabled):hover,
+.work-experience-field select:not(:disabled):hover,
+.work-experience-field textarea:not(:disabled):hover {
+  border-color: #94a3b8;
+}
+
+/* Focus States */
+.work-experience-field input:focus,
+.work-experience-field select:focus,
+.work-experience-field textarea:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+/* Employment Type Dropdown */
+.work-experience-field select {
+  cursor: pointer;
+}
+
+.work-experience-field select:has(option[value=""]:checked) {
+  color: #94a3b8;
+}
+
+.work-experience-field select option {
+  color: #172033;
+}
+
+/* Disabled Fields */
+.work-experience-field input:disabled,
+.work-experience-field select:disabled,
+.work-experience-field textarea:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Description Textarea */
+.work-experience-field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Employment Dates Grid */
+.work-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Currently Working Checkbox */
+.work-experience-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-experience-checkbox input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #16a34a;
+  cursor: pointer;
+}
+
+.work-experience-checkbox label {
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* Remove Work Experience Button */
+.work-experience-remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #dc2626;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.work-experience-remove-button:hover {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.work-experience-remove-button:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+/* Add Work Experience Button */
+.work-experience-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px dashed #16a34a;
+  border-radius: 8px;
+  background-color: #f0fdf4;
+  color: #15803d;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.work-experience-add-button:hover {
+  background-color: #dcfce7;
+}
+
+.work-experience-add-button:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+/* Responsive Styling */
+@media (max-width: 480px) {
+  .work-experience-form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .work-experience-entry {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .work-experience-grid {
+    grid-template-columns: 1fr;
+  }
+}

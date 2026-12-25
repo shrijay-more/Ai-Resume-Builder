@@ -5,9 +5,11 @@ import {
   ChevronDown,
   ChevronUp,
   GraduationCap,
+  BriefcaseBusiness,
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
+import WorkExperience from "./WorkExperience/WorkExperience.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -20,8 +22,11 @@ function ResumeEditorForm({
   onAddEducation,
   onEducationChange,
   onRemoveEducation,
+  onAddWorkExperience,
+  onWorkExperienceChange,
+  onRemoveWorkExperience,
 }) {
-  const [activeSection, setActiveSection] = useState("personalDetails");
+  const [activeSection, setActiveSection] = useState(null);
 
   const toggleSection = (section) => {
     setActiveSection((previousSection) =>
@@ -31,7 +36,7 @@ function ResumeEditorForm({
 
   const isPersonalDetailsOpen = activeSection === "personalDetails";
   const isEducationOpen = activeSection === "education";
-
+  const isWorkExperienceOpen = activeSection === "workExperience";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -55,10 +60,7 @@ function ResumeEditorForm({
           )}
         </button>
 
-        <div
-          id="personal-details-content"
-          hidden={!isPersonalDetailsOpen}
-        >
+        <div id="personal-details-content" hidden={!isPersonalDetailsOpen}>
           <PersonalDetails
             profile={resume.profile || {}}
             onChange={onProfileChange}
@@ -98,6 +100,39 @@ function ResumeEditorForm({
             onAdd={onAddEducation}
             onChange={onEducationChange}
             onRemove={onRemoveEducation}
+          />
+        </div>
+      </div>
+
+      {/*Work Experience*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isWorkExperienceOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("workExperience")}
+          aria-expanded={isWorkExperienceOpen}
+          aria-controls="work-experience-content"
+        >
+          <span className="editor-section-title">
+            <BriefcaseBusiness size={20} />
+            <span>Work Experience</span>
+          </span>
+
+          {isWorkExperienceOpen ? (
+            <ChevronUp size={18} />
+          ) : (
+            <ChevronDown size={18} />
+          )}
+        </button>
+
+        <div id="work-experience-content" hidden={!isWorkExperienceOpen}>
+          <WorkExperience
+            workExperience={resume.workExperience || []}
+            onAdd={onAddWorkExperience}
+            onChange={onWorkExperienceChange}
+            onRemove={onRemoveWorkExperience}
           />
         </div>
       </div>

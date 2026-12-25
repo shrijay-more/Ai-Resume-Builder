@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import API from "../../services/api.js";
 import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
-import formatResumeDate from "../../utils/fornatResumeDate.js"
+import formatResumeDate from "../../utils/formatResumeDate.js";
 function ResumeEditor() {
   const { id } = useParams();
   return <ResumeEditorContent key={id} id={id} />;
@@ -204,6 +204,52 @@ function ResumeEditorContent({ id }) {
       entry.description?.trim(),
   );
 
+  const handleAddWorkExperience = () => {
+    const newExperience = {
+      clientId: crypto.randomUUID(),
+      jobTitle: "",
+      companyName: "",
+      employmentType: "",
+      location: "",
+      startDate: "",
+      endDate: "",
+      currentlyWorking: false,
+      description: "",
+    };
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      workExperience: [...(previousResume.workExperience || []), newExperience],
+    }));
+  };
+
+  const handleWorkExperienceChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      workExperience: previousResume.workExperience.map(
+        (experience, experienceIndex) =>
+          experienceIndex === index
+            ? {
+                ...experience,
+                [field]: value,
+                ...(field === "currentlyWorking" && value
+                  ? { endDate: "" }
+                  : {}),
+              }
+            : experience,
+      ),
+    }));
+  };
+
+  const handleRemoveWorkExperience = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      workExperience: previousResume.workExperience.filter(
+        (_, experienceIndex) => experienceIndex !== index,
+      ),
+    }));
+  };
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -257,6 +303,9 @@ function ResumeEditorContent({ id }) {
               onAddEducation={handleAddEducation}
               onEducationChange={handleEducationChange}
               onRemoveEducation={handleRemoveEducation}
+              onAddWorkExperience={handleAddWorkExperience}
+              onWorkExperienceChange={handleWorkExperienceChange}
+              onRemoveWorkExperience={handleRemoveWorkExperience}
             />
           </section>
           <section className="editor-preview-panel">

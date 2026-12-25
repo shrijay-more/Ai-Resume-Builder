@@ -5,6 +5,7 @@ import Features from "../../components/HomePage/Features/Features.jsx";
 import HowitWorks from "../../components/HomePage/HowItWorks/HowitWorks.jsx";
 import CTA from "../../components/HomePage/CTA/CTA.jsx";
 import Footer from "../../components/HomePage/Footer/Footer.jsx";
+
 function Home() {
   return (
     <>

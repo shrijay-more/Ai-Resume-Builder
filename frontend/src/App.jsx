@@ -6,10 +6,10 @@ import Register from "./pages/Register/Register.jsx";
 import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
-import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 import NotFound from "./pages/Error/NotFound.jsx";
-import PublicRoute from "./components/publicRoute/publicRoute.jsx";
 import ResumeEditor from "./pages/ResumeEditor/ResumeEditor.jsx";
+import PublicRoute from "./components/Routes/publicRoute/publicRoute.jsx";
+import ProtectedRoute from "./components/Routes/ProtectedRoute/ProtectedRoute.jsx";
 
 function App() {
   return (

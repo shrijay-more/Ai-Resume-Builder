@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import useAuth from "../../context/useAuth.js";
-import getRedirectPath from "../../utils/getRedirectPath.js";
+import useAuth from "../../../context/useAuth.js";
+import getRedirectPath from "../../../utils/getRedirectPath.js";
 
 function PublicRoute() {
   const { isAuthenticated, isAuthLoading } = useAuth();

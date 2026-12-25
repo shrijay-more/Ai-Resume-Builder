@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardSidebar from "../../components/Dashboard/DashboardSidebar/DashboardSidebar.jsx";
 import DashboardHeader from "../../components/Dashboard/DashboardHeader/DashboardHeader.jsx";
 import DashboardWelcome from "../../components/Dashboard/DashboardWelcome/DashboardWelcome.jsx";
-import ResumeList from "../../components/ResumeList/ResumeList.jsx";
+import ResumeList from "../../components/Dashboard/ResumeList/ResumeList.jsx";
 import { useState, useEffect } from "react";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import API from "../../services/api.js";

@@ -66,7 +66,7 @@ function Dashboard() {
   };
 
   const handleEditResume = (resumeId) => {
-    console.log("Edit resume:", resumeId);
+    navigate(`/resume/${resumeId}/edit`)
   };
 
   const handleDeleteResume = async (resumeId) => {

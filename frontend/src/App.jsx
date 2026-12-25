@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 import NotFound from "./pages/Error/NotFound.jsx";
 import PublicRoute from "./components/publicRoute/publicRoute.jsx";
+import ResumeEditor from "./pages/ResumeEditor/ResumeEditor.jsx";
 
 function App() {
   return (
@@ -28,7 +29,9 @@ function App() {
           <Route path="*" element={<NotFound />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/resume/:id/edit" element={<ResumeEditor/>}/>
           </Route>
+
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -88,6 +88,12 @@ function Professional({ resume }) {
       getSafeUrl(certification.credentialUrl),
   );
 
+  const visibleAchievements = (resume.achievements || []).filter(
+    (achievement) =>
+      achievement.title?.trim() ||
+      achievement.description?.trim() ||
+      formatResumeDate(achievement.date),
+  );
   return (
     <article className="professional-template">
       {/* Personal Details */}
@@ -134,7 +140,7 @@ function Professional({ resume }) {
       </header>
 
       {/* Professional Summary */}
-
+      
       {/* Education */}
       {visibleEducation.length > 0 && (
         <section className="professional-section">
@@ -399,8 +405,44 @@ function Professional({ resume }) {
           })}
         </section>
       )}
-      
+
       {/* Achievements */}
+      {visibleAchievements.length > 0 && (
+        <section className="professional-section">
+          <h2 className="professional-section-heading">Achievements</h2>
+
+          {visibleAchievements.map((achievement) => {
+            const achievementDate = formatResumeDate(achievement.date);
+
+            return (
+              <div
+                className="professional-entry"
+                key={achievement._id || achievement.clientId}
+              >
+                <div className="professional-entry-header">
+                  <div className="professional-entry-info">
+                    {achievement.title?.trim() && (
+                      <h3>{achievement.title.trim()}</h3>
+                    )}
+                  </div>
+
+                  {achievementDate && (
+                    <div className="professional-entry-meta">
+                      <p>{achievementDate}</p>
+                    </div>
+                  )}
+                </div>
+
+                {achievement.description?.trim() && (
+                  <p className="professional-entry-description">
+                    {achievement.description.trim()}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
     </article>
   );
 }

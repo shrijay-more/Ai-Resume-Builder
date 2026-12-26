@@ -7,8 +7,9 @@ import {
   GraduationCap,
   BriefcaseBusiness,
   FolderCode,
+  Trophy,
   Lightbulb,
-  Award
+  Award,
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
@@ -16,6 +17,7 @@ import WorkExperience from "./WorkExperience/WorkExperience.jsx";
 import Projects from "./Projects/Projects.jsx";
 import Skills from "./Skills/Skills.jsx";
 import Certifications from "./Certifications/Certifications";
+import Achievements from "./Achievements/Achievements.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -40,6 +42,9 @@ function ResumeEditorForm({
   onAddCertification,
   onCertificationChange,
   onRemoveCertification,
+  onAddAchievement,
+  onAchievementChange,
+  onRemoveAchievement,
 }) {
   const [activeSection, setActiveSection] = useState(null);
 
@@ -55,6 +60,7 @@ function ResumeEditorForm({
   const isProjectsOpen = activeSection === "projects";
   const isSkillsOpen = activeSection === "skills";
   const isCertificationsOpen = activeSection === "certifications";
+  const isAchievementsOpen = activeSection === "achievements";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -242,6 +248,39 @@ function ResumeEditorForm({
             onAdd={onAddCertification}
             onChange={onCertificationChange}
             onRemove={onRemoveCertification}
+          />
+        </div>
+      </div>
+
+      {/*Achievements*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isAchievementsOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("achievements")}
+          aria-expanded={isAchievementsOpen}
+          aria-controls="achievements-content"
+        >
+          <span className="editor-section-title">
+            <Trophy size={20} />
+            <span>Achievements</span>
+          </span>
+
+          {isAchievementsOpen ? (
+            <ChevronUp size={20} />
+          ) : (
+            <ChevronDown size={20} />
+          )}
+        </button>
+
+        <div id="achievements-content" hidden={!isAchievementsOpen}>
+          <Achievements
+            achievements={resume.achievements || []}
+            onAdd={onAddAchievement}
+            onChange={onAchievementChange}
+            onRemove={onRemoveAchievement}
           />
         </div>
       </div>

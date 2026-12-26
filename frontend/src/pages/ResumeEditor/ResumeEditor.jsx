@@ -365,6 +365,42 @@ function ResumeEditorContent({ id }) {
       ),
     }));
   };
+
+  const handleAddAchievement = () => {
+    const newAchievement = {
+      clientId: crypto.randomUUID(),
+      title: "",
+      description: "",
+      date: "",
+    };
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      achievements: [...(previousResume.achievements || []), newAchievement],
+    }));
+  };
+
+  const handleAchievementChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      achievements: previousResume.achievements.map(
+        (achievement, achievementIndex) =>
+          achievementIndex === index
+            ? { ...achievement, [field]: value }
+            : achievement,
+      ),
+    }));
+  };
+
+  const handleRemoveAchievement = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      achievements: previousResume.achievements.filter(
+        (_, achievementIndex) => achievementIndex !== index,
+      ),
+    }));
+  };
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -435,6 +471,9 @@ function ResumeEditorContent({ id }) {
               onAddCertification={handleAddCertification}
               onCertificationChange={handleCertificationChange}
               onRemoveCertification={handleRemoveCertification}
+              onAddAchievement={handleAddAchievement}
+              onAchievementChange={handleAchievementChange}
+              onRemoveAchievement={handleRemoveAchievement}
             />
           </section>
 

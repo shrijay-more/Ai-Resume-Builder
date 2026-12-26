@@ -5,14 +5,17 @@ import { useState, useEffect } from "react";
 import API from "../../services/api.js";
 import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
-import formatResumeDate from "../../utils/formatResumeDate.js";
+import ResumePreview from "../../components/ResumeEditor/ResumePreview/ResumePreview.jsx";
+
 function ResumeEditor() {
   const { id } = useParams();
+
   return <ResumeEditorContent key={id} id={id} />;
 }
 
 function ResumeEditorContent({ id }) {
   const navigate = useNavigate();
+
   const [resume, setResume] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -21,7 +24,6 @@ function ResumeEditorContent({ id }) {
   const [isRemovingPicture, setIsRemovingPicture] = useState(false);
   const [pictureError, setPictureError] = useState("");
 
-  // Fetch individual resume data
   useEffect(() => {
     const controller = new AbortController();
 
@@ -38,7 +40,6 @@ function ResumeEditorContent({ id }) {
         if (controller.signal.aborted) return;
 
         setResume(null);
-
         setError(
           error.response?.data?.message ||
             "Failed to load resume. Please try again.",
@@ -50,7 +51,6 @@ function ResumeEditorContent({ id }) {
         }
       });
 
-    // Cancel the pending request during cleanup
     return () => {
       controller.abort();
     };
@@ -80,9 +80,11 @@ function ResumeEditorContent({ id }) {
     if (!file || isUploadingPicture || isRemovingPicture) {
       return;
     }
+
     setPictureError("");
 
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
     if (!allowedTypes.includes(file.type)) {
       setPictureError("Only JPEG, PNG and WebP images are allowed.");
       return;
@@ -97,8 +99,10 @@ function ResumeEditorContent({ id }) {
 
     try {
       setIsUploadingPicture(true);
+
       const formData = new FormData();
       formData.append("profilePicture", file);
+
       const response = await API.post(
         `/resumes/${id}/profile-picture`,
         formData,
@@ -127,10 +131,13 @@ function ResumeEditorContent({ id }) {
     ) {
       return;
     }
+
     try {
       setIsRemovingPicture(true);
       setPictureError("");
+
       await API.delete(`/resumes/${id}/profile-picture`);
+
       setResume((previousResume) => ({
         ...previousResume,
         profile: {
@@ -149,8 +156,8 @@ function ResumeEditorContent({ id }) {
   };
 
   const handleAddEducation = () => {
-    const newEduaction = {
-      clientID: crypto.randomUUID(),
+    const newEducation = {
+      clientId: crypto.randomUUID(),
       degree: "",
       institution: "",
       fieldOfStudy: "",
@@ -163,7 +170,7 @@ function ResumeEditorContent({ id }) {
 
     setResume((previousResume) => ({
       ...previousResume,
-      education: [...(previousResume.education || []), newEduaction],
+      education: [...(previousResume.education || []), newEducation],
     }));
   };
 
@@ -192,17 +199,6 @@ function ResumeEditorContent({ id }) {
       ),
     }));
   };
-
-  const visibleEducation = (resume?.education || []).filter(
-    (entry) =>
-      entry.degree?.trim() ||
-      entry.institution?.trim() ||
-      entry.fieldOfStudy?.trim() ||
-      entry.startDate ||
-      entry.endDate ||
-      entry.grade?.trim() ||
-      entry.description?.trim(),
-  );
 
   const handleAddWorkExperience = () => {
     const newExperience = {
@@ -253,6 +249,7 @@ function ResumeEditorContent({ id }) {
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
+
       {isLoading ? (
         <div className="editor-status-wrapper">
           <div className="editor-loading" role="status">
@@ -261,6 +258,7 @@ function ResumeEditorContent({ id }) {
               className="editor-spinner"
               aria-hidden="true"
             />
+
             <h3>Loading your resume...</h3>
             <p>Please wait a moment</p>
           </div>
@@ -273,8 +271,10 @@ function ResumeEditorContent({ id }) {
               className="editor-error-icon"
               aria-hidden="true"
             />
+
             <h3>Unable to load resume</h3>
             <p role="alert">{error || "No resume data available"}</p>
+
             <button
               type="button"
               className="editor-retry-button"
@@ -292,6 +292,7 @@ function ResumeEditorContent({ id }) {
               <h2>Resume Details</h2>
               <p>Build your professional resume.</p>
             </div>
+
             <ResumeEditorForm
               resume={resume}
               onProfileChange={handleProfileChange}
@@ -308,133 +309,11 @@ function ResumeEditorContent({ id }) {
               onRemoveWorkExperience={handleRemoveWorkExperience}
             />
           </section>
-          <section className="editor-preview-panel">
-            <div className="editor-preview-heading">
-              <h2>Live Preview</h2>
-              <span className="editor-template-label">
-                {resume.selectedTemplate}
-              </span>
-            </div>
-            <div className="editor-preview-canvas">
-              <div className="editor-preview-placeholder">
-                <div
-                  className={`preview-profile-header ${
-                    resume.profile?.profilePicture
-                      ? "preview-profile-with-picture"
-                      : ""
-                  }`}
-                >
-                  <div className="preview-profile-info">
-                    <h2>
-                      {[resume.profile?.firstName, resume.profile?.lastName]
-                        .filter(Boolean)
-                        .join(" ") || "Your Name"}
-                    </h2>
 
-                    {resume.profile?.professionalTitle && (
-                      <p>{resume.profile.professionalTitle}</p>
-                    )}
-
-                    <p>
-                      {[resume.profile?.email, resume.profile?.phone]
-                        .filter(Boolean)
-                        .join(" | ")}
-                    </p>
-
-                    <p>
-                      {[resume.profile?.city, resume.profile?.country]
-                        .filter(Boolean)
-                        .join(", ")}
-                    </p>
-
-                    {resume.profile?.linkedinUrl && (
-                      <p>{resume.profile.linkedinUrl}</p>
-                    )}
-
-                    {resume.profile?.githubUrl && (
-                      <p>{resume.profile.githubUrl}</p>
-                    )}
-
-                    {resume.profile?.portfolioUrl && (
-                      <p>{resume.profile.portfolioUrl}</p>
-                    )}
-                  </div>
-
-                  {resume.profile?.profilePicture && (
-                    <img
-                      src={resume.profile.profilePicture}
-                      alt="Resume profile"
-                      className="preview-profile-picture"
-                    />
-                  )}
-                </div>
-                {visibleEducation.length > 0 && (
-                  <section className="preview-education-section">
-                    <h3 className="preview-section-heading">Education</h3>
-
-                    {visibleEducation.map((entry) => {
-                      const startDate = formatResumeDate(entry.startDate);
-
-                      const endDate = entry.currentlyStudying
-                        ? "Present"
-                        : formatResumeDate(entry.endDate);
-
-                      const dateRange = [startDate, endDate]
-                        .filter(Boolean)
-                        .join(" – ");
-
-                      return (
-                        <div
-                          className="preview-education-entry"
-                          key={entry._id || entry.clientId}
-                        >
-                          <div className="preview-education-header">
-                            <div className="preview-education-info">
-                              {entry.degree?.trim() && (
-                                <h4>❖ {entry.degree}</h4>
-                              )}
-
-                              {entry.institution?.trim() && (
-                                <p>{entry.institution}</p>
-                              )}
-
-                              {entry.fieldOfStudy?.trim() && (
-                                <p className="preview-field-of-study">
-                                  {entry.fieldOfStudy}
-                                </p>
-                              )}
-                            </div>
-
-                            <div className="preview-education-meta">
-                              {dateRange && <p>{dateRange}</p>}
-
-                              {entry.grade?.trim() && <p>{entry.grade}</p>}
-                            </div>
-                          </div>
-
-                          {entry.description?.trim() && (
-                            <ul className="preview-education-description">
-                              {entry.description
-                                .split(/\r?\n/)
-                                .map((line) => line.trim())
-                                .filter(Boolean)
-                                .map((line, index) => (
-                                  <li key={index}>{line}</li>
-                                ))}
-                            </ul>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </section>
-                )}
-              </div>
-            </div>
-          </section>
+          <ResumePreview resume={resume} />
         </main>
       )}
     </div>
   );
 }
-
 export default ResumeEditor;

@@ -1,0 +1,74 @@
+/* Preview Panel */
+.resume-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  min-height: 0;
+  padding: 28px;
+  background-color: #f1f5f9;
+  overflow-y: auto;
+}
+
+/* Preview Toolbar */
+.resume-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.resume-preview-toolbar h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #172033;
+}
+
+.resume-preview-template-label {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Document Canvas */
+
+.resume-preview-canvas {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.resume-preview-document {
+  width: 100%;
+  max-width: 794px;
+  min-width: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Preview */
+
+@media (max-width: 1024px) {
+  .resume-preview-panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .resume-preview-panel {
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-preview-panel {
+    padding: 16px;
+  }
+}

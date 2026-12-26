@@ -6,16 +6,12 @@
   background-color: #f8fafc;
 }
 
-/* Loading and error wrapper */
-
 .editor-status-wrapper {
   width: 100%;
   padding: 32px;
   min-height: 0;
   overflow-y: auto;
 }
-
-/* Editor workspace */
 
 .editor-workspace {
   display: grid;
@@ -25,8 +21,6 @@
   min-height: 0;
   overflow: hidden;
 }
-
-/* Left form panel */
 
 .editor-form-panel {
   min-width: 0;
@@ -53,110 +47,6 @@
   color: #64748b;
   line-height: 1.5;
 }
-
-/* Right preview panel */
-
-.editor-preview-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-  min-height: 0;
-  padding: 28px;
-  background-color: #f1f5f9;
-  overflow-y: auto;
-}
-
-.editor-preview-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.editor-preview-heading h2 {
-  font-size: 20px;
-  font-weight: 600;
-  color: #172033;
-}
-
-.editor-template-label {
-  padding: 6px 12px;
-  border-radius: 20px;
-  background-color: #dcfce7;
-  color: #15803d;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-/* Resume preview canvas */
-
-.editor-preview-canvas {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  flex-shrink: 0;
-}
-
-/* Temporary A4 resume preview */
-
-.editor-preview-placeholder {
-  width: 100%;
-  max-width: 794px;
-  aspect-ratio: 210 / 297;
-  padding: 32px;
-  background-color: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.editor-preview-placeholder h2 {
-  font-size: 24px;
-  color: #172033;
-}
-
-.editor-preview-placeholder p {
-  margin-top: 8px;
-  font-size: 14px;
-  color: #64748b;
-}
-
-.preview-profile-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 20px;
-}
-
-.preview-profile-info {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-}
-
-.preview-profile-with-picture {
-  justify-content: space-between;
-}
-
-.preview-profile-with-picture .preview-profile-info {
-  text-align: left;
-}
-
-.preview-profile-picture {
-  display: block;
-  width: 96px;
-  height: 120px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border-radius: 2px;
-}
-
-/* Loading and error states */
 
 .editor-loading,
 .editor-error {
@@ -189,8 +79,6 @@
   line-height: 1.6;
 }
 
-/* Loading spinner */
-
 .editor-spinner {
   color: #15803d;
   animation: editor-spin 0.8s linear infinite;
@@ -205,14 +93,6 @@
     transform: rotate(360deg);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .editor-spinner {
-    animation: none;
-  }
-}
-
-/* Error icon and retry button */
 
 .editor-error-icon {
   color: #dc2626;
@@ -245,86 +125,14 @@
   outline-offset: 3px;
 }
 
-.preview-education-section {
-  margin-top: 24px;
-  text-align: left;
-  color: #111111;
+@media (prefers-reduced-motion: reduce) {
+  .editor-spinner {
+    animation: none;
+  }
 }
-
-.preview-section-heading {
-  margin-bottom: 12px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #111111;
-  font-size: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.preview-education-entry {
-  margin-bottom: 14px;
-  break-inside: avoid;
-}
-
-.preview-education-entry:last-child {
-  margin-bottom: 0;
-}
-
-.preview-education-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.preview-education-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.preview-education-info h4 {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.preview-education-meta {
-  flex-shrink: 0;
-  max-width: 45%;
-  text-align: right;
-}
-.editor-preview-placeholder .preview-education-info p,
-.editor-preview-placeholder .preview-education-meta p {
-  margin: 3px 0 0;
-  font-size: 12px;
-  color: #333333;
-  line-height: 1.5;
-}
-
-.preview-field-of-study {
-  font-style: italic;
-}
-
-.preview-education-description {
-  margin-top: 6px;
-  padding-left: 20px;
-  list-style-type: square;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #333333;
-}
-
-.preview-education-description li {
-  margin-bottom: 3px;
-}
-
-.preview-education-description li:last-child {
-  margin-bottom: 0;
-}
-/* Tablet responsiveness */
 
 @media (max-width: 1024px) {
-  .editor-form-panel,
-  .editor-preview-panel {
+  .editor-form-panel {
     padding: 20px;
   }
 
@@ -332,8 +140,6 @@
     padding: 24px;
   }
 }
-
-/* Mobile responsiveness */
 
 @media (max-width: 768px) {
   .resume-editor {
@@ -353,7 +159,6 @@
   }
 
   .editor-form-panel,
-  .editor-preview-panel,
   .editor-status-wrapper {
     overflow-y: visible;
   }
@@ -363,45 +168,9 @@
   }
 }
 
-/* Small mobile screens */
-
 @media (max-width: 480px) {
   .editor-form-panel,
-  .editor-preview-panel,
   .editor-status-wrapper {
     padding: 16px;
-  }
-
-  .editor-preview-placeholder {
-    padding: 20px;
-  }
-  .preview-profile-header {
-    gap: 12px;
-  }
-
-  .preview-profile-picture {
-    width: 64px;
-    height: 80px;
-  }
-  .preview-education-header {
-    gap: 8px;
-  }
-
-  .preview-education-section {
-    margin-top: 18px;
-  }
-
-  .preview-section-heading {
-    font-size: 13px;
-  }
-
-  .preview-education-info h4 {
-    font-size: 12px;
-  }
-
-  .editor-preview-placeholder .preview-education-info p,
-  .editor-preview-placeholder .preview-education-meta p,
-  .preview-education-description {
-    font-size: 11px;
   }
 }

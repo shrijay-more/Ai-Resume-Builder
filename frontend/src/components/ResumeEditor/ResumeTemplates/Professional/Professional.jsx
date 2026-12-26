@@ -66,6 +66,18 @@ function Professional({ resume }) {
       project.endDate,
   );
 
+  const visibleSkills = (resume.skills || [])
+    .map((skill) => ({
+      ...skill,
+      category: skill.category?.trim() || "",
+      items: [
+        ...new Set(
+          (skill.items || []).map((item) => item.trim()).filter(Boolean),
+        ),
+      ],
+    }))
+    .filter((skill) => skill.category && skill.items.length > 0);
+
   return (
     <article className="professional-template">
       {/* Personal Details */}
@@ -295,7 +307,22 @@ function Professional({ resume }) {
       )}
 
       {/* Skills */}
+      {visibleSkills.length > 0 && (
+        <section className="professional-section">
+          <h2 className="professional-section-heading">Skills</h2>
 
+          <div className="professional-skills-list">
+            {visibleSkills.map((skill) => (
+              <p
+                className="professional-skill-category"
+                key={skill._id || skill.clientId}
+              >
+                <strong>{skill.category}:</strong> {skill.items.join(", ")}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
       {/* Certifications */}
 
       {/* Achievements */}

@@ -6,12 +6,14 @@ import {
   ChevronUp,
   GraduationCap,
   BriefcaseBusiness,
-  FolderCode
+  FolderCode,
+  Lightbulb
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
 import WorkExperience from "./WorkExperience/WorkExperience.jsx";
 import Projects from "./Projects/Projects.jsx";
+import Skills from "./Skills/Skills.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -30,6 +32,9 @@ function ResumeEditorForm({
   onAddProject,
   onProjectChange,
   onRemoveProject,
+  onAddSkillCategory,
+  onSkillCategoryChange,
+  onRemoveSkillCategory,
 }) {
   const [activeSection, setActiveSection] = useState(null);
 
@@ -43,6 +48,7 @@ function ResumeEditorForm({
   const isEducationOpen = activeSection === "education";
   const isWorkExperienceOpen = activeSection === "workExperience";
   const isProjectsOpen = activeSection === "projects";
+  const isSkillsOpen = activeSection === "skills";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -143,7 +149,7 @@ function ResumeEditorForm({
         </div>
       </div>
 
-      {/*Projetc*/}
+      {/*Projects*/}
       <div className="editor-form-section">
         <button
           type="button"
@@ -168,6 +174,35 @@ function ResumeEditorForm({
             onAdd={onAddProject}
             onChange={onProjectChange}
             onRemove={onRemoveProject}
+          />
+        </div>
+      </div>
+
+      {/*Skills*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isSkillsOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("skills")}
+          aria-expanded={isSkillsOpen}
+          aria-controls="skills-content"
+        >
+          <span className="editor-section-title">
+            <Lightbulb size={20} />
+            <span>Skills</span>
+          </span>
+
+          {isSkillsOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+        </button>
+
+        <div id="skills-content" hidden={!isSkillsOpen}>
+          <Skills
+            skills={resume.skills || []}
+            onAdd={onAddSkillCategory}
+            onChange={onSkillCategoryChange}
+            onRemove={onRemoveSkillCategory}
           />
         </div>
       </div>

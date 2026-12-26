@@ -294,6 +294,37 @@ function ResumeEditorContent({ id }) {
     }));
   };
 
+  const handleAddSkillCategory = () => {
+    const newSkillCategory = {
+      clientId: crypto.randomUUID(),
+      category: "",
+      items: [],
+    };
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      skills: [...(previousResume.skills || []), newSkillCategory],
+    }));
+  };
+
+  const handleSkillCategoryChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      skills: previousResume.skills.map((skill, skillIndex) =>
+        skillIndex === index ? { ...skill, [field]: value } : skill,
+      ),
+    }));
+  };
+
+  const handleRemoveSkillCategory = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      skills: previousResume.skills.filter(
+        (_, skillIndex) => skillIndex !== index,
+      ),
+    }));
+  };
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -358,6 +389,9 @@ function ResumeEditorContent({ id }) {
               onAddProject={handleAddProject}
               onProjectChange={handleProjectChange}
               onRemoveProject={handleRemoveProject}
+              onAddSkillCategory={handleAddSkillCategory}
+              onSkillCategoryChange={handleSkillCategoryChange}
+              onRemoveSkillCategory={handleRemoveSkillCategory}
             />
           </section>
 

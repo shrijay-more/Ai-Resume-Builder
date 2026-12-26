@@ -11,8 +11,17 @@ const app = express();
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
-  })
+  }),
 );
+
+const resumeJsonParser = express.json({ limit: "5mb" });
+app.use("/api/resumes/:id", (req, res, next) => {
+  if (req.method === "PATCH") {
+    return resumeJsonParser(req, res, next);
+  }
+
+  next();
+});
 
 app.use(express.json());
 

@@ -55,6 +55,7 @@ function Dashboard() {
       const newResume = response.data.resume;
       setResumes((previousResumes) => [newResume, ...previousResumes]);
       setIsTemplateModalOpen(false);
+      navigate(`/resume/${newResume._id}/edit`);
     } catch (error) {
       setCreateError(
         error?.response?.data?.message ||

@@ -6,6 +6,27 @@ import {
   SUPPORTED_TEMPLATES,
   DEFAULT_TEMPLATE,
 } from "../constants/resumeTemplates.js";
+import {
+  allowedFields,
+  allowedProfileFields,
+  arraySectionFields,
+  resumeLimits,
+} from "../constants/Fields.js";
+const getEntryFieldMaxLength = (field) => {
+  if (field === "description") {
+    return resumeLimits.entryFields.description;
+  }
+
+  if (field === "date" || field.endsWith("Date")) {
+    return resumeLimits.entryFields.date;
+  }
+
+  if (field.endsWith("Url")) {
+    return resumeLimits.entryFields.url;
+  }
+
+  return resumeLimits.entryFields.defaultString;
+};
 
 export const createResume = async (req, res) => {
   try {
@@ -113,7 +134,6 @@ export const updateResume = async (req, res) => {
     const { id } = req.params;
     const updates = req.body;
 
-    // Validate resume ID
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -121,7 +141,6 @@ export const updateResume = async (req, res) => {
       });
     }
 
-    // Validate request body
     if (
       !updates ||
       typeof updates !== "object" ||
@@ -134,7 +153,6 @@ export const updateResume = async (req, res) => {
       });
     }
 
-    // Find resume belonging to the logged-in user
     const resume = await Resume.findOne({
       _id: id,
       userId: req.user._id,
@@ -147,20 +165,6 @@ export const updateResume = async (req, res) => {
       });
     }
 
-    // Allowed fields
-    const allowedFields = [
-      "title",
-      "selectedTemplate",
-      "profile",
-      "education",
-      "workExperience",
-      "projects",
-      "skills",
-      "certifications",
-      "achievements",
-    ];
-
-    // Reject unsupported fields
     const invalidFields = Object.keys(updates).filter(
       (field) => !allowedFields.includes(field),
     );
@@ -172,7 +176,6 @@ export const updateResume = async (req, res) => {
       });
     }
 
-    // Update resume title
     if (updates.title !== undefined) {
       if (typeof updates.title !== "string" || !updates.title.trim()) {
         return res.status(400).json({
@@ -180,11 +183,16 @@ export const updateResume = async (req, res) => {
           message: "Resume title must be a non-empty string",
         });
       }
-
-      resume.title = updates.title.trim();
+      const trimmedTitle = updates.title.trim();
+      if (trimmedTitle.length > resumeLimits.title) {
+        return res.status(400).json({
+          success: false,
+          message: `Resume title must not exceed ${resumeLimits.title} characters`,
+        });
+      }
+      resume.title = trimmedTitle;
     }
 
-    // Only one template is currently supported
     if (updates.selectedTemplate !== undefined) {
       if (!SUPPORTED_TEMPLATES.includes(updates.selectedTemplate)) {
         return res.status(400).json({
@@ -192,11 +200,9 @@ export const updateResume = async (req, res) => {
           message: "Invalid resume template",
         });
       }
-
       resume.selectedTemplate = updates.selectedTemplate;
     }
 
-    // Update Profile
     if (updates.profile !== undefined) {
       if (
         !updates.profile ||
@@ -208,20 +214,6 @@ export const updateResume = async (req, res) => {
           message: "Profile must be an object",
         });
       }
-
-      const allowedProfileFields = [
-        "firstName",
-        "lastName",
-        "professionalTitle",
-        "email",
-        "phone",
-        "city",
-        "country",
-        "linkedinUrl",
-        "githubUrl",
-        "portfolioUrl",
-        "professionalSummary",
-      ];
 
       const invalidProfileFields = Object.keys(updates.profile).filter(
         (field) => !allowedProfileFields.includes(field),
@@ -235,27 +227,27 @@ export const updateResume = async (req, res) => {
       }
 
       for (const [field, value] of Object.entries(updates.profile)) {
-        if (value !== null && typeof value !== "string") {
+        if (typeof value !== "string") {
           return res.status(400).json({
             success: false,
             message: `${field} must be a string`,
           });
         }
+
+        const maxLength = resumeLimits.profile[field];
+        if (value.length > maxLength) {
+          return res.status(400).json({
+            success: false,
+            message: `${field} must not exceed ${maxLength} characters`,
+          });
+        }
       }
 
       resume.profile = resume.profile || {};
-
       Object.assign(resume.profile, updates.profile);
     }
 
-    // Update array-based sections
-    const arraySections = [
-      "education",
-      "workExperience",
-      "projects",
-      "certifications",
-      "achievements",
-    ];
+    const arraySections = Object.keys(arraySectionFields);
 
     for (const section of arraySections) {
       if (updates[section] !== undefined) {
@@ -265,70 +257,128 @@ export const updateResume = async (req, res) => {
             message: `${section} must be an array`,
           });
         }
+        const maxEntries = resumeLimits.sectionEntries[section];
+        if (updates[section].length > maxEntries) {
+          return res.status(400).json({
+            success: false,
+            message: `${section} must not contain more than ${maxEntries} entries`,
+          });
+        }
+        const seenIds = new Set();
+        const existingIds = new Set(
+          resume[section].map((entry) => entry._id.toString()),
+        );
 
+        for (const [index, entry] of updates[section].entries()) {
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+            return res.status(400).json({
+              success: false,
+              message: `${section} entry ${index + 1} must be an object`,
+            });
+          }
+
+          if (entry._id !== undefined) {
+            if (
+              typeof entry._id !== "string" ||
+              !mongoose.isObjectIdOrHexString(entry._id)
+            ) {
+              return res.status(400).json({
+                success: false,
+                message: `Invalid ID in ${section} entry ${index + 1}`,
+              });
+            }
+
+            const entryId = entry._id.toLowerCase();
+            if (!existingIds.has(entryId)) {
+              return res.status(400).json({
+                success: false,
+                message: `Unknown ID in ${section} entry ${index + 1}`,
+              });
+            }
+
+            if (seenIds.has(entryId)) {
+              return res.status(400).json({
+                success: false,
+                message: `Duplicate ID in ${section} entry ${index + 1}`,
+              });
+            }
+            seenIds.add(entryId);
+          }
+
+          const allowedEntryFields = arraySectionFields[section];
+          const invalidEntryFields = Object.keys(entry).filter(
+            (field) =>
+              field !== "_id" && !Object.hasOwn(allowedEntryFields, field),
+          );
+
+          if (invalidEntryFields.length > 0) {
+            return res.status(400).json({
+              success: false,
+              message: `Invalid fields in ${section} entry ${index + 1}: ${invalidEntryFields.join(", ")}`,
+            });
+          }
+
+          for (const [field, value] of Object.entries(entry)) {
+            if (field === "_id") {
+              continue;
+            }
+
+            const expectedType = allowedEntryFields[field];
+            const isValid =
+              expectedType === "stringArray"
+                ? Array.isArray(value) &&
+                  value.every((item) => typeof item === "string")
+                : typeof value === expectedType;
+
+            if (!isValid) {
+              return res.status(400).json({
+                success: false,
+                message: `${field} in ${section} entry ${index + 1} must be ${
+                  expectedType === "stringArray"
+                    ? "an array of strings"
+                    : `a ${expectedType}`
+                }`,
+              });
+            }
+            if (expectedType === "string") {
+              const maxLength = getEntryFieldMaxLength(field);
+
+              if (value.length > maxLength) {
+                return res.status(400).json({
+                  success: false,
+                  message: `${field} in ${section} entry ${index + 1} must not exceed ${maxLength} characters`,
+                });
+              }
+            }
+            if (expectedType === "stringArray") {
+              const maxItems = resumeLimits.entryFields.stringArrayItems;
+              const maxItemLength =
+                resumeLimits.entryFields.stringArrayItemLength;
+
+              if (value.length > maxItems) {
+                return res.status(400).json({
+                  success: false,
+                  message: `${field} in ${section} entry ${index + 1} must not contain more than ${maxItems} items`,
+                });
+              }
+
+              const oversizedItemIndex = value.findIndex(
+                (item) => item.length > maxItemLength,
+              );
+
+              if (oversizedItemIndex !== -1) {
+                return res.status(400).json({
+                  success: false,
+                  message: `Item ${oversizedItemIndex + 1} in ${field} of ${section} entry ${index + 1} must not exceed ${maxItemLength} characters`,
+                });
+              }
+            }
+          }
+        }
         resume[section] = updates[section];
       }
     }
-
-    // Update Skills
-    if (updates.skills !== undefined) {
-      if (!Array.isArray(updates.skills)) {
-        return res.status(400).json({
-          success: false,
-          message: "Skills must be an array",
-        });
-      }
-
-      const validatedSkills = [];
-      for (const [index, skill] of updates.skills.entries()) {
-        if (!skill || typeof skill !== "object" || Array.isArray(skill)) {
-          return res.status(400).json({
-            success: false,
-            message: `Skill category ${index + 1} must be an object`,
-          });
-        }
-
-        if (typeof skill.category !== "string" || !skill.category.trim()) {
-          return res.status(400).json({
-            success: false,
-            message: `Category name is required for skill category ${index + 1}`,
-          });
-        }
-
-        if (
-          !Array.isArray(skill.items) ||
-          !skill.items.every((item) => typeof item === "string")
-        ) {
-          return res.status(400).json({
-            success: false,
-            message: `Items in skill category ${index + 1} must be an array of strings`,
-          });
-        }
-
-        const cleanedItems = skill.items
-          .map((item) => item.trim())
-          .filter(Boolean);
-
-        if (cleanedItems.length === 0) {
-          return res.status(400).json({
-            success: false,
-            message: `Add at least one skill to ${skill.category.trim()}`,
-          });
-        }
-
-        validatedSkills.push({
-          ...(skill._id !== undefined && { _id: skill._id }),
-          category: skill.category.trim(),
-          items: [...new Set(cleanedItems)],
-        });
-      }
-
-      resume.skills = validatedSkills;
-    }
-
-    // Save updated resume
     await resume.save();
-
     return res.status(200).json({
       success: true,
       message: "Resume updated successfully",
@@ -336,14 +386,12 @@ export const updateResume = async (req, res) => {
     });
   } catch (error) {
     console.error("Update Resume Error:", error.message);
-
     if (error.name === "ValidationError" || error.name === "CastError") {
       return res.status(400).json({
         success: false,
         message: error.message,
       });
     }
-
     return res.status(500).json({
       success: false,
       message: "Failed to update resume",
@@ -545,20 +593,22 @@ export const removeProfilePicture = async (req, res) => {
     }
 
     // Delete image from Cloudinary
-    const result = await cloudinary.uploader.destroy(publicId);
-
-    if (result.result !== "ok") {
-      return res.status(500).json({
-        success: false,
-        message: "Failed to delete profile picture from Cloudinary",
-      });
-    }
-
-    // Clear image information from MongoDB
     resume.profile.profilePicture = null;
     resume.profile.profilePicturePublicId = null;
 
     await resume.save();
+
+    try {
+      const result = await cloudinary.uploader.destroy(publicId, {
+        invalidate: true,
+      });
+
+      if (result.result !== "ok" && result.result !== "not found") {
+        console.error("Profile picture cleanup failed:", publicId, result);
+      }
+    } catch (error) {
+      console.error("Profile picture cleanup error:", publicId, error.message);
+    }
 
     return res.status(200).json({
       success: true,

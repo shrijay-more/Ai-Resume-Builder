@@ -8,12 +8,12 @@ import {
 const educationSchema = new mongoose.Schema({
   degree: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   institution: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   fieldOfStudy: {
@@ -22,7 +22,7 @@ const educationSchema = new mongoose.Schema({
   },
   startDate: {
     type: String,
-    required: true,
+    default: "",
   },
   endDate: String,
   currentlyStudying: {
@@ -37,19 +37,19 @@ const educationSchema = new mongoose.Schema({
 const workExperienceSchema = new mongoose.Schema({
   jobTitle: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   companyName: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   employmentType: String,
   location: String,
   startDate: {
     type: String,
-    required: true,
+    default: "",
   },
   endDate: String,
   currentlyWorking: {
@@ -63,12 +63,12 @@ const workExperienceSchema = new mongoose.Schema({
 const projectSchema = new mongoose.Schema({
   projectName: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   description: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   technologies: {
@@ -85,12 +85,12 @@ const projectSchema = new mongoose.Schema({
 const certificationSchema = new mongoose.Schema({
   certificationName: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   issuingOrganization: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
   issueDate: String,
@@ -103,7 +103,7 @@ const certificationSchema = new mongoose.Schema({
 const achievementSchema = new mongoose.Schema({
   title: {
     type: String,
-    required: true,
+    default:"",
     trim: true,
   },
   description: String,
@@ -114,7 +114,7 @@ const achievementSchema = new mongoose.Schema({
 const skillCategorySchema = new mongoose.Schema({
   category: {
     type: String,
-    required: true,
+    default: "",
     trim: true,
   },
 

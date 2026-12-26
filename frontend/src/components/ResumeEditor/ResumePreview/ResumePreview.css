@@ -25,15 +25,40 @@
   font-weight: 600;
   color: #172033;
 }
-
-.resume-preview-template-label {
-  padding: 6px 12px;
-  border-radius: 20px;
-  background-color: #dcfce7;
+.resume-template-select {
+  min-width: 180px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
   color: #15803d;
-  font-size: 12px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: capitalize;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.resume-template-select:hover {
+  border-color: #16a34a;
+}
+
+.resume-template-select:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px #dcfce7;
+}
+
+.resume-template-select option {
+  background-color: #ffffff;
+  color: #334155;
+  font-weight: 400;
+}
+
+.resume-template-select option:disabled {
+  color: #94a3b8;
 }
 
 /* Document Canvas */
@@ -70,5 +95,10 @@
 @media (max-width: 480px) {
   .resume-preview-panel {
     padding: 16px;
+  }
+
+  .resume-template-select {
+    min-width: 0;
+    width: 100%;
   }
 }

@@ -8,7 +8,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Profile Header */
 .professional-profile-header {
   display: flex;
   align-items: flex-start;
@@ -70,63 +69,6 @@
   border-radius: 2px;
 }
 
-@media (max-width: 480px) {
-  .professional-template {
-    padding: 20px;
-  }
-
-  .professional-profile-header {
-    gap: 12px;
-  }
-
-  .professional-name {
-    font-size: 22px;
-  }
-
-  .professional-title {
-    font-size: 13px;
-  }
-
-  .professional-contact,
-  .professional-location,
-  .professional-links {
-    font-size: 11px;
-  }
-
-  .professional-profile-picture {
-    width: 64px;
-    height: 80px;
-  }
-  .professional-section {
-    margin-top: 18px;
-  }
-
-  .professional-section-heading {
-    font-size: 13px;
-    margin-bottom: 10px;
-  }
-
-  .professional-entry {
-    margin-bottom: 12px;
-  }
-
-  .professional-entry-header {
-    gap: 8px;
-  }
-
-  .professional-entry-info h3 {
-    font-size: 12px;
-  }
-
-  .professional-entry-info p,
-  .professional-entry-meta p,
-  .professional-entry-description {
-    font-size: 11px;
-  }
-}
-
-/* Common Resume Sections */
-
 .professional-section {
   margin-top: 24px;
   text-align: left;
@@ -143,7 +85,6 @@
   color: #111111;
 }
 
-/* Common Resume Entries */
 .professional-entry {
   margin-bottom: 14px;
   break-inside: avoid;
@@ -196,4 +137,75 @@
   line-height: 1.6;
   color: #333333;
   white-space: pre-line;
+}
+
+.professional-project-links {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.professional-project-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .professional-template {
+    padding: 20px;
+  }
+  .professional-project-links {
+  font-size: 11px;
+}
+  .professional-profile-header {
+    gap: 12px;
+  }
+
+  .professional-name {
+    font-size: 22px;
+  }
+
+  .professional-title {
+    font-size: 13px;
+  }
+
+  .professional-contact,
+  .professional-location,
+  .professional-links {
+    font-size: 11px;
+  }
+
+  .professional-profile-picture {
+    width: 64px;
+    height: 80px;
+  }
+
+  .professional-section {
+    margin-top: 18px;
+  }
+
+  .professional-section-heading {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .professional-entry {
+    margin-bottom: 12px;
+  }
+
+  .professional-entry-header {
+    gap: 8px;
+  }
+
+  .professional-entry-info h3 {
+    font-size: 12px;
+  }
+
+  .professional-entry-info p,
+  .professional-entry-meta p,
+  .professional-entry-description {
+    font-size: 11px;
+  }
 }

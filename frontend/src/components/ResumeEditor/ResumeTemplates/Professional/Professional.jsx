@@ -1,5 +1,6 @@
 import "./Professional.css";
 import formatResumeDate from "../../../../utils/formatResumeDate.js";
+import getSafeUrl from "../../../../utils/getSafeUrl.js";
 
 function Professional({ resume }) {
   // Profile Section
@@ -51,6 +52,18 @@ function Professional({ resume }) {
       entry.startDate ||
       entry.endDate ||
       entry.description?.trim(),
+  );
+
+  // Projects Section
+  const visibleProjects = (resume.projects || []).filter(
+    (project) =>
+      project.projectName?.trim() ||
+      project.description?.trim() ||
+      project.technologies?.some((technology) => technology.trim()) ||
+      project.githubUrl?.trim() ||
+      project.liveProjectUrl?.trim() ||
+      project.startDate ||
+      project.endDate,
   );
 
   return (
@@ -201,6 +214,85 @@ function Professional({ resume }) {
       )}
 
       {/* Projects */}
+      {visibleProjects.length > 0 && (
+        <section className="professional-section">
+          <h2 className="professional-section-heading">Projects</h2>
+
+          {visibleProjects.map((project) => {
+            const startDate = formatResumeDate(project.startDate);
+            const endDate = formatResumeDate(project.endDate);
+
+            const dateRange = [startDate, endDate].filter(Boolean).join(" – ");
+
+            const technologies = (project.technologies || [])
+              .map((technology) => technology.trim())
+              .filter(Boolean)
+              .join(", ");
+
+            const projectLinks = [
+              {
+                label: "GitHub",
+                url: getSafeUrl(project.githubUrl),
+              },
+              {
+                label: "Live Demo",
+                url: getSafeUrl(project.liveProjectUrl),
+              },
+            ].filter((link) => link.url);
+
+            return (
+              <div
+                className="professional-entry"
+                key={project._id || project.clientId}
+              >
+                <div className="professional-entry-header">
+                  <div className="professional-entry-info">
+                    {project.projectName?.trim() && (
+                      <h3>{project.projectName}</h3>
+                    )}
+
+                    {technologies && (
+                      <p className="professional-entry-subtitle">
+                        {technologies}
+                      </p>
+                    )}
+                  </div>
+
+                  {dateRange && (
+                    <div className="professional-entry-meta">
+                      <p>{dateRange}</p>
+                    </div>
+                  )}
+                </div>
+
+                {projectLinks.length > 0 && (
+                  <div className="professional-project-links">
+                    {projectLinks.map((link, index) => (
+                      <span key={link.label}>
+                        {index > 0 && " | "}
+
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {project.description?.trim() && (
+                  <p className="professional-entry-description">
+                    {project.description}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       {/* Skills */}
 

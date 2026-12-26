@@ -6,10 +6,12 @@ import {
   ChevronUp,
   GraduationCap,
   BriefcaseBusiness,
+  FolderCode
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
 import WorkExperience from "./WorkExperience/WorkExperience.jsx";
+import Projects from "./Projects/Projects.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -25,6 +27,9 @@ function ResumeEditorForm({
   onAddWorkExperience,
   onWorkExperienceChange,
   onRemoveWorkExperience,
+  onAddProject,
+  onProjectChange,
+  onRemoveProject,
 }) {
   const [activeSection, setActiveSection] = useState(null);
 
@@ -37,6 +42,7 @@ function ResumeEditorForm({
   const isPersonalDetailsOpen = activeSection === "personalDetails";
   const isEducationOpen = activeSection === "education";
   const isWorkExperienceOpen = activeSection === "workExperience";
+  const isProjectsOpen = activeSection === "projects";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -133,6 +139,35 @@ function ResumeEditorForm({
             onAdd={onAddWorkExperience}
             onChange={onWorkExperienceChange}
             onRemove={onRemoveWorkExperience}
+          />
+        </div>
+      </div>
+
+      {/*Projetc*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isProjectsOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("projects")}
+          aria-expanded={isProjectsOpen}
+          aria-controls="projects-content"
+        >
+          <span className="editor-section-title">
+            <FolderCode size={20} />
+            <span>Projects</span>
+          </span>
+
+          {isProjectsOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        </button>
+
+        <div id="projects-content" hidden={!isProjectsOpen}>
+          <Projects
+            projects={resume.projects || []}
+            onAdd={onAddProject}
+            onChange={onProjectChange}
+            onRemove={onRemoveProject}
           />
         </div>
       </div>

@@ -66,6 +66,19 @@ function ResumeEditorContent({ id }) {
     navigate("/dashboard");
   };
 
+  const handleTemplateChange = (selectedTemplate) => {
+    const supportedTemplates = ["professional"];
+
+    if (!supportedTemplates.includes(selectedTemplate)) {
+      return;
+    }
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      selectedTemplate,
+    }));
+  };
+
   const handleProfileChange = (field, value) => {
     setResume((previousResume) => ({
       ...previousResume,
@@ -246,6 +259,41 @@ function ResumeEditorContent({ id }) {
     }));
   };
 
+  const handleAddProject = () => {
+    const newProject = {
+      clientId: crypto.randomUUID(),
+      projectName: "",
+      description: "",
+      technologies: [],
+      githubUrl: "",
+      liveProjectUrl: "",
+      startDate: "",
+      endDate: "",
+    };
+    setResume((previousResume) => ({
+      ...previousResume,
+      projects: [...(previousResume.projects || []), newProject],
+    }));
+  };
+
+  const handleProjectChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      projects: previousResume.projects.map((project, projectIndex) =>
+        projectIndex === index ? { ...project, [field]: value } : project,
+      ),
+    }));
+  };
+
+  const handleRemoveProject = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      projects: previousResume.projects.filter(
+        (_, projectIndex) => projectIndex !== index,
+      ),
+    }));
+  };
+
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -307,10 +355,16 @@ function ResumeEditorContent({ id }) {
               onAddWorkExperience={handleAddWorkExperience}
               onWorkExperienceChange={handleWorkExperienceChange}
               onRemoveWorkExperience={handleRemoveWorkExperience}
+              onAddProject={handleAddProject}
+              onProjectChange={handleProjectChange}
+              onRemoveProject={handleRemoveProject}
             />
           </section>
 
-          <ResumePreview resume={resume} />
+          <ResumePreview
+            resume={resume}
+            onTemplateChange={handleTemplateChange}
+          />
         </main>
       )}
     </div>

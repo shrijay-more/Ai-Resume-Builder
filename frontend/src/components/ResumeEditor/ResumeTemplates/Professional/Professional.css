@@ -170,6 +170,20 @@
   color: #111111;
 }
 
+.professional-credential-id,
+.professional-credential-link {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.professional-credential-link a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 480px) {
   .professional-template {
     padding: 20px;
@@ -227,6 +241,11 @@
     font-size: 11px;
   }
   .professional-skill-category {
+    font-size: 11px;
+  }
+
+  .professional-credential-id,
+  .professional-credential-link {
     font-size: 11px;
   }
 }

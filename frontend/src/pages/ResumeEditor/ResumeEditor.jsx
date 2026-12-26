@@ -325,6 +325,46 @@ function ResumeEditorContent({ id }) {
     }));
   };
 
+  const handleAddCertification = () => {
+    const newCertification = {
+      clientId: crypto.randomUUID(),
+      certificationName: "",
+      issuingOrganization: "",
+      issueDate: "",
+      expirationDate: "",
+      credentialId: "",
+      credentialUrl: "",
+    };
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      certifications: [
+        ...(previousResume.certifications || []),
+        newCertification,
+      ],
+    }));
+  };
+
+  const handleCertificationChange = (index, field, value) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      certifications: previousResume.certifications.map(
+        (certification, certificationIndex) =>
+          certificationIndex === index
+            ? { ...certification, [field]: value }
+            : certification,
+      ),
+    }));
+  };
+
+  const handleRemoveCertification = (index) => {
+    setResume((previousResume) => ({
+      ...previousResume,
+      certifications: previousResume.certifications.filter(
+        (_, certificationIndex) => certificationIndex !== index,
+      ),
+    }));
+  };
   return (
     <div className="resume-editor">
       <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
@@ -392,6 +432,9 @@ function ResumeEditorContent({ id }) {
               onAddSkillCategory={handleAddSkillCategory}
               onSkillCategoryChange={handleSkillCategoryChange}
               onRemoveSkillCategory={handleRemoveSkillCategory}
+              onAddCertification={handleAddCertification}
+              onCertificationChange={handleCertificationChange}
+              onRemoveCertification={handleRemoveCertification}
             />
           </section>
 

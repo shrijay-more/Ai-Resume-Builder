@@ -78,6 +78,16 @@ function Professional({ resume }) {
     }))
     .filter((skill) => skill.category && skill.items.length > 0);
 
+  const visibleCertifications = (resume.certifications || []).filter(
+    (certification) =>
+      certification.certificationName?.trim() ||
+      certification.issuingOrganization?.trim() ||
+      formatResumeDate(certification.issueDate) ||
+      formatResumeDate(certification.expirationDate) ||
+      certification.credentialId?.trim() ||
+      getSafeUrl(certification.credentialUrl),
+  );
+
   return (
     <article className="professional-template">
       {/* Personal Details */}
@@ -323,8 +333,73 @@ function Professional({ resume }) {
           </div>
         </section>
       )}
-      {/* Certifications */}
 
+      {/* Certifications */}
+      {visibleCertifications.length > 0 && (
+        <section className="professional-section">
+          <h2 className="professional-section-heading">Certifications</h2>
+
+          {visibleCertifications.map((certification) => {
+            const issueDate = formatResumeDate(certification.issueDate);
+
+            const expirationDate = formatResumeDate(
+              certification.expirationDate,
+            );
+
+            const dateRange = issueDate
+              ? [issueDate, expirationDate].filter(Boolean).join(" – ")
+              : expirationDate
+                ? `Expires ${expirationDate}`
+                : "";
+
+            const credentialUrl = getSafeUrl(certification.credentialUrl);
+
+            return (
+              <div
+                className="professional-entry"
+                key={certification._id || certification.clientId}
+              >
+                <div className="professional-entry-header">
+                  <div className="professional-entry-info">
+                    {certification.certificationName?.trim() && (
+                      <h3>{certification.certificationName.trim()}</h3>
+                    )}
+
+                    {certification.issuingOrganization?.trim() && (
+                      <p>{certification.issuingOrganization.trim()}</p>
+                    )}
+                  </div>
+
+                  {dateRange && (
+                    <div className="professional-entry-meta">
+                      <p>{dateRange}</p>
+                    </div>
+                  )}
+                </div>
+
+                {certification.credentialId?.trim() && (
+                  <p className="professional-credential-id">
+                    Credential ID: {certification.credentialId.trim()}
+                  </p>
+                )}
+
+                {credentialUrl && (
+                  <div className="professional-credential-link">
+                    <a
+                      href={credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Credential
+                    </a>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
+      
       {/* Achievements */}
     </article>
   );

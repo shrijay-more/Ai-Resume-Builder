@@ -7,13 +7,15 @@ import {
   GraduationCap,
   BriefcaseBusiness,
   FolderCode,
-  Lightbulb
+  Lightbulb,
+  Award
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
 import WorkExperience from "./WorkExperience/WorkExperience.jsx";
 import Projects from "./Projects/Projects.jsx";
 import Skills from "./Skills/Skills.jsx";
+import Certifications from "./Certifications/Certifications";
 
 function ResumeEditorForm({
   resume,
@@ -35,6 +37,9 @@ function ResumeEditorForm({
   onAddSkillCategory,
   onSkillCategoryChange,
   onRemoveSkillCategory,
+  onAddCertification,
+  onCertificationChange,
+  onRemoveCertification,
 }) {
   const [activeSection, setActiveSection] = useState(null);
 
@@ -49,6 +54,7 @@ function ResumeEditorForm({
   const isWorkExperienceOpen = activeSection === "workExperience";
   const isProjectsOpen = activeSection === "projects";
   const isSkillsOpen = activeSection === "skills";
+  const isCertificationsOpen = activeSection === "certifications";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -203,6 +209,39 @@ function ResumeEditorForm({
             onAdd={onAddSkillCategory}
             onChange={onSkillCategoryChange}
             onRemove={onRemoveSkillCategory}
+          />
+        </div>
+      </div>
+
+      {/*Certifications*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isCertificationsOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("certifications")}
+          aria-expanded={isCertificationsOpen}
+          aria-controls="certifications-content"
+        >
+          <span className="editor-section-title">
+            <Award size={20} />
+            <span>Certifications</span>
+          </span>
+
+          {isCertificationsOpen ? (
+            <ChevronUp size={20} />
+          ) : (
+            <ChevronDown size={20} />
+          )}
+        </button>
+
+        <div id="certifications-content" hidden={!isCertificationsOpen}>
+          <Certifications
+            certifications={resume.certifications || []}
+            onAdd={onAddCertification}
+            onChange={onCertificationChange}
+            onRemove={onRemoveCertification}
           />
         </div>
       </div>

@@ -110,6 +110,20 @@ const achievementSchema = new mongoose.Schema({
   date: String,
 });
 
+// Skills Schema
+const skillCategorySchema = new mongoose.Schema({
+  category: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+
+  items: {
+    type: [String],
+    default: [],
+  },
+});
+
 // Main Resume Schema
 const resumeSchema = new mongoose.Schema(
   {
@@ -180,22 +194,8 @@ const resumeSchema = new mongoose.Schema(
 
     // Skills Section
     skills: {
-      technicalSkills: {
-        type: [String],
-        default: [],
-      },
-      softSkills: {
-        type: [String],
-        default: [],
-      },
-      toolsAndTechnologies: {
-        type: [String],
-        default: [],
-      },
-      languages: {
-        type: [String],
-        default: [],
-      },
+      type: [skillCategorySchema],
+      default: [],
     },
 
     // Certifications Section

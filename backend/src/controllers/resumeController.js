@@ -186,7 +186,7 @@ export const updateResume = async (req, res) => {
 
     // Only one template is currently supported
     if (updates.selectedTemplate !== undefined) {
-      if (updates.selectedTemplate !== "professional") {
+      if (!SUPPORTED_TEMPLATES.includes(updates.selectedTemplate)) {
         return res.status(400).json({
           success: false,
           message: "Invalid resume template",
@@ -272,48 +272,58 @@ export const updateResume = async (req, res) => {
 
     // Update Skills
     if (updates.skills !== undefined) {
-      if (
-        !updates.skills ||
-        typeof updates.skills !== "object" ||
-        Array.isArray(updates.skills)
-      ) {
+      if (!Array.isArray(updates.skills)) {
         return res.status(400).json({
           success: false,
-          message: "Skills must be an object",
+          message: "Skills must be an array",
         });
       }
 
-      const allowedSkillFields = [
-        "technicalSkills",
-        "softSkills",
-        "toolsAndTechnologies",
-        "languages",
-      ];
+      const validatedSkills = [];
+      for (const [index, skill] of updates.skills.entries()) {
+        if (!skill || typeof skill !== "object" || Array.isArray(skill)) {
+          return res.status(400).json({
+            success: false,
+            message: `Skill category ${index + 1} must be an object`,
+          });
+        }
 
-      const invalidSkillFields = Object.keys(updates.skills).filter(
-        (field) => !allowedSkillFields.includes(field),
-      );
+        if (typeof skill.category !== "string" || !skill.category.trim()) {
+          return res.status(400).json({
+            success: false,
+            message: `Category name is required for skill category ${index + 1}`,
+          });
+        }
 
-      if (invalidSkillFields.length > 0) {
-        return res.status(400).json({
-          success: false,
-          message: `Invalid skill fields: ${invalidSkillFields.join(", ")}`,
-        });
-      }
-
-      for (const [field, value] of Object.entries(updates.skills)) {
         if (
-          !Array.isArray(value) ||
-          !value.every((skill) => typeof skill === "string")
+          !Array.isArray(skill.items) ||
+          !skill.items.every((item) => typeof item === "string")
         ) {
           return res.status(400).json({
             success: false,
-            message: `${field} must be an array of strings`,
+            message: `Items in skill category ${index + 1} must be an array of strings`,
           });
         }
+
+        const cleanedItems = skill.items
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        if (cleanedItems.length === 0) {
+          return res.status(400).json({
+            success: false,
+            message: `Add at least one skill to ${skill.category.trim()}`,
+          });
+        }
+
+        validatedSkills.push({
+          ...(skill._id !== undefined && { _id: skill._id }),
+          category: skill.category.trim(),
+          items: [...new Set(cleanedItems)],
+        });
       }
 
-      Object.assign(resume.skills, updates.skills);
+      resume.skills = validatedSkills;
     }
 
     // Save updated resume

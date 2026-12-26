@@ -10,6 +10,7 @@ import {
   Trophy,
   Lightbulb,
   Award,
+  FileText,
 } from "lucide-react";
 import PersonalDetails from "./PersonalDetails/PersonalDetails.jsx";
 import Education from "./Education/Education.jsx";
@@ -18,6 +19,7 @@ import Projects from "./Projects/Projects.jsx";
 import Skills from "./Skills/Skills.jsx";
 import Certifications from "./Certifications/Certifications";
 import Achievements from "./Achievements/Achievements.jsx";
+import ProfessionalSummary from "./ProfessionalSummary/ProfessionalSummary.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -61,6 +63,7 @@ function ResumeEditorForm({
   const isSkillsOpen = activeSection === "skills";
   const isCertificationsOpen = activeSection === "certifications";
   const isAchievementsOpen = activeSection === "achievements";
+  const isProfessionalSummaryOpen = activeSection === "professionalSummary";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
@@ -281,6 +284,40 @@ function ResumeEditorForm({
             onAdd={onAddAchievement}
             onChange={onAchievementChange}
             onRemove={onRemoveAchievement}
+          />
+        </div>
+      </div>
+
+      {/*Professional Summary*/}
+      <div className="editor-form-section">
+        <button
+          type="button"
+          className={`editor-section-header ${
+            isProfessionalSummaryOpen ? "section-active" : ""
+          }`}
+          onClick={() => toggleSection("professionalSummary")}
+          aria-expanded={isProfessionalSummaryOpen}
+          aria-controls="professional-summary-content"
+        >
+          <span className="editor-section-title">
+            <FileText size={20} />
+            <span>Professional Summary</span>
+          </span>
+
+          {isProfessionalSummaryOpen ? (
+            <ChevronUp size={20} />
+          ) : (
+            <ChevronDown size={20} />
+          )}
+        </button>
+
+        <div
+          id="professional-summary-content"
+          hidden={!isProfessionalSummaryOpen}
+        >
+          <ProfessionalSummary
+            summary={resume.profile?.professionalSummary || ""}
+            onChange={(value) => onProfileChange("professionalSummary", value)}
           />
         </div>
       </div>

@@ -94,6 +94,8 @@ function Professional({ resume }) {
       achievement.description?.trim() ||
       formatResumeDate(achievement.date),
   );
+
+  const professionalSummary = profile.professionalSummary?.trim() || "";
   return (
     <article className="professional-template">
       {/* Personal Details */}
@@ -140,7 +142,9 @@ function Professional({ resume }) {
       </header>
 
       {/* Professional Summary */}
-      
+      {professionalSummary && (
+        <p className="professional-summary-text">{professionalSummary}</p>
+      )}
       {/* Education */}
       {visibleEducation.length > 0 && (
         <section className="professional-section">

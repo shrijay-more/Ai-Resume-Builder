@@ -1,8 +1,17 @@
 import "./ProfessionalSummary.css";
-import { Sparkles } from "lucide-react";
+import { Sparkles, LoaderCircle } from "lucide-react";
 
-function ProfessionalSummary({ summary = "", onChange }) {
-  const wordCount = summary.trim() ? summary.trim().split(/\s+/).length : 0;
+function ProfessionalSummary({
+  summary = "",
+  onChange,
+  onGenerateSummary,
+  isGenerating = false,
+  error = "",
+  isGenerateDisabled = false,
+}) {
+  const hasSummary = Boolean(summary.trim());
+  const wordCount = hasSummary ? summary.trim().split(/\s+/).length : 0;
+
   return (
     <div className="professional-summary-form">
       <p className="professional-summary-intro">
@@ -18,6 +27,7 @@ function ProfessionalSummary({ summary = "", onChange }) {
           placeholder="Write a concise summary highlighting your experience, skills and career objectives..."
           value={summary}
           onChange={(event) => onChange(event.target.value)}
+          disabled={isGenerating}
         />
 
         <div className="professional-summary-meta">
@@ -31,15 +41,41 @@ function ProfessionalSummary({ summary = "", onChange }) {
         </div>
       </div>
       <div className="professional-summary-ai">
-        <button type="button" className="generate-summary-button" disabled>
-          <Sparkles size={18} />
-          <span>Generate with AI</span>
+        <button
+          type="button"
+          className="generate-summary-button"
+          onClick={onGenerateSummary}
+          disabled={isGenerating || isGenerateDisabled || !onGenerateSummary}
+          aria-busy={isGenerating}
+        >
+          {isGenerating ? (
+            <LoaderCircle
+              size={18}
+              className="generate-summary-spinner"
+              aria-hidden="true"
+            />
+          ) : (
+            <Sparkles size={18} aria-hidden="true" />
+          )}
+
+          <span>
+            {isGenerating
+              ? "Generating..."
+              : hasSummary
+                ? "Regenerate with AI"
+                : "Generate with AI"}
+          </span>
         </button>
-        
-        <p className="professional-summary-ai-hint">
-          Generate a personalized professional summary based on your resume
-          details.
+        <p className="professional-summary-ai-hint" role="status">
+          {isGenerating
+            ? "Preparing your resume information and generating your professional summary..."
+            : "Generate a personalized professional summary based on your resume details. Review and edit the generated content before saving."}
         </p>
+        {error && (
+          <p className="professional-summary-ai-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   );

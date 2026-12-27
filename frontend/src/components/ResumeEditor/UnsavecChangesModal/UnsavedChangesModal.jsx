@@ -1,11 +1,6 @@
 import "./UnsavedChangesModal.css";
 import { useEffect, useRef } from "react";
-import {
-  TriangleAlert,
-  Save,
-  LoaderCircle,
-  CheckCircle2,
-} from "lucide-react";
+import { TriangleAlert, Save, LoaderCircle, CheckCircle2 } from "lucide-react";
 
 function UnsavedChangesModal({
   isOpen,
@@ -15,14 +10,16 @@ function UnsavedChangesModal({
   isSaving = false,
   isUploadingPicture = false,
   isRemovingPicture = false,
+  isGeneratingSummary = false,
   hasUnsavedChanges = true,
   saveError = "",
   pictureError = "",
+  summaryError = "",
 }) {
   const dialogRef = useRef(null);
 
   const isBusy =
-    isSaving || isUploadingPicture || isRemovingPicture;
+    isSaving || isUploadingPicture || isRemovingPicture || isGeneratingSummary;
 
   let modalTitle = "Unsaved changes";
   let modalDescription =
@@ -34,6 +31,8 @@ function UnsavedChangesModal({
     modalTitle = "Uploading profile picture";
   } else if (isRemovingPicture) {
     modalTitle = "Removing profile picture";
+  } else if (isGeneratingSummary) {
+    modalTitle = "Generating professional summary";
   } else if (!hasUnsavedChanges) {
     modalTitle = "Ready to leave";
     modalDescription =
@@ -78,10 +77,7 @@ function UnsavedChangesModal({
         aria-hidden="true"
       >
         {isBusy ? (
-          <LoaderCircle
-            size={26}
-            className="unsaved-modal-spinner"
-          />
+          <LoaderCircle size={26} className="unsaved-modal-spinner" />
         ) : !hasUnsavedChanges ? (
           <CheckCircle2 size={26} />
         ) : (
@@ -90,18 +86,14 @@ function UnsavedChangesModal({
       </div>
 
       <div className="unsaved-modal-content">
-        <h2 id="unsaved-changes-title">
-          {modalTitle}
-        </h2>
+        <h2 id="unsaved-changes-title">{modalTitle}</h2>
 
-        <p id="unsaved-changes-description">
-          {modalDescription}
-        </p>
+        <p id="unsaved-changes-description">{modalDescription}</p>
       </div>
 
-      {!isBusy && (saveError || pictureError) && (
+      {!isBusy && (saveError || pictureError || summaryError) && (
         <div className="unsaved-modal-error" role="alert">
-          {saveError || pictureError}
+          {saveError || pictureError || summaryError}
         </div>
       )}
 
@@ -130,9 +122,11 @@ function UnsavedChangesModal({
                 ? "Uploading..."
                 : isRemovingPicture
                   ? "Removing..."
-                  : hasUnsavedChanges
-                    ? "Save & Leave"
-                    : "Leave Editor"}
+                  : isGeneratingSummary
+                    ? "Generating..."
+                    : hasUnsavedChanges
+                      ? "Save & Leave"
+                      : "Leave Editor"}
           </span>
         </button>
         {hasUnsavedChanges && (

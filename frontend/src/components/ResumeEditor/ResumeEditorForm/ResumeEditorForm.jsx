@@ -30,24 +30,13 @@ function ResumeEditorForm({
   isRemovingPicture,
   isSaving,
   pictureError,
-  onAddEducation,
-  onEducationChange,
-  onRemoveEducation,
-  onAddWorkExperience,
-  onWorkExperienceChange,
-  onRemoveWorkExperience,
-  onAddProject,
-  onProjectChange,
-  onRemoveProject,
-  onAddSkillCategory,
-  onSkillCategoryChange,
-  onRemoveSkillCategory,
-  onAddCertification,
-  onCertificationChange,
-  onRemoveCertification,
-  onAddAchievement,
-  onAchievementChange,
-  onRemoveAchievement,
+  onGenerateSummary,
+  isGeneratingSummary,
+  summaryError,
+  isSummaryGenerationDisabled,
+  onAddSectionEntry,
+  onUpdateSectionEntry,
+  onRemoveSectionEntry,
 }) {
   const [activeSection, setActiveSection] = useState(null);
 
@@ -56,6 +45,15 @@ function ResumeEditorForm({
       previousSection === section ? null : section,
     );
   };
+
+  const getSectionHandlers = (section) => ({
+    onAdd: () => onAddSectionEntry(section),
+
+    onChange: (index, field, value) =>
+      onUpdateSectionEntry(section, index, field, value),
+
+    onRemove: (index) => onRemoveSectionEntry(section, index),
+  });
 
   const isPersonalDetailsOpen = activeSection === "personalDetails";
   const isEducationOpen = activeSection === "education";
@@ -126,9 +124,7 @@ function ResumeEditorForm({
         <div id="education-content" hidden={!isEducationOpen}>
           <Education
             education={resume.education || []}
-            onAdd={onAddEducation}
-            onChange={onEducationChange}
-            onRemove={onRemoveEducation}
+            {...getSectionHandlers("education")}
           />
         </div>
       </div>
@@ -159,9 +155,7 @@ function ResumeEditorForm({
         <div id="work-experience-content" hidden={!isWorkExperienceOpen}>
           <WorkExperience
             workExperience={resume.workExperience || []}
-            onAdd={onAddWorkExperience}
-            onChange={onWorkExperienceChange}
-            onRemove={onRemoveWorkExperience}
+            {...getSectionHandlers("workExperience")}
           />
         </div>
       </div>
@@ -188,9 +182,7 @@ function ResumeEditorForm({
         <div id="projects-content" hidden={!isProjectsOpen}>
           <Projects
             projects={resume.projects || []}
-            onAdd={onAddProject}
-            onChange={onProjectChange}
-            onRemove={onRemoveProject}
+            {...getSectionHandlers("projects")}
           />
         </div>
       </div>
@@ -217,9 +209,7 @@ function ResumeEditorForm({
         <div id="skills-content" hidden={!isSkillsOpen}>
           <Skills
             skills={resume.skills || []}
-            onAdd={onAddSkillCategory}
-            onChange={onSkillCategoryChange}
-            onRemove={onRemoveSkillCategory}
+            {...getSectionHandlers("skills")}
           />
         </div>
       </div>
@@ -250,9 +240,7 @@ function ResumeEditorForm({
         <div id="certifications-content" hidden={!isCertificationsOpen}>
           <Certifications
             certifications={resume.certifications || []}
-            onAdd={onAddCertification}
-            onChange={onCertificationChange}
-            onRemove={onRemoveCertification}
+            {...getSectionHandlers("certifications")}
           />
         </div>
       </div>
@@ -283,9 +271,7 @@ function ResumeEditorForm({
         <div id="achievements-content" hidden={!isAchievementsOpen}>
           <Achievements
             achievements={resume.achievements || []}
-            onAdd={onAddAchievement}
-            onChange={onAchievementChange}
-            onRemove={onRemoveAchievement}
+            {...getSectionHandlers("achievements")}
           />
         </div>
       </div>
@@ -320,6 +306,10 @@ function ResumeEditorForm({
           <ProfessionalSummary
             summary={resume.profile?.professionalSummary || ""}
             onChange={(value) => onProfileChange("professionalSummary", value)}
+            onGenerateSummary={onGenerateSummary}
+            isGenerating={isGeneratingSummary}
+            error={summaryError}
+            isGenerateDisabled={isSummaryGenerationDisabled}
           />
         </div>
       </div>

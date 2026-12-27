@@ -8,6 +8,7 @@ function PersonalDetails({
   onPictureRemove,
   isUploadingPicture,
   isRemovingPicture,
+  isSaving,
   pictureError,
 }) {
   return (
@@ -18,6 +19,7 @@ function PersonalDetails({
         onRemove={onPictureRemove}
         isUploading={isUploadingPicture}
         isRemoving={isRemovingPicture}
+        isSaving={isSaving}
         error={pictureError}
       />
       <div className="personal-details-grid">

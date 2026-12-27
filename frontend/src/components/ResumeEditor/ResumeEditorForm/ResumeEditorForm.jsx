@@ -28,6 +28,7 @@ function ResumeEditorForm({
   onPictureRemove,
   isUploadingPicture,
   isRemovingPicture,
+  isSaving,
   pictureError,
   onAddEducation,
   onEducationChange,
@@ -95,6 +96,7 @@ function ResumeEditorForm({
             onPictureRemove={onPictureRemove}
             isUploadingPicture={isUploadingPicture}
             isRemovingPicture={isRemovingPicture}
+            isSaving={isSaving}
             pictureError={pictureError}
           />
         </div>

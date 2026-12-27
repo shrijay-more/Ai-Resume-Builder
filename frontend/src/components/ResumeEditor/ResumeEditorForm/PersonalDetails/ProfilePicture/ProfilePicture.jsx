@@ -8,10 +8,11 @@ function ProfilePicture({
   onRemove,
   isUploading = false,
   isRemoving = false,
+  isSaving=false,
   error = "",
 }) {
   const fileInputRef = useRef(null);
-  const isBusy = isUploading || isRemoving;
+  const isBusy = isUploading || isRemoving || isSaving;
 
   const handleChooseFile = () => {
     if (isBusy) return;
@@ -20,13 +21,14 @@ function ProfilePicture({
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      onUpload(file);
-    }
-    e.target.value = "";
-  };
+  const file = e.target.files?.[0];
 
+  if (file && !isBusy) {
+    onUpload(file);
+  }
+
+  e.target.value = "";
+};
   return (
     <div className="profile-picture-section">
       <div className="profile-picture-heading">

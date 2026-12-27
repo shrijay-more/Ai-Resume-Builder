@@ -5,12 +5,7 @@ function formatDateForInput(date) {
   return date ? date.slice(0, 10) : "";
 }
 
-function WorkExperience({
-  workExperience = [],
-  onAdd,
-  onChange,
-  onRemove,
-}) {
+function WorkExperience({ workExperience = [], onAdd, onChange, onRemove }) {
   return (
     <div className="work-experience-form">
       {workExperience.length === 0 && (
@@ -22,9 +17,8 @@ function WorkExperience({
       {workExperience.map((entry, index) => (
         <div
           className="work-experience-entry"
-          key={entry._id || entry.clientId}
+          key={entry.clientId || entry._id}
         >
-        
           <div className="work-experience-entry-header">
             <h3>Experience {index + 1}</h3>
 
@@ -40,9 +34,7 @@ function WorkExperience({
           </div>
 
           <div className="work-experience-field">
-            <label htmlFor={`jobTitle-${index}`}>
-              Job Title *
-            </label>
+            <label htmlFor={`jobTitle-${index}`}>Job Title *</label>
 
             <input
               type="text"
@@ -57,9 +49,7 @@ function WorkExperience({
           </div>
 
           <div className="work-experience-field">
-            <label htmlFor={`companyName-${index}`}>
-              Company Name *
-            </label>
+            <label htmlFor={`companyName-${index}`}>Company Name *</label>
 
             <input
               type="text"
@@ -74,19 +64,13 @@ function WorkExperience({
           </div>
 
           <div className="work-experience-field">
-            <label htmlFor={`employmentType-${index}`}>
-              Employment Type
-            </label>
+            <label htmlFor={`employmentType-${index}`}>Employment Type</label>
 
             <select
               id={`employmentType-${index}`}
               value={entry.employmentType || ""}
               onChange={(event) =>
-                onChange(
-                  index,
-                  "employmentType",
-                  event.target.value
-                )
+                onChange(index, "employmentType", event.target.value)
               }
             >
               <option value="">Select employment type</option>
@@ -100,9 +84,7 @@ function WorkExperience({
           </div>
 
           <div className="work-experience-field">
-            <label htmlFor={`workLocation-${index}`}>
-              Location
-            </label>
+            <label htmlFor={`workLocation-${index}`}>Location</label>
 
             <input
               type="text"
@@ -117,9 +99,7 @@ function WorkExperience({
 
           <div className="work-experience-grid">
             <div className="work-experience-field">
-              <label htmlFor={`workStartDate-${index}`}>
-                Start Date *
-              </label>
+              <label htmlFor={`workStartDate-${index}`}>Start Date *</label>
 
               <input
                 type="date"
@@ -133,9 +113,7 @@ function WorkExperience({
             </div>
 
             <div className="work-experience-field">
-              <label htmlFor={`workEndDate-${index}`}>
-                End Date
-              </label>
+              <label htmlFor={`workEndDate-${index}`}>End Date</label>
 
               <input
                 type="date"
@@ -155,11 +133,7 @@ function WorkExperience({
               id={`currentlyWorking-${index}`}
               checked={entry.currentlyWorking || false}
               onChange={(event) =>
-                onChange(
-                  index,
-                  "currentlyWorking",
-                  event.target.checked
-                )
+                onChange(index, "currentlyWorking", event.target.checked)
               }
             />
 
@@ -170,9 +144,7 @@ function WorkExperience({
 
           {/* Description */}
           <div className="work-experience-field">
-            <label htmlFor={`workDescription-${index}`}>
-              Description
-            </label>
+            <label htmlFor={`workDescription-${index}`}>Description</label>
 
             <textarea
               id={`workDescription-${index}`}

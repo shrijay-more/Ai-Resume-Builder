@@ -11,7 +11,7 @@ function Skills({ skills = [], onAdd, onChange, onRemove }) {
       )}
 
       {skills.map((skill, index) => (
-        <div className="skill-category-entry" key={skill._id || skill.clientId}>
+        <div className="skill-category-entry" key={skill.clientId || skill._id }>
           <div className="skill-category-header">
             <h3>Skill Category {index + 1}</h3>
 

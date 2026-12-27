@@ -14,7 +14,7 @@ function Certifications({ certifications = [], onAdd, onChange, onRemove }) {
       {certifications.map((certification, index) => (
         <div
           className="certification-entry"
-          key={certification._id || certification.clientId}
+          key={certification.clientId || certification._id}
         >
           <div className="certification-entry-header">
             <h3>Certification {index + 1}</h3>

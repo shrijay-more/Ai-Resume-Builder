@@ -11,7 +11,7 @@ function Projects({ projects = [], onAdd, onChange, onRemove }) {
         </p>
       )}
       {projects.map((project, index) => (
-        <div className="project-entry" key={project._id || project.clientId}>
+        <div className="project-entry" key={project.clientId || project._id }>
           <div className="project-entry-header">
             <h3>Project {index + 1}</h3>
             <button

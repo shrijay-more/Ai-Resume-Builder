@@ -1,21 +1,21 @@
 import "./ResumeEditor.css";
 import { useParams, useNavigate } from "react-router-dom";
-import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
-import { useState, useEffect } from "react";
+import { RefreshCw, LoaderCircle, CircleAlert } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import API from "../../services/api.js";
 import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
 import ResumePreview from "../../components/ResumeEditor/ResumePreview/ResumePreview.jsx";
+import prepareResumePayload from "../../utils/prepareResumePayload.js";
+import reconcileSavedResume from "../../utils/reconcileResume.js";
 
 function ResumeEditor() {
   const { id } = useParams();
-
   return <ResumeEditorContent key={id} id={id} />;
 }
 
 function ResumeEditorContent({ id }) {
   const navigate = useNavigate();
-
   const [resume, setResume] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -23,6 +23,31 @@ function ResumeEditorContent({ id }) {
   const [isUploadingPicture, setIsUploadingPicture] = useState(false);
   const [isRemovingPicture, setIsRemovingPicture] = useState(false);
   const [pictureError, setPictureError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [savedSnapshot, setSavedSnapshot] = useState(null);
+  const operationInProgressRef = useRef(false);
+
+  const currentSnapshot = resume
+    ? JSON.stringify(prepareResumePayload(resume))
+    : null;
+
+  const hasUnsavedChanges =
+    currentSnapshot !== null &&
+    savedSnapshot !== null &&
+    currentSnapshot !== savedSnapshot;
+
+  useEffect(() => {
+    if (!hasUnsavedChanges && !isSaving) return;
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [hasUnsavedChanges, isSaving]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,14 +57,17 @@ function ResumeEditorContent({ id }) {
     })
       .then((response) => {
         if (controller.signal.aborted) return;
-
-        setResume(response.data.resume);
+        const loadedResume = response.data.resume;
+        setResume(loadedResume);
+        setSavedSnapshot(JSON.stringify(prepareResumePayload(loadedResume)));
         setError("");
+        setSaveError("");
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
 
         setResume(null);
+        setSavedSnapshot(null);
         setError(
           error.response?.data?.message ||
             "Failed to load resume. Please try again.",
@@ -66,6 +94,40 @@ function ResumeEditorContent({ id }) {
     navigate("/dashboard");
   };
 
+  const handleSave = async () => {
+    if (
+      !resume ||
+      !hasUnsavedChanges ||
+      operationInProgressRef.current ||
+      isUploadingPicture ||
+      isRemovingPicture
+    ) {
+      return;
+    }
+    operationInProgressRef.current = true;
+    setIsSaving(true);
+    setSaveError("");
+    try {
+      const payload = prepareResumePayload(resume);
+      const response = await API.patch(`/resumes/${id}`, payload);
+      const savedResume = response.data.resume;
+      setResume((previousResume) =>
+        reconcileSavedResume(previousResume, resume, savedResume),
+      );
+      setSavedSnapshot(JSON.stringify(prepareResumePayload(savedResume)));
+      return true;
+    } catch (error) {
+      setSaveError(
+        error.response?.data?.message ||
+          "Failed to save resume. Please try again.",
+      );
+      return false;
+    } finally {
+      operationInProgressRef.current = false;
+      setIsSaving(false);
+    }
+  };
+
   const handleTemplateChange = (selectedTemplate) => {
     const supportedTemplates = ["professional"];
 
@@ -90,7 +152,13 @@ function ResumeEditorContent({ id }) {
   };
 
   const handlePictureUpload = async (file) => {
-    if (!file || isUploadingPicture || isRemovingPicture) {
+    if (
+      !file ||
+      operationInProgressRef.current ||
+      isSaving ||
+      isUploadingPicture ||
+      isRemovingPicture
+    ) {
       return;
     }
 
@@ -109,7 +177,7 @@ function ResumeEditorContent({ id }) {
       setPictureError("Image size must not exceed 5 MB.");
       return;
     }
-
+    operationInProgressRef.current = true;
     try {
       setIsUploadingPicture(true);
 
@@ -132,6 +200,7 @@ function ResumeEditorContent({ id }) {
         error.response?.data?.message || "Failed to upload profile picture",
       );
     } finally {
+      operationInProgressRef.current = false;
       setIsUploadingPicture(false);
     }
   };
@@ -139,12 +208,14 @@ function ResumeEditorContent({ id }) {
   const handlePictureRemove = async () => {
     if (
       !resume?.profile?.profilePicture ||
+      operationInProgressRef.current ||
+      isSaving ||
       isUploadingPicture ||
       isRemovingPicture
     ) {
       return;
     }
-
+    operationInProgressRef.current = true;
     try {
       setIsRemovingPicture(true);
       setPictureError("");
@@ -164,6 +235,7 @@ function ResumeEditorContent({ id }) {
         error.response?.data?.message || "Failed to delete the profile picture",
       );
     } finally {
+      operationInProgressRef.current = false;
       setIsRemovingPicture(false);
     }
   };
@@ -403,8 +475,18 @@ function ResumeEditorContent({ id }) {
 
   return (
     <div className="resume-editor">
-      <ResumeEditorHeader title={resume?.title} onBack={handleBack} />
-
+      <ResumeEditorHeader
+        title={resume?.title}
+        onBack={handleBack}
+        onSave={handleSave}
+        isSaving={isSaving}
+        hasUnsavedChanges={hasUnsavedChanges}
+        saveError={saveError}
+        isSaveDisabled={
+          isLoading || !resume || isUploadingPicture || isRemovingPicture
+        }
+        isResumeReady={!isLoading && !error && Boolean(resume)}
+      />
       {isLoading ? (
         <div className="editor-status-wrapper">
           <div className="editor-loading" role="status">
@@ -455,6 +537,7 @@ function ResumeEditorContent({ id }) {
               onPictureRemove={handlePictureRemove}
               isUploadingPicture={isUploadingPicture}
               isRemovingPicture={isRemovingPicture}
+              isSaving={isSaving}
               pictureError={pictureError}
               onAddEducation={handleAddEducation}
               onEducationChange={handleEducationChange}

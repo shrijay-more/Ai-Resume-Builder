@@ -13,7 +13,7 @@ function Education({ education = [], onAdd, onChange, onRemove }) {
         </p>
       )}
       {education.map((entry, index) => (
-        <div className="education-entry" key={entry._id || entry.clientId}>
+        <div className="education-entry" key={entry.clientId || entry._id}>
           <div className="education-entry-header">
             <h3>Education {index + 1}</h3>
             <button

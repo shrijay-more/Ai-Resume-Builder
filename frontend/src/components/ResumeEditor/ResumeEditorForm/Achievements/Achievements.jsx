@@ -14,7 +14,7 @@ function Achievements({ achievements = [], onAdd, onChange, onRemove }) {
       {achievements.map((achievement, index) => (
         <div
           className="achievement-entry"
-          key={achievement._id || achievement.clientId}
+          key={achievement.clientId || achievement._id}
         >
           <div className="achievement-entry-header">
             <h3>Achievement {index + 1}</h3>

@@ -12,10 +12,12 @@ function ResumeEditorHeader({
   title,
   onBack,
   onSave,
+  onDownload,
   isSaving,
   hasUnsavedChanges,
   saveError,
   isSaveDisabled,
+  isDownloadDisabled,
   isResumeReady,
 }) {
   let statusText = "Resume Editor";
@@ -92,8 +94,13 @@ function ResumeEditorHeader({
           )}
           <span>{isSaving ? "Saving..." : "Save"}</span>
         </button>
-        <button type="button" className="editor-download-button" disabled>
-          <Download size={18} />
+        <button
+          type="button"
+          className="editor-download-button"
+          onClick={onDownload}
+          disabled={isDownloadDisabled}
+        >
+          <Download size={18} aria-hidden="true" />
           <span>Download PDF</span>
         </button>
       </div>

@@ -90,6 +90,19 @@ function ResumeEditorContent({ id }) {
     return handleSave();
   };
 
+  const handleDownloadPDF = () => {
+    if (
+      isLoading ||
+      error ||
+      !resume ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
+      return;
+    }
+
+    window.print();
+  };
   const handleTemplateChange = (selectedTemplate) => {
     if (summaryGenerationInProgressRef.current) {
       return;
@@ -122,10 +135,14 @@ function ResumeEditorContent({ id }) {
         title={resume?.title}
         onBack={handleBack}
         onSave={handleManualSave}
+        onDownload={handleDownloadPDF}
         isSaving={isSaving}
         hasUnsavedChanges={hasUnsavedChanges}
         saveError={saveError}
         isSaveDisabled={isLoading || !resume || isOperationPending}
+        isDownloadDisabled={
+          isLoading || Boolean(error) || !resume || isOperationPending
+        }
         isResumeReady={!isLoading && !error && Boolean(resume)}
       />
       {isLoading ? (

@@ -2,8 +2,6 @@ import "./ResumeEditorForm.css";
 import { useState } from "react";
 import {
   UserRound,
-  ChevronDown,
-  ChevronUp,
   GraduationCap,
   BriefcaseBusiness,
   FolderCode,
@@ -17,9 +15,10 @@ import Education from "./Education/Education.jsx";
 import WorkExperience from "./WorkExperience/WorkExperience.jsx";
 import Projects from "./Projects/Projects.jsx";
 import Skills from "./Skills/Skills.jsx";
-import Certifications from "./Certifications/Certifications";
+import Certifications from "./Certifications/Certifications.jsx";
 import Achievements from "./Achievements/Achievements.jsx";
 import ProfessionalSummary from "./ProfessionalSummary/ProfessionalSummary.jsx";
+import EditorFormSection from "./EditorFormSection.jsx";
 
 function ResumeEditorForm({
   resume,
@@ -55,264 +54,129 @@ function ResumeEditorForm({
     onRemove: (index) => onRemoveSectionEntry(section, index),
   });
 
-  const isPersonalDetailsOpen = activeSection === "personalDetails";
-  const isEducationOpen = activeSection === "education";
-  const isWorkExperienceOpen = activeSection === "workExperience";
-  const isProjectsOpen = activeSection === "projects";
-  const isSkillsOpen = activeSection === "skills";
-  const isCertificationsOpen = activeSection === "certifications";
-  const isAchievementsOpen = activeSection === "achievements";
-  const isProfessionalSummaryOpen = activeSection === "professionalSummary";
   return (
     <div className="resume-editor-form">
       {/* Personal Details Section */}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${isPersonalDetailsOpen ? "section-active" : ""}`}
-          onClick={() => toggleSection("personalDetails")}
-          aria-expanded={isPersonalDetailsOpen}
-          aria-controls="personal-details-content"
-        >
-          <span className="editor-section-title">
-            <UserRound size={20} />
-            <span>Personal Details</span>
-          </span>
-
-          {isPersonalDetailsOpen ? (
-            <ChevronUp size={18} />
-          ) : (
-            <ChevronDown size={18} />
-          )}
-        </button>
-
-        <div id="personal-details-content" hidden={!isPersonalDetailsOpen}>
-          <PersonalDetails
-            profile={resume.profile || {}}
-            onChange={onProfileChange}
-            onPictureUpload={onPictureUpload}
-            onPictureRemove={onPictureRemove}
-            isUploadingPicture={isUploadingPicture}
-            isRemovingPicture={isRemovingPicture}
-            isSaving={isSaving}
-            pictureError={pictureError}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Personal Details"
+        icon={UserRound}
+        isOpen={activeSection === "personalDetails"}
+        onToggle={() => toggleSection("personalDetails")}
+        contentId="personal-details-content"
+      >
+        <PersonalDetails
+          profile={resume.profile || {}}
+          onChange={onProfileChange}
+          onPictureUpload={onPictureUpload}
+          onPictureRemove={onPictureRemove}
+          isUploadingPicture={isUploadingPicture}
+          isRemovingPicture={isRemovingPicture}
+          isSaving={isSaving}
+          pictureError={pictureError}
+        />
+      </EditorFormSection>
 
       {/* Education Section */}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${isEducationOpen ? "section-active" : ""}`}
-          onClick={() => toggleSection("education")}
-          aria-expanded={isEducationOpen}
-          aria-controls="education-content"
-        >
-          <span className="editor-section-title">
-            <GraduationCap size={20} />
-            <span>Education</span>
-          </span>
-
-          {isEducationOpen ? (
-            <ChevronUp size={18} />
-          ) : (
-            <ChevronDown size={18} />
-          )}
-        </button>
-
-        <div id="education-content" hidden={!isEducationOpen}>
-          <Education
-            education={resume.education || []}
-            {...getSectionHandlers("education")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Education"
+        icon={GraduationCap}
+        isOpen={activeSection === "education"}
+        onToggle={() => toggleSection("education")}
+        contentId="education-content"
+      >
+        <Education
+          education={resume.education || []}
+          {...getSectionHandlers("education")}
+        />
+      </EditorFormSection>
 
       {/*Work Experience*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isWorkExperienceOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("workExperience")}
-          aria-expanded={isWorkExperienceOpen}
-          aria-controls="work-experience-content"
-        >
-          <span className="editor-section-title">
-            <BriefcaseBusiness size={20} />
-            <span>Work Experience</span>
-          </span>
-
-          {isWorkExperienceOpen ? (
-            <ChevronUp size={18} />
-          ) : (
-            <ChevronDown size={18} />
-          )}
-        </button>
-
-        <div id="work-experience-content" hidden={!isWorkExperienceOpen}>
-          <WorkExperience
-            workExperience={resume.workExperience || []}
-            {...getSectionHandlers("workExperience")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Work Experience"
+        icon={BriefcaseBusiness}
+        isOpen={activeSection === "workExperience"}
+        onToggle={() => toggleSection("workExperience")}
+        contentId="work-experience-content"
+      >
+        <WorkExperience
+          workExperience={resume.workExperience || []}
+          {...getSectionHandlers("workExperience")}
+        />
+      </EditorFormSection>
 
       {/*Projects*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isProjectsOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("projects")}
-          aria-expanded={isProjectsOpen}
-          aria-controls="projects-content"
-        >
-          <span className="editor-section-title">
-            <FolderCode size={20} />
-            <span>Projects</span>
-          </span>
-
-          {isProjectsOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        </button>
-
-        <div id="projects-content" hidden={!isProjectsOpen}>
-          <Projects
-            projects={resume.projects || []}
-            {...getSectionHandlers("projects")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Projects"
+        icon={FolderCode}
+        isOpen={activeSection === "projects"}
+        onToggle={() => toggleSection("projects")}
+        contentId="projects-content"
+      >
+        <Projects
+          projects={resume.projects || []}
+          {...getSectionHandlers("projects")}
+        />
+      </EditorFormSection>
 
       {/*Skills*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isSkillsOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("skills")}
-          aria-expanded={isSkillsOpen}
-          aria-controls="skills-content"
-        >
-          <span className="editor-section-title">
-            <Lightbulb size={20} />
-            <span>Skills</span>
-          </span>
-
-          {isSkillsOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-        </button>
-
-        <div id="skills-content" hidden={!isSkillsOpen}>
-          <Skills
-            skills={resume.skills || []}
-            {...getSectionHandlers("skills")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Skills"
+        icon={Lightbulb}
+        isOpen={activeSection === "skills"}
+        onToggle={() => toggleSection("skills")}
+        contentId="skills-content"
+      >
+        <Skills
+          skills={resume.skills || []}
+          {...getSectionHandlers("skills")}
+        />
+      </EditorFormSection>
 
       {/*Certifications*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isCertificationsOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("certifications")}
-          aria-expanded={isCertificationsOpen}
-          aria-controls="certifications-content"
-        >
-          <span className="editor-section-title">
-            <Award size={20} />
-            <span>Certifications</span>
-          </span>
-
-          {isCertificationsOpen ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
-
-        <div id="certifications-content" hidden={!isCertificationsOpen}>
-          <Certifications
-            certifications={resume.certifications || []}
-            {...getSectionHandlers("certifications")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Certifications"
+        icon={Award}
+        isOpen={activeSection === "certifications"}
+        onToggle={() => toggleSection("certifications")}
+        contentId="certifications-content"
+      >
+        <Certifications
+          certifications={resume.certifications || []}
+          {...getSectionHandlers("certifications")}
+        />
+      </EditorFormSection>
 
       {/*Achievements*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isAchievementsOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("achievements")}
-          aria-expanded={isAchievementsOpen}
-          aria-controls="achievements-content"
-        >
-          <span className="editor-section-title">
-            <Trophy size={20} />
-            <span>Achievements</span>
-          </span>
-
-          {isAchievementsOpen ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
-
-        <div id="achievements-content" hidden={!isAchievementsOpen}>
-          <Achievements
-            achievements={resume.achievements || []}
-            {...getSectionHandlers("achievements")}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Achievements"
+        icon={Trophy}
+        isOpen={activeSection === "achievements"}
+        onToggle={() => toggleSection("achievements")}
+        contentId="achievements-content"
+      >
+        <Achievements
+          achievements={resume.achievements || []}
+          {...getSectionHandlers("achievements")}
+        />
+      </EditorFormSection>
 
       {/*Professional Summary*/}
-      <div className="editor-form-section">
-        <button
-          type="button"
-          className={`editor-section-header ${
-            isProfessionalSummaryOpen ? "section-active" : ""
-          }`}
-          onClick={() => toggleSection("professionalSummary")}
-          aria-expanded={isProfessionalSummaryOpen}
-          aria-controls="professional-summary-content"
-        >
-          <span className="editor-section-title">
-            <FileText size={20} />
-            <span>Professional Summary</span>
-          </span>
-
-          {isProfessionalSummaryOpen ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
-
-        <div
-          id="professional-summary-content"
-          hidden={!isProfessionalSummaryOpen}
-        >
-          <ProfessionalSummary
-            summary={resume.profile?.professionalSummary || ""}
-            onChange={(value) => onProfileChange("professionalSummary", value)}
-            onGenerateSummary={onGenerateSummary}
-            isGenerating={isGeneratingSummary}
-            error={summaryError}
-            isGenerateDisabled={isSummaryGenerationDisabled}
-          />
-        </div>
-      </div>
+      <EditorFormSection
+        title="Professional Summary"
+        icon={FileText}
+        isOpen={activeSection === "professionalSummary"}
+        onToggle={() => toggleSection("professionalSummary")}
+        contentId="professional-summary-content"
+      >
+        <ProfessionalSummary
+          summary={resume.profile?.professionalSummary || ""}
+          onChange={(value) => onProfileChange("professionalSummary", value)}
+          onGenerateSummary={onGenerateSummary}
+          isGenerating={isGeneratingSummary}
+          error={summaryError}
+          isGenerateDisabled={isSummaryGenerationDisabled}
+        />
+      </EditorFormSection>
     </div>
   );
 }

@@ -181,3 +181,21 @@
     animation: none;
   }
 }
+
+@media print {
+  .resume-editor-header,
+  .editor-form-panel,
+  .resume-preview-toolbar,
+  .editor-status-wrapper {
+    display: none !important;
+  }
+  .resume-editor,
+  .editor-workspace {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background-color: #ffffff;
+  }
+}

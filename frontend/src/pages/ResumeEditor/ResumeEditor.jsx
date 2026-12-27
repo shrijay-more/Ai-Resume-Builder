@@ -1,5 +1,5 @@
 import "./ResumeEditor.css";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useBlocker } from "react-router-dom";
 import { RefreshCw, LoaderCircle, CircleAlert } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import API from "../../services/api.js";
@@ -8,6 +8,7 @@ import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/Res
 import ResumePreview from "../../components/ResumeEditor/ResumePreview/ResumePreview.jsx";
 import prepareResumePayload from "../../utils/prepareResumePayload.js";
 import reconcileSavedResume from "../../utils/reconcileResume.js";
+import UnsavedChangesModal from "../../components/ResumeEditor/UnsavecChangesModal/UnsavedChangesModal.jsx";
 
 function ResumeEditor() {
   const { id } = useParams();
@@ -26,6 +27,7 @@ function ResumeEditorContent({ id }) {
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [savedSnapshot, setSavedSnapshot] = useState(null);
+  const saveAndLeaveRequestedRef = useRef(false);
   const operationInProgressRef = useRef(false);
 
   const currentSnapshot = resume
@@ -37,8 +39,33 @@ function ResumeEditorContent({ id }) {
     savedSnapshot !== null &&
     currentSnapshot !== savedSnapshot;
 
+  const isOperationPending =
+    isSaving || isUploadingPicture || isRemovingPicture;
+
+  const shouldBlockNavigation = hasUnsavedChanges || isOperationPending;
+
+  const blocker = useBlocker(shouldBlockNavigation);
+
   useEffect(() => {
-    if (!hasUnsavedChanges && !isSaving) return;
+    if (!saveAndLeaveRequestedRef.current || isOperationPending) {
+      return;
+    }
+
+    saveAndLeaveRequestedRef.current = false;
+
+    if (
+      blocker.state === "blocked" &&
+      !hasUnsavedChanges &&
+      !saveError &&
+      !operationInProgressRef.current
+    ) {
+      blocker.proceed();
+    }
+  }, [isOperationPending, hasUnsavedChanges, saveError, blocker]);
+  
+  useEffect(() => {
+    if (!shouldBlockNavigation) return;
+
     const handleBeforeUnload = (event) => {
       event.preventDefault();
       event.returnValue = true;
@@ -47,7 +74,7 @@ function ResumeEditorContent({ id }) {
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [hasUnsavedChanges, isSaving]);
+  }, [shouldBlockNavigation]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -94,6 +121,30 @@ function ResumeEditorContent({ id }) {
     navigate("/dashboard");
   };
 
+  const handleContinueEditing = () => {
+    if (
+      blocker.state !== "blocked" ||
+      isOperationPending ||
+      operationInProgressRef.current
+    ) {
+      return;
+    }
+    saveAndLeaveRequestedRef.current = false;
+    blocker.reset();
+  };
+
+  const handleDiscardChanges = () => {
+    if (
+      blocker.state !== "blocked" ||
+      isOperationPending ||
+      operationInProgressRef.current
+    ) {
+      return;
+    }
+    saveAndLeaveRequestedRef.current = false;
+    blocker.proceed();
+  };
+
   const handleSave = async () => {
     if (
       !resume ||
@@ -102,7 +153,7 @@ function ResumeEditorContent({ id }) {
       isUploadingPicture ||
       isRemovingPicture
     ) {
-      return;
+      return false;
     }
     operationInProgressRef.current = true;
     setIsSaving(true);
@@ -125,6 +176,27 @@ function ResumeEditorContent({ id }) {
     } finally {
       operationInProgressRef.current = false;
       setIsSaving(false);
+    }
+  };
+
+  const handleSaveAndLeave = async () => {
+    if (
+      blocker.state !== "blocked" ||
+      isOperationPending ||
+      operationInProgressRef.current ||
+      saveAndLeaveRequestedRef.current
+    ) {
+      return;
+    }
+
+    if (!hasUnsavedChanges) {
+      blocker.proceed();
+      return;
+    }
+    saveAndLeaveRequestedRef.current = true;
+    const success = await handleSave();
+    if (!success) {
+      saveAndLeaveRequestedRef.current = false;
     }
   };
 
@@ -566,6 +638,18 @@ function ResumeEditorContent({ id }) {
           />
         </main>
       )}
+      <UnsavedChangesModal
+        isOpen={blocker.state === "blocked"}
+        onSaveAndLeave={handleSaveAndLeave}
+        onDiscard={handleDiscardChanges}
+        onContinueEditing={handleContinueEditing}
+        isSaving={isSaving}
+        isUploadingPicture={isUploadingPicture}
+        isRemovingPicture={isRemovingPicture}
+        hasUnsavedChanges={hasUnsavedChanges}
+        saveError={hasUnsavedChanges ? saveError : ""}
+        pictureError={pictureError}
+      />
     </div>
   );
 }

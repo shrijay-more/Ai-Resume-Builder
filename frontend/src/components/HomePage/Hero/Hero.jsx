@@ -53,7 +53,7 @@ function Hero() {
         {/* Right side: Resume preview and AI card */}
         <div className="hero-visual">
           <img
-            src="/resume-preview.jpg"
+            src="/resume-preview.png"
             alt="ResumeCraft professional resume preview"
             className="resume-image"
           />

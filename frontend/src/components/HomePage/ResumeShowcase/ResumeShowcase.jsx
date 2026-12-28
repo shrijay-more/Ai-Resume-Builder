@@ -5,8 +5,8 @@ const resumeTemplates = [
     id: 1,
     title: "Professional Resume",
     category: "Professional",
-    description: "A clean and elegant design for experienced professionals.",
-    image: "/resume-template-1.jpg",
+    description: "A clean and elegant design for experienced professionals and freshers as well.",
+    image: "/resume-template-1.png",
   },
   {
     id: 2,
@@ -14,7 +14,7 @@ const resumeTemplates = [
     category: "Modern",
     description:
       "A modern layout that highlights your skills and achievements.",
-    image: "/resume-template-2.png",
+    image: "/resume-template-2.jpg",
   },
   {
     id: 3,

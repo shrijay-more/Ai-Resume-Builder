@@ -97,7 +97,7 @@ function Professional({ resume }) {
 
   const professionalSummary = profile.professionalSummary?.trim() || "";
   return (
-    <article className="professional-template">
+    <article className="professional-template" lang="en">
       {/* Personal Details */}
       <header
         className={`professional-profile-header ${

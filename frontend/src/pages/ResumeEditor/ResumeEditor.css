@@ -132,7 +132,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media screen and  (max-width: 1024px) {
   .editor-form-panel {
     padding: 20px;
   }
@@ -142,7 +142,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .resume-editor {
     height: auto;
     min-height: 100dvh;
@@ -169,7 +169,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media screen and  (max-width: 480px) {
   .editor-form-panel,
   .editor-status-wrapper {
     padding: 16px;
@@ -180,6 +180,11 @@
   .editor-spinner {
     animation: none;
   }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
 }
 
 @media print {

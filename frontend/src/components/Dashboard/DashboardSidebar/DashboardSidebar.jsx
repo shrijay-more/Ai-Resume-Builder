@@ -3,7 +3,6 @@ import { NavLink, Link } from "react-router-dom";
 import {
   FileText,
   LayoutDashboard,
-  Files,
   LayoutTemplate,
   House,
   LogOut,
@@ -40,10 +39,6 @@ function DashboardSidebar({ onLogout, isOpen, onClose }) {
           <LayoutDashboard size={20} />
           <span>Dashboard</span>
         </NavLink>
-        <button type="button" className="sidebar-link" disabled>
-          <Files size={20} />
-          <span>My Resumes</span>
-        </button>
         <button type="button" className="sidebar-link" disabled>
           <LayoutTemplate size={20} />
           <span>Templates</span>

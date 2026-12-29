@@ -1,4 +1,6 @@
 import "./ResumeEditorHeader.css";
+import { useState, useRef, useEffect } from "react";
+import { Pencil, Check, X } from "lucide-react";
 import {
   ArrowLeft,
   Save,
@@ -10,6 +12,8 @@ import {
 } from "lucide-react";
 function ResumeEditorHeader({
   title,
+  onTitleChange,
+  isTitleEditDisabled,
   onBack,
   onSave,
   onDownload,
@@ -21,6 +25,56 @@ function ResumeEditorHeader({
   isDownloadDisabled,
   isResumeReady,
 }) {
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [draftTitle, setDraftTitle] = useState("");
+  const titleInputRef = useRef(null);
+
+  const displayTitle = title || "Untitled Resume";
+
+  const isUntitledResume =
+    displayTitle.trim().toLowerCase() === "untitled resume";
+
+  const isTitleValid =
+    draftTitle.trim().length > 0 && draftTitle.trim().length <= 100;
+
+  const handleStartTitleEdit = () => {
+    if (isTitleEditDisabled) return;
+    setDraftTitle(displayTitle);
+    setIsEditingTitle(true);
+  };
+  useEffect(() => {
+    if (isEditingTitle && titleInputRef.current) {
+      titleInputRef.current.focus();
+      titleInputRef.current.select();
+    }
+  }, [isEditingTitle]);
+
+  const handleConfirmTitle = () => {
+    if (!isTitleValid || isTitleEditDisabled) return;
+    const wasUpdated = onTitleChange(draftTitle.trim());
+    if (wasUpdated) {
+      setIsEditingTitle(false);
+      setDraftTitle("");
+    }
+  };
+  const handleCancelTitleEdit = () => {
+    setIsEditingTitle(false);
+    setDraftTitle("");
+  };
+
+  const handleTitleKeyDown = (event) => {
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleConfirmTitle();
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      handleCancelTitleEdit();
+    }
+  };
+
   let statusText = "Resume Editor";
   let statusClass = "";
   let StatusIcon = null;
@@ -57,7 +111,66 @@ function ResumeEditorHeader({
           <ArrowLeft size={22} />
         </button>
         <div className="editor-header-info">
-          <h1>{title || "Untitled Resume"}</h1>
+          <div className="editor-title-row">
+            {isEditingTitle ? (
+              <div className="editor-title-edit">
+                <input
+                  ref={titleInputRef}
+                  type="text"
+                  className="editor-title-input"
+                  value={draftTitle}
+                  onChange={(event) => setDraftTitle(event.target.value)}
+                  onKeyDown={handleTitleKeyDown}
+                  maxLength={100}
+                  placeholder="Enter resume title"
+                  aria-label="Resume title"
+                  disabled={isTitleEditDisabled}
+                />
+
+                <button
+                  type="button"
+                  className="editor-title-action editor-title-confirm"
+                  onClick={handleConfirmTitle}
+                  disabled={!isTitleValid || isTitleEditDisabled}
+                  aria-label="Confirm resume title"
+                  title="Confirm title"
+                >
+                  <Check size={18} aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  className="editor-title-action editor-title-cancel"
+                  onClick={handleCancelTitleEdit}
+                  aria-label="Cancel title editing"
+                  title="Cancel editing"
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <>
+                <h1 title={displayTitle}>{displayTitle}</h1>
+
+                <button
+                  type="button"
+                  className="editor-title-action editor-title-pencil"
+                  onClick={handleStartTitleEdit}
+                  disabled={isTitleEditDisabled}
+                  aria-label="Edit resume title"
+                  title="Edit resume title"
+                >
+                  <Pencil size={16} aria-hidden="true" />
+                </button>
+
+                {isResumeReady && isUntitledResume && (
+                  <span className="editor-title-reminder">
+                    Give your resume a name
+                  </span>
+                )}
+              </>
+            )}
+          </div>
 
           <p
             className={`editor-save-status ${statusClass}`}

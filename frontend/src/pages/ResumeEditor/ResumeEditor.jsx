@@ -11,6 +11,7 @@ import useResumeData from "./hooks/useResumeData.js";
 import useProfilePicture from "./hooks/useProfilePicture.js";
 import useSummaryGeneration from "./hooks/useSummaryGeneration.js";
 import useEditorNavigation from "./hooks/useEditorNavigation.js";
+import getResumeFileName from "../../utils/getResumeFileName.js";
 
 function ResumeEditor() {
   const { id } = useParams();
@@ -111,6 +112,7 @@ function ResumeEditorContent({ id }) {
     operationInProgressRef.current = true;
     setIsPreparingPDF(true);
 
+    const originalTitle = document.title;
     let timeoutId;
 
     try {
@@ -118,26 +120,36 @@ function ResumeEditorContent({ id }) {
         editorRef.current.querySelectorAll(".resume-preview-document img"),
       );
 
-      await Promise.race([
-        Promise.all(images.map((image) => image.decode())),
-        new Promise((_, reject) => {
-          timeoutId = setTimeout(() => {
-            reject(new Error("Image loading timed out"));
-          }, 5000);
-        }),
-      ]);
+      try {
+        await Promise.race([
+          Promise.all(images.map((image) => image.decode())),
+          new Promise((_, reject) => {
+            timeoutId = setTimeout(() => {
+              reject(new Error("Image loading timed out"));
+            }, 5000);
+          }),
+        ]);
+      } catch {
+        const shouldContinue = window.confirm(
+          "Some resume images could not be loaded. Do you want to continue exporting the PDF?",
+        );
+
+        if (!shouldContinue) {
+          return;
+        }
+      } finally {
+        clearTimeout(timeoutId);
+      }
+
+      document.title = getResumeFileName(resume.title);
 
       window.print();
-    } catch {
-      const shouldContinue = window.confirm(
-        "Some resume images could not be loaded. Do you want to continue exporting the PDF?",
-      );
+    } catch (error) {
+      console.error("PDF export failed:", error);
 
-      if (shouldContinue) {
-        window.print();
-      }
+      window.alert("Unable to export your resume. Please try again.");
     } finally {
-      clearTimeout(timeoutId);
+      document.title = originalTitle;
       operationInProgressRef.current = false;
       setIsPreparingPDF(false);
     }
@@ -162,6 +174,33 @@ function ResumeEditorContent({ id }) {
     }));
   };
 
+  const handleTitleChange = (title) => {
+    if (
+      !resume ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
+      return false;
+    }
+
+    if (typeof title !== "string") {
+      return false;
+    }
+
+    const trimmedTitle = title.trim();
+
+    if (!trimmedTitle || trimmedTitle.length > 100) {
+      return false;
+    }
+
+    setResume((previousResume) => ({
+      ...previousResume,
+      title: trimmedTitle,
+    }));
+
+    return true;
+  };
+
   const handleProfileChange = (field, value) => {
     setResume((previousResume) => ({
       ...previousResume,
@@ -176,6 +215,10 @@ function ResumeEditorContent({ id }) {
     <div className="resume-editor" ref={editorRef}>
       <ResumeEditorHeader
         title={resume?.title}
+        onTitleChange={handleTitleChange}
+        isTitleEditDisabled={
+          isLoading || Boolean(error) || !resume || isOperationPending
+        }
         onBack={handleBack}
         onSave={handleManualSave}
         onDownload={handleDownloadPDF}

@@ -7,7 +7,7 @@
   color: #111111;
   font-family: Arial, sans-serif;
   word-break: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .professional-profile-header {
@@ -20,6 +20,7 @@
 .professional-profile-info {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
   text-align: center;
 }
 
@@ -64,7 +65,7 @@
 
 .professional-profile-picture {
   display: block;
-  width: 72px;
+  width: 80 px;
   height: 96px;
   object-fit: cover;
   flex-shrink: 0;
@@ -72,12 +73,12 @@
 }
 
 .professional-section {
-  margin-top: 24px;
+  margin-top: 12px;
   text-align: left;
 }
 
 .professional-section-heading {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   padding-bottom: 5px;
   border-bottom: 1px solid #111111;
   font-size: 15px;
@@ -88,7 +89,7 @@
 }
 
 .professional-entry {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .professional-entry:last-child {
@@ -116,8 +117,13 @@
 
 .professional-entry-meta {
   flex-shrink: 0;
+  min-width: 0;
   max-width: 45%;
   text-align: right;
+}
+
+.professional-entry-meta:empty {
+  display: none;
 }
 
 .professional-entry-info p,
@@ -136,14 +142,14 @@
 .professional-summary-text {
   width: 100%;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.5;
   color: #333333;
   text-align: justify;
   text-align-last: left;
-  white-space: normal;
+  white-space: pre-line;
   word-break: normal;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  overflow-wrap: anywhere;
+  hyphens: none;
 }
 
 .professional-entry-description {
@@ -151,7 +157,7 @@
 }
 
 .professional-summary-text {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .professional-project-links {
@@ -171,9 +177,11 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .professional-skill-category {
+  min-width: 0;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -221,8 +229,7 @@
   }
 
   .professional-profile-header,
-  .professional-entry,
-  .professional-skill-category {
+  .professional-entry {
     break-inside: avoid;
   }
 
@@ -232,7 +239,8 @@
   }
 
   .professional-entry-description,
-  .professional-summary-text {
+  .professional-summary-text,
+  .professional-skill-category {
     break-inside: auto;
     orphans: 3;
     widows: 3;

@@ -6,7 +6,7 @@ const resumeTemplates = [
     title: "Professional Resume",
     category: "Professional",
     description: "A clean and elegant design for experienced professionals and freshers as well.",
-    image: "/resume-template-1.png",
+    image: "src/assets/templates/professional.png",
   },
   {
     id: 2,
@@ -14,14 +14,14 @@ const resumeTemplates = [
     category: "Modern",
     description:
       "A modern layout that highlights your skills and achievements.",
-    image: "/resume-template-2.jpg",
+    image: "src/assets/templates/modern.jpg",
   },
   {
     id: 3,
     title: "Minimal Resume",
     category: "Minimal",
     description: "A simple, ATS-friendly layout for any career stage.",
-    image: "/resume-template-3.webp",
+    image: "src/assets/templates/minimal.webp",
   },
 ];
 

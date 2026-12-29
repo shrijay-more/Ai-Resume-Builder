@@ -65,7 +65,7 @@
 
 .professional-profile-picture {
   display: block;
-  width: 80 px;
+  width: 76px;
   height: 96px;
   object-fit: cover;
   flex-shrink: 0;

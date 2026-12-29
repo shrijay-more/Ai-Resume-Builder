@@ -1,11 +1,18 @@
 import "./WorkExperience.css";
 import { Plus, Trash2 } from "lucide-react";
-
+import DescriptionImprovement from "../DescriptionImprovement/DescriptionImprovement";
 function formatDateForInput(date) {
   return date ? date.slice(0, 10) : "";
 }
 
-function WorkExperience({ workExperience = [], onAdd, onChange, onRemove }) {
+function WorkExperience({
+  resumeId,
+  workExperience = [],
+  onAdd,
+  onChange,
+  onRemove,
+  isImprovementDisabled = false,
+}) {
   return (
     <div className="work-experience-form">
       {workExperience.length === 0 && (
@@ -154,6 +161,15 @@ function WorkExperience({ workExperience = [], onAdd, onChange, onRemove }) {
               }
               placeholder="Describe your responsibilities, contributions and achievements..."
               rows={5}
+              maxLength={5000}
+            />
+
+            <DescriptionImprovement
+              resumeId={resumeId}
+              section="workExperience"
+              description={entry.description || ""}
+              onAccept={(value) => onChange(index, "description", value)}
+              disabled={isImprovementDisabled}
             />
           </div>
         </div>

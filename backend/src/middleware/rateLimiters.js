@@ -78,3 +78,10 @@ export const summaryGenerationLimiter = createLimiter({
   keyGenerator: (req) => String(req.user._id),
   message: "Summary generation limit reached. Please try again later.",
 });
+
+export const descriptionImprovementLimiter = createLimiter({
+  windowMs: HOUR,
+  limit: 20,
+  keyGenerator: (req) => String(req.user._id),
+  message: "Description improvement limit reached. Please try again later.",
+});

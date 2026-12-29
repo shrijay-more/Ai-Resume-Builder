@@ -3,8 +3,16 @@ import { Plus, Trash2 } from "lucide-react";
 import formatDateForInput from "../../../../utils/formatDateForInput.js";
 import { useState } from "react";
 import isValidUrl from "../../../../utils/isValidUrl.js";
+import DescriptionImprovement from "../DescriptionImprovement/DescriptionImprovement.jsx";
 
-function Projects({ projects = [], onAdd, onChange, onRemove }) {
+function Projects({
+  resumeId,
+  projects = [],
+  onAdd,
+  onChange,
+  onRemove,
+  isImprovementDisabled = false,
+}) {
   const [touchedFields, setTouchedFields] = useState({});
   const handleUrlBlur = (projectId, field) => {
     setTouchedFields((previous) => ({
@@ -195,7 +203,15 @@ function Projects({ projects = [], onAdd, onChange, onRemove }) {
                 onChange={(event) =>
                   onChange(index, "description", event.target.value)
                 }
+                maxLength={5000}
                 required
+              />
+              <DescriptionImprovement
+                resumeId={resumeId}
+                section="projects"
+                description={project.description || ""}
+                onAccept={(value) => onChange(index, "description", value)}
+                disabled={isImprovementDisabled}
               />
             </div>
           </div>

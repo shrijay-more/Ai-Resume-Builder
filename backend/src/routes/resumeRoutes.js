@@ -1,8 +1,11 @@
 import express from "express";
 
 import { protect } from "../middleware/authMiddleware.js";
-import { summaryGenerationLimiter } from "../middleware/rateLimiters.js";
-
+import {
+  summaryGenerationLimiter,
+  descriptionImprovementLimiter,
+} from "../middleware/rateLimiters.js";
+import { improveDescription } from "../controllers/descriptionController.js";
 import {
   createResume,
   getUserResumes,
@@ -35,17 +38,20 @@ router.post(
   uploadProfilePicture,
 );
 
-router.delete(
-  "/:id/profile-picture",
-  protect,
-  removeProfilePicture,
-);
+router.delete("/:id/profile-picture", protect, removeProfilePicture);
 
 router.post(
   "/:id/generate-summary",
   protect,
   summaryGenerationLimiter,
   generateSummary,
+);
+
+router.post(
+  "/:id/improve-description",
+  protect,
+  descriptionImprovementLimiter,
+  improveDescription,
 );
 
 export default router;

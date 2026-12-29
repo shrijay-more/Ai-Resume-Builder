@@ -99,7 +99,9 @@ function ResumeEditorForm({
         contentId="work-experience-content"
       >
         <WorkExperience
+          resumeId={resume._id}
           workExperience={resume.workExperience || []}
+          isImprovementDisabled={isSummaryGenerationDisabled}
           {...getSectionHandlers("workExperience")}
         />
       </EditorFormSection>
@@ -113,7 +115,9 @@ function ResumeEditorForm({
         contentId="projects-content"
       >
         <Projects
+          resumeId={resume._id}
           projects={resume.projects || []}
+          isImprovementDisabled={isSummaryGenerationDisabled}
           {...getSectionHandlers("projects")}
         />
       </EditorFormSection>
@@ -155,7 +159,9 @@ function ResumeEditorForm({
         contentId="achievements-content"
       >
         <Achievements
+          resumeId={resume._id}
           achievements={resume.achievements || []}
+          isImprovementDisabled={isSummaryGenerationDisabled}
           {...getSectionHandlers("achievements")}
         />
       </EditorFormSection>

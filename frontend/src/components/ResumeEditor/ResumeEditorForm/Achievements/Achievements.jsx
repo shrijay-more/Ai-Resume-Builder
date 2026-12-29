@@ -1,7 +1,15 @@
 import "./Achievements.css";
 import { Plus, Trash2 } from "lucide-react";
 import formatDateForInput from "../../../../utils/formatDateForInput";
-function Achievements({ achievements = [], onAdd, onChange, onRemove }) {
+import DescriptionImprovement from "../DescriptionImprovement/DescriptionImprovement";
+function Achievements({
+  resumeId,
+  achievements = [],
+  onAdd,
+  onChange,
+  onRemove,
+  isImprovementDisabled = false,
+}) {
   return (
     <div className="achievements-form">
       {achievements.length === 0 && (
@@ -69,6 +77,15 @@ function Achievements({ achievements = [], onAdd, onChange, onRemove }) {
               onChange={(event) =>
                 onChange(index, "description", event.target.value)
               }
+              maxLength={5000}
+            />
+
+            <DescriptionImprovement
+              resumeId={resumeId}
+              section="achievements"
+              description={achievement.description || ""}
+              onAccept={(value) => onChange(index, "description", value)}
+              disabled={isImprovementDisabled}
             />
           </div>
         </div>

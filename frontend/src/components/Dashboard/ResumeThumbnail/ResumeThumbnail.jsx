@@ -1,16 +1,6 @@
 import "./ResumeThumbnail.css";
 import { useRef, useLayoutEffect } from "react";
-import Professional from "../../ResumeEditor/ResumeTemplates/Professional/Professional.jsx";
-
-function renderTemplate(resume) {
-  switch (resume.selectedTemplate) {
-    case "professional":
-      return <Professional resume={resume} />;
-
-    default:
-      return <Professional resume={resume} />;
-  }
-}
+import ResumeTemplate from "../../ResumeEditor/ResumeTemplates/ResumeTemplate.jsx";
 
 function ResumeThumbnail({ resume }) {
   const thumbnailRef = useRef(null);
@@ -25,7 +15,8 @@ function ResumeThumbnail({ resume }) {
     if (!thumbnail || !documentElement) return;
 
     const updateScale = () => {
-      const thumbnailWidth = thumbnail.getBoundingClientRect().width;
+      const thumbnailWidth =
+        thumbnail.getBoundingClientRect().width;
 
       const documentWidth = parseFloat(
         window.getComputedStyle(documentElement).width,
@@ -35,11 +26,9 @@ function ResumeThumbnail({ resume }) {
         return;
       }
 
-      const scale = thumbnailWidth / documentWidth;
-
       thumbnail.style.setProperty(
         "--thumbnail-scale",
-        String(scale),
+        String(thumbnailWidth / documentWidth),
       );
     };
 
@@ -67,7 +56,7 @@ function ResumeThumbnail({ resume }) {
         className="resume-thumbnail-document"
         ref={documentRef}
       >
-        {renderTemplate(resume)}
+        <ResumeTemplate resume={resume} />
       </div>
     </div>
   );

@@ -1,43 +1,52 @@
 import "./Features.css";
+import {
+  Sparkles,
+  FileCheck,
+  Files,
+  Eye,
+  Download,
+  UserRound,
+} from "lucide-react";
 
 const features = [
   {
     id: 1,
-    icon: "✦",
+    icon: Sparkles,
     title: "AI-Powered Summary",
     description:
       "Generate professional summaries tailored to your skills and career goals using Gemini AI.",
   },
   {
     id: 2,
-    icon: "✓",
+    icon: FileCheck,
     title: "ATS-Friendly Resumes",
     description:
       "Create clean and professional resumes designed for easy reading and applicant tracking systems.",
   },
   {
     id: 3,
-    icon: "▤",
+    icon: Files,
     title: "Multiple Resumes",
     description:
       "Create, manage and organise multiple resumes for different job opportunities.",
   },
   {
     id: 4,
-    icon: "◉",
+    icon: Eye,
     title: "Live Resume Preview",
     description:
       "See your resume changes instantly while editing your information.",
   },
   {
     id: 5,
-    icon: "↓",
+    icon: Download,
     title: "PDF Export",
-    description: "Download your completed resume in a professional PDF format.",
+    description:
+      "Download your completed resume in a professional PDF format.",
   },
   {
     id: 6,
-    icon: "♙",
+    icon: UserRound,
     title: "Profile Management",
     description:
       "Manage your account details and profile picture in one place.",
@@ -59,13 +68,22 @@ function Features() {
           </p>
         </div>
         <div className="feature-grid">
-          {features.map((feature) => (
-            <div className="feature-card" key={feature.id}>
-              <div className="feature-icon">{feature.icon}</div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          ))}
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <div className="feature-card" key={feature.id}>
+                <div className="feature-icon">
+                  <Icon
+                    size={26}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

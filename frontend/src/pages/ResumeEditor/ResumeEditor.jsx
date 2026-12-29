@@ -12,7 +12,7 @@ import useProfilePicture from "./hooks/useProfilePicture.js";
 import useSummaryGeneration from "./hooks/useSummaryGeneration.js";
 import useEditorNavigation from "./hooks/useEditorNavigation.js";
 import getResumeFileName from "../../utils/getResumeFileName.js";
-
+import { isSupportedResumeTemplate } from "../../constants/resumeTemplates.js";
 function ResumeEditor() {
   const { id } = useParams();
 
@@ -172,14 +172,9 @@ function ResumeEditorContent({ id }) {
     if (
       isEditingTitle ||
       summaryGenerationInProgressRef.current ||
-      operationInProgressRef.current
+      operationInProgressRef.current ||
+      !isSupportedResumeTemplate(selectedTemplate)
     ) {
-      return;
-    }
-
-    const supportedTemplates = ["professional"];
-
-    if (!supportedTemplates.includes(selectedTemplate)) {
       return;
     }
 
@@ -188,7 +183,6 @@ function ResumeEditorContent({ id }) {
       selectedTemplate,
     }));
   };
-
   const handleTitleChange = (title) => {
     if (
       !resume ||
@@ -308,11 +302,7 @@ function ResumeEditorContent({ id }) {
 
             <fieldset
               className="editor-form-fieldset"
-              disabled={
-                isGeneratingSummary ||
-                isPreparingPDF ||
-                isEditingTitle
-              }
+              disabled={isGeneratingSummary || isPreparingPDF || isEditingTitle}
             >
               <ResumeEditorForm
                 resume={resume}

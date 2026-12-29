@@ -1,15 +1,7 @@
 import { useRef, useState, useLayoutEffect } from "react";
 import "./ResumePreview.css";
-import Professional from "../ResumeTemplates/Professional/Professional.jsx";
-
-function renderTemplate(resume) {
-  switch (resume.selectedTemplate) {
-    case "professional":
-      return <Professional resume={resume} />;
-    default:
-      return <Professional resume={resume} />;
-  }
-}
+import ResumeTemplate from "../ResumeTemplates/ResumeTemplate.jsx";
+import {templates} from "../../../constants/resumeTemplates.js";
 
 function ResumePreview({
   resume,
@@ -94,15 +86,16 @@ function ResumePreview({
           disabled={isTemplateChangeDisabled}
           aria-label="Select Resume template"
         >
-          <option value="professional">Professional</option>
-
-          <option value="modern" disabled>
-            Modern (Coming Soon)
-          </option>
-
-          <option value="minimal" disabled>
-            Minimal (Coming Soon)
-          </option>
+          {templates.map((template) => (
+            <option
+              key={template.id}
+              value={template.id}
+              disabled={!template.available}
+            >
+              {template.name}
+              {!template.available && " (Coming Soon)"}
+            </option>
+          ))}
         </select>
       </div>
 
@@ -121,7 +114,7 @@ function ResumePreview({
               "--preview-scale": scale,
             }}
           >
-            {renderTemplate(resume)}
+            <ResumeTemplate resume={resume} />
           </div>
         </div>
       </div>

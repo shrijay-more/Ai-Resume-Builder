@@ -33,10 +33,6 @@ function ResumeShowcase() {
           }
         </div>
         <div className="showcase-action">
-          <button className="showcase-button">
-            Explore All Templates
-            <span>→</span>
-          </button>
         </div>
       </div>
     </section>

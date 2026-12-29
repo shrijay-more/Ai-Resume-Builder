@@ -1,5 +1,5 @@
 import professionalPreview from "../assets/templates/professional.png";
-import modernPreview from "../assets/templates/modern.jpg";
+import modernPreview from "../assets/templates/modern.png";
 import minimalPreview from "../assets/templates/minimal.webp";
 
 export const templates = [
@@ -25,6 +25,11 @@ export const templates = [
     description: "A simple and elegant layout.",
     preview: minimalPreview,
     category:"Minimal",
-    available: true,
+    available: false,
   },
 ];
+
+export const isSupportedResumeTemplate = (templateId) =>
+  templates.some(
+    (template) => template.id === templateId && template.available,
+  );

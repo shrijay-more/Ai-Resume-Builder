@@ -1,0 +1,252 @@
+.modern-template {
+  width: 100%;
+  min-height: 297mm;
+  padding: 12mm;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.modern-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 273mm;
+}
+
+.modern-sidebar {
+  min-width: 0;
+  padding: 8mm 5mm;
+  background-color: #dcefe3;
+  color: #333333;
+}
+
+.modern-main {
+  min-width: 0;
+  padding: 0 0 0 7mm;
+}
+
+.modern-profile-picture {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.modern-profile-header {
+  padding-bottom: 12px;
+  border-bottom: 3px solid #69a37b;
+}
+
+.modern-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #14532d;
+}
+
+.modern-title {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.modern-section {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.modern-sidebar > .modern-section:first-child {
+  margin-top: 0;
+}
+
+.modern-section-heading {
+  margin: 0 0 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #9fc4ac;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.modern-main .modern-section-heading {
+  border-bottom-color: #d1d5db;
+}
+
+.modern-entry {
+  margin-bottom: 14px;
+}
+
+.modern-entry:last-child {
+  margin-bottom: 0;
+}
+
+.modern-entry-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modern-entry-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.modern-entry-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #111111;
+}
+
+.modern-entry-meta {
+  flex-shrink: 0;
+  max-width: 40%;
+  text-align: right;
+}
+
+.modern-entry-info p,
+.modern-entry-meta p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.modern-entry-subtitle {
+  font-style: italic;
+}
+
+.modern-entry-description,
+.modern-summary-text {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333333;
+  text-align: justify;
+  text-align-last: left;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.modern-entry-description {
+  margin-top: 6px;
+}
+
+.modern-contact-item,
+.modern-sidebar-item,
+.modern-credential-id,
+.modern-links {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.modern-contact-item,
+.modern-links {
+  overflow-wrap: anywhere;
+}
+
+.modern-links a {
+  color: #166534;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.modern-links-stacked span {
+  display: block;
+  margin-top: 5px;
+}
+
+.modern-skill-category {
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.modern-skill-category:last-child {
+  margin-bottom: 0;
+}
+
+.modern-skill-category strong {
+  display: block;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.modern-skill-category p {
+  margin-top: 3px;
+}
+
+@media print {
+  .modern-template {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background-color: #ffffff;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .modern-layout {
+    min-height: 0;
+    height: auto;
+    align-items: stretch;
+    break-inside: auto;
+  }
+
+  .modern-sidebar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    box-decoration-break: clone;
+  }
+
+  .modern-section,
+  .modern-sidebar,
+  .modern-main {
+    break-inside: auto;
+    overflow: visible;
+  }
+
+  .modern-section-heading,
+  .modern-entry-header {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .modern-profile-header,
+  .modern-profile-picture,
+  .modern-entry,
+  .modern-skill-category,
+  .modern-sidebar-item,
+  .modern-links,
+  .modern-credential-id {
+    break-inside: avoid;
+  }
+
+  .modern-entry-description,
+  .modern-summary-text {
+    orphans: 3;
+    widows: 3;
+  }
+}

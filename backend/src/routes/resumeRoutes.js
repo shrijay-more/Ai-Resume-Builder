@@ -1,5 +1,8 @@
 import express from "express";
+
 import { protect } from "../middleware/authMiddleware.js";
+import { summaryGenerationLimiter } from "../middleware/rateLimiters.js";
+
 import {
   createResume,
   getUserResumes,
@@ -9,6 +12,7 @@ import {
   uploadProfilePicture,
   removeProfilePicture,
 } from "../controllers/resumeController.js";
+
 import upload from "../config/multer.js";
 import { generateSummary } from "../controllers/aiController.js";
 
@@ -31,8 +35,17 @@ router.post(
   uploadProfilePicture,
 );
 
-router.delete("/:id/profile-picture", protect, removeProfilePicture);
+router.delete(
+  "/:id/profile-picture",
+  protect,
+  removeProfilePicture,
+);
 
-router.post("/:id/generate-summary", protect, generateSummary);
+router.post(
+  "/:id/generate-summary",
+  protect,
+  summaryGenerationLimiter,
+  generateSummary,
+);
 
 export default router;

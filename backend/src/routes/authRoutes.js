@@ -1,23 +1,52 @@
-import express from "express"
-import { registerUser, loginUser, googleLogin, logoutUser, forgotPassword, resetPassword} from "../controllers/authController.js"
-import { protect } from "../middleware/authMiddleware.js"
+import express from "express";
 
-const router = express.Router()
+import {
+  registerUser,
+  loginUser,
+  googleLogin,
+  logoutUser,
+  forgotPassword,
+  resetPassword,
+} from "../controllers/authController.js";
+
+import { protect } from "../middleware/authMiddleware.js";
+
+import {
+  registerLimiter,
+  loginLimiter,
+  googleLoginLimiter,
+  forgotPasswordLimiter,
+  forgotPasswordEmailLimiter,
+  resetPasswordLimiter,
+} from "../middleware/rateLimiters.js";
+
+const router = express.Router();
 
 // User registration
-router.post('/register', registerUser)
+router.post("/register", registerLimiter, registerUser);
 
-// user login
-router.post('/login', loginUser)
+// User login
+router.post("/login", loginLimiter, loginUser);
 
-// google login
-router.post('/google', googleLogin)
+// Google login
+router.post("/google", googleLoginLimiter, googleLogin);
 
-// logout
-router.post('/logout',protect,logoutUser)
+// Logout
+router.post("/logout", protect, logoutUser);
 
-// forgot password
-router.post("/forgot-password", forgotPassword)
+// Forgot password
+router.post(
+  "/forgot-password",
+  forgotPasswordLimiter,
+  forgotPasswordEmailLimiter,
+  forgotPassword,
+);
 
-router.post("/reset-password/:token",resetPassword)
-export default router
+// Reset password
+router.post(
+  "/reset-password/:token",
+  resetPasswordLimiter,
+  resetPassword,
+);
+
+export default router;

@@ -6,6 +6,9 @@ import resumeRoutes from "./routes/resumeRoutes.js";
 import { protect } from "./middleware/authMiddleware.js";
 
 const app = express();
+if (process.env.RENDER === "true") {
+  app.set("trust proxy", 1);
+}
 
 // Middleware
 app.use(

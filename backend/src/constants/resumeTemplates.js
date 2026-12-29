@@ -1,3 +1,3 @@
-export const SUPPORTED_TEMPLATES = ["professional","modern"];
+export const SUPPORTED_TEMPLATES = ["professional","modern","minimal"];
 
 export const DEFAULT_TEMPLATE = "professional";

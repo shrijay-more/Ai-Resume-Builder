@@ -1,6 +1,6 @@
 import professionalPreview from "../assets/templates/professional.png";
 import modernPreview from "../assets/templates/modern.png";
-import minimalPreview from "../assets/templates/minimal.webp";
+import minimalPreview from "../assets/templates/minimal.png";
 
 export const templates = [
   {
@@ -25,7 +25,7 @@ export const templates = [
     description: "A simple and elegant layout.",
     preview: minimalPreview,
     category:"Minimal",
-    available: false,
+    available: true,
   },
 ];
 

@@ -1,29 +1,5 @@
 import "./ResumeShowcase.css";
-
-const resumeTemplates = [
-  {
-    id: 1,
-    title: "Professional Resume",
-    category: "Professional",
-    description: "A clean and elegant design for experienced professionals and freshers as well.",
-    image: "src/assets/templates/professional.png",
-  },
-  {
-    id: 2,
-    title: "Modern Resume",
-    category: "Modern",
-    description:
-      "A modern layout that highlights your skills and achievements.",
-    image: "src/assets/templates/modern.jpg",
-  },
-  {
-    id: 3,
-    title: "Minimal Resume",
-    category: "Minimal",
-    description: "A simple, ATS-friendly layout for any career stage.",
-    image: "src/assets/templates/minimal.webp",
-  },
-];
+import { templates } from "../../../constants/resumeTemplates";
 
 function ResumeShowcase() {
   return (
@@ -42,14 +18,14 @@ function ResumeShowcase() {
         </div>
          <div className="showcase-grid">
           {
-            resumeTemplates.map((template)=>(
+            templates.map((template)=>(
               <div className="template-card" key={template.id}>
                 <div className="template-image">
-                  <img src={template.image} alt={template.title}/>
+                  <img src={template.preview} alt={template.name}/>
                 </div>
                 <div className="template-info">
                   <span>{template.category}</span>
-                  <h3>{template.title}</h3>
+                  <h3>{template.name}</h3>
                   <p>{template.description}</p>
                 </div>
               </div>

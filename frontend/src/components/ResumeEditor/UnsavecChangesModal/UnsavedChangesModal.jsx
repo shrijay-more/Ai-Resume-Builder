@@ -1,6 +1,11 @@
 import "./UnsavedChangesModal.css";
 import { useEffect, useRef } from "react";
-import { TriangleAlert, Save, LoaderCircle, CheckCircle2 } from "lucide-react";
+import {
+  TriangleAlert,
+  Save,
+  LoaderCircle,
+  CheckCircle2,
+} from "lucide-react";
 
 function UnsavedChangesModal({
   isOpen,
@@ -11,7 +16,10 @@ function UnsavedChangesModal({
   isUploadingPicture = false,
   isRemovingPicture = false,
   isGeneratingSummary = false,
+  isPreparingPDF = false,
   hasUnsavedChanges = true,
+  hasUnconfirmedTitleChanges = false,
+  isTitleDraftInvalid = false,
   saveError = "",
   pictureError = "",
   summaryError = "",
@@ -19,28 +27,51 @@ function UnsavedChangesModal({
   const dialogRef = useRef(null);
 
   const isBusy =
-    isSaving || isUploadingPicture || isRemovingPicture || isGeneratingSummary;
+    isSaving ||
+    isUploadingPicture ||
+    isRemovingPicture ||
+    isGeneratingSummary ||
+    isPreparingPDF;
 
   let modalTitle = "Unsaved changes";
+
   let modalDescription =
     "You have unsaved changes to your resume. Save your changes before leaving to avoid losing your progress.";
 
+  let actionText = hasUnsavedChanges
+    ? "Save & Leave"
+    : "Leave Editor";
+
   if (isSaving) {
     modalTitle = "Saving changes";
+    actionText = "Saving...";
   } else if (isUploadingPicture) {
     modalTitle = "Uploading profile picture";
+    actionText = "Uploading...";
   } else if (isRemovingPicture) {
     modalTitle = "Removing profile picture";
+    actionText = "Removing...";
   } else if (isGeneratingSummary) {
     modalTitle = "Generating professional summary";
+    actionText = "Generating...";
+  } else if (isPreparingPDF) {
+    modalTitle = "Preparing PDF";
+    actionText = "Preparing...";
+  } else if (hasUnconfirmedTitleChanges) {
+    modalDescription =
+      "You have unconfirmed changes to your resume title. Save & Leave will save your new title along with any other unsaved changes.";
   } else if (!hasUnsavedChanges) {
     modalTitle = "Ready to leave";
     modalDescription =
       "You have no unsaved changes. You can safely leave the editor.";
   }
+
   if (isBusy) {
     modalDescription =
       "Please wait until the current operation is complete before leaving the resume editor.";
+  } else if (isTitleDraftInvalid) {
+    modalDescription =
+      "Your resume title is invalid. Continue editing to correct it, or discard your changes to leave the editor.";
   }
 
   useEffect(() => {
@@ -57,6 +88,7 @@ function UnsavedChangesModal({
 
   const handleCancel = (event) => {
     event.preventDefault();
+
     if (!isBusy) {
       onContinueEditing();
     }
@@ -77,7 +109,10 @@ function UnsavedChangesModal({
         aria-hidden="true"
       >
         {isBusy ? (
-          <LoaderCircle size={26} className="unsaved-modal-spinner" />
+          <LoaderCircle
+            size={26}
+            className="unsaved-modal-spinner"
+          />
         ) : !hasUnsavedChanges ? (
           <CheckCircle2 size={26} />
         ) : (
@@ -88,7 +123,9 @@ function UnsavedChangesModal({
       <div className="unsaved-modal-content">
         <h2 id="unsaved-changes-title">{modalTitle}</h2>
 
-        <p id="unsaved-changes-description">{modalDescription}</p>
+        <p id="unsaved-changes-description">
+          {modalDescription}
+        </p>
       </div>
 
       {!isBusy && (saveError || pictureError || summaryError) && (
@@ -102,7 +139,9 @@ function UnsavedChangesModal({
           type="button"
           className="unsaved-modal-save"
           onClick={onSaveAndLeave}
-          disabled={isBusy || !onSaveAndLeave}
+          disabled={
+            isBusy || isTitleDraftInvalid || !onSaveAndLeave
+          }
           aria-busy={isBusy}
         >
           {isBusy ? (
@@ -115,20 +154,9 @@ function UnsavedChangesModal({
             <Save size={18} aria-hidden="true" />
           ) : null}
 
-          <span>
-            {isSaving
-              ? "Saving..."
-              : isUploadingPicture
-                ? "Uploading..."
-                : isRemovingPicture
-                  ? "Removing..."
-                  : isGeneratingSummary
-                    ? "Generating..."
-                    : hasUnsavedChanges
-                      ? "Save & Leave"
-                      : "Leave Editor"}
-          </span>
+          <span>{actionText}</span>
         </button>
+
         {hasUnsavedChanges && (
           <button
             type="button"
@@ -139,6 +167,7 @@ function UnsavedChangesModal({
             Discard Changes
           </button>
         )}
+
         <button
           type="button"
           className="unsaved-modal-continue"

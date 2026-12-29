@@ -16,7 +16,8 @@ import NotFound from "./pages/Error/NotFound.jsx";
 import ResumeEditor from "./pages/ResumeEditor/ResumeEditor.jsx";
 import PublicRoute from "./components/Routes/publicRoute/publicRoute.jsx";
 import ProtectedRoute from "./components/Routes/ProtectedRoute/ProtectedRoute.jsx";
-
+import DashboardLayout from "./components/Dashboard/DashboardLayout/DashboadLayout.jsx";
+import Templates from "./pages/Templates/Templates.jsx";
 function AuthLayout() {
   return (
     <AuthProvider>
@@ -36,7 +37,11 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/reset-password/:token" element={<ResetPassword />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/templates" element={<Templates />} />
+        </Route>
+
         <Route path="/resume/:id/edit" element={<ResumeEditor />} />
       </Route>
       <Route path="*" element={<NotFound />} />
@@ -48,4 +53,4 @@ function App() {
   return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

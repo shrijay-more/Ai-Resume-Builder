@@ -1,20 +1,16 @@
 import "./Dashboard.css";
 import useAuth from "../../context/useAuth.js";
 import { useNavigate } from "react-router-dom";
-import DashboardSidebar from "../../components/Dashboard/DashboardSidebar/DashboardSidebar.jsx";
-import DashboardHeader from "../../components/Dashboard/DashboardHeader/DashboardHeader.jsx";
 import DashboardWelcome from "../../components/Dashboard/DashboardWelcome/DashboardWelcome.jsx";
 import ResumeList from "../../components/Dashboard/ResumeList/ResumeList.jsx";
 import { useState, useEffect } from "react";
 import { LoaderCircle, CircleAlert, RefreshCw } from "lucide-react";
 import API from "../../services/api.js";
-import TemplateSelectionModal from "../../components/Dashboard/TemplateSelectionModal/TemplateSelectionModal.jsx"
+import TemplateSelectionModal from "../../components/Dashboard/TemplateSelectionModal/TemplateSelectionModal.jsx";
 
 function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
-
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [resumes, setResumes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -24,13 +20,6 @@ function Dashboard() {
   const [createError, setCreateError] = useState("");
   const [deletingResumeId, setDeletingResumeId] = useState(null);
   const [deleteError, setDeleteError] = useState("");
-
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login", {
-      replace: true,
-    });
-  };
 
   const handleCreateResume = () => {
     setCreateError("");
@@ -67,7 +56,7 @@ function Dashboard() {
   };
 
   const handleEditResume = (resumeId) => {
-    navigate(`/resume/${resumeId}/edit`)
+    navigate(`/resume/${resumeId}/edit`);
   };
 
   const handleDeleteResume = async (resumeId) => {
@@ -98,37 +87,6 @@ function Dashboard() {
       setDeletingResumeId(null);
     }
   };
-
-  const openSidebar = () => {
-    setIsSidebarOpen(true);
-  };
-
-  const closeSidebar = () => {
-    setIsSidebarOpen(false);
-  };
-
-  // Handle sidebar keyboard and resize events
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsSidebarOpen(false);
-      }
-    };
-
-    const handleResize = () => {
-      if (window.innerWidth > 768) {
-        setIsSidebarOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   // Fetch resumes from the backend
   useEffect(() => {
@@ -167,7 +125,7 @@ function Dashboard() {
   };
 
   return (
-    <div className="dashboard-layout">
+    <>
       {isTemplateModalOpen && (
         <TemplateSelectionModal
           onClose={handleCloseTemplateModal}
@@ -176,78 +134,56 @@ function Dashboard() {
           error={createError}
         />
       )}
-      <DashboardSidebar
-        onLogout={handleLogout}
-        isOpen={isSidebarOpen}
-        onClose={closeSidebar}
-      />
 
-      {isSidebarOpen && (
-        <div
-          className="dashboard-sidebar-overlay"
-          onClick={closeSidebar}
-          aria-hidden="true"
-        />
+      <DashboardWelcome user={user} />
+
+      {deleteError && (
+        <p className="dashboard-action-error" role="alert">
+          {deleteError}
+        </p>
       )}
 
-      <div className="dashboard-workspace">
-        <DashboardHeader
-          user={user}
-          title="Dashboard"
-          onMenuClick={openSidebar}
-          isSidebarOpen={isSidebarOpen}
+      {isLoading ? (
+        <div className="dashboard-loading" role="status">
+          <LoaderCircle
+            size={36}
+            className="dashboard-spinner"
+            aria-hidden="true"
+          />
+
+          <h3>Loading your resumes...</h3>
+          <p>Please wait a moment.</p>
+        </div>
+      ) : error ? (
+        <div className="dashboard-error">
+          <CircleAlert
+            size={36}
+            className="dashboard-error-icon"
+            aria-hidden="true"
+          />
+
+          <h3>Unable to load resumes</h3>
+          <p role="alert">{error}</p>
+
+          <button
+            type="button"
+            className="dashboard-retry-button"
+            onClick={handleRetry}
+          >
+            <RefreshCw size={16} />
+            <span>Try Again</span>
+          </button>
+        </div>
+      ) : (
+        <ResumeList
+          resumes={resumes}
+          onCreateResume={handleCreateResume}
+          onEdit={handleEditResume}
+          onDelete={handleDeleteResume}
+          deletingResumeId={deletingResumeId}
         />
-
-        <main className="dashboard-content">
-          <DashboardWelcome user={user} />
-          {deleteError && (
-            <p className="dashboard-action-error" role="alert">
-              {deleteError}
-            </p>
-          )}
-          {isLoading ? (
-            <div className="dashboard-loading" role="status">
-              <LoaderCircle
-                size={36}
-                className="dashboard-spinner"
-                aria-hidden="true"
-              />
-
-              <h3>Loading your resumes...</h3>
-              <p>Please wait a moment.</p>
-            </div>
-          ) : error ? (
-            <div className="dashboard-error">
-              <CircleAlert
-                size={36}
-                className="dashboard-error-icon"
-                aria-hidden="true"
-              />
-
-              <h3>Unable to load resumes</h3>
-              <p role="alert">{error}</p>
-
-              <button
-                type="button"
-                className="dashboard-retry-button"
-                onClick={handleRetry}
-              >
-                <RefreshCw size={16} />
-                <span>Try Again</span>
-              </button>
-            </div>
-          ) : (
-            <ResumeList
-              resumes={resumes}
-              onCreateResume={handleCreateResume}
-              onEdit={handleEditResume}
-              onDelete={handleDeleteResume}
-              deletingResumeId={deletingResumeId}
-            />
-          )}
-        </main>
-      </div>
-    </div>
+      )}
+    </>
   );
 }
 

@@ -39,10 +39,10 @@ function DashboardSidebar({ onLogout, isOpen, onClose }) {
           <LayoutDashboard size={20} />
           <span>Dashboard</span>
         </NavLink>
-        <button type="button" className="sidebar-link" disabled>
+        <NavLink to="/templates" end className="sidebar-link" onClick={onClose}>
           <LayoutTemplate size={20} />
           <span>Templates</span>
-        </button>
+        </NavLink>
       </nav>
 
       <div className="sidebar-bottom">

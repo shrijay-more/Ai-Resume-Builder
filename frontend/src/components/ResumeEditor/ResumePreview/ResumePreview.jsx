@@ -6,13 +6,16 @@ function renderTemplate(resume) {
   switch (resume.selectedTemplate) {
     case "professional":
       return <Professional resume={resume} />;
-
     default:
       return <Professional resume={resume} />;
   }
 }
 
-function ResumePreview({ resume, onTemplateChange }) {
+function ResumePreview({
+  resume,
+  onTemplateChange,
+  isTemplateChangeDisabled = false,
+}) {
   const canvasRef = useRef(null);
   const documentRef = useRef(null);
 
@@ -26,19 +29,17 @@ function ResumePreview({ resume, onTemplateChange }) {
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
-    const document = documentRef.current;
+    const documentElement = documentRef.current;
 
-    if (!canvas || !document) return;
+    if (!canvas || !documentElement) return;
 
     const updateDimensions = () => {
+      const documentStyles = window.getComputedStyle(documentElement);
+
       const nextDimensions = {
         canvasWidth: canvas.clientWidth,
-        documentWidth: parseFloat(
-          window.getComputedStyle(document).width
-        ),
-        documentHeight: parseFloat(
-          window.getComputedStyle(document).height
-        ),
+        documentWidth: parseFloat(documentStyles.width),
+        documentHeight: parseFloat(documentStyles.height),
       };
 
       setDimensions((previous) => {
@@ -57,7 +58,7 @@ function ResumePreview({ resume, onTemplateChange }) {
     const resizeObserver = new ResizeObserver(updateDimensions);
 
     resizeObserver.observe(canvas);
-    resizeObserver.observe(document);
+    resizeObserver.observe(documentElement);
 
     updateDimensions();
 
@@ -70,7 +71,7 @@ function ResumePreview({ resume, onTemplateChange }) {
     dimensions.canvasWidth > 0 && dimensions.documentWidth > 0
       ? Math.min(
           1,
-          dimensions.canvasWidth / dimensions.documentWidth
+          dimensions.canvasWidth / dimensions.documentWidth,
         )
       : 1;
 
@@ -87,7 +88,10 @@ function ResumePreview({ resume, onTemplateChange }) {
         <select
           className="resume-template-select"
           value={resume.selectedTemplate || "professional"}
-          onChange={(e) => onTemplateChange(e.target.value)}
+          onChange={(event) =>
+            onTemplateChange(event.target.value)
+          }
+          disabled={isTemplateChangeDisabled}
           aria-label="Select Resume template"
         >
           <option value="professional">Professional</option>
@@ -113,7 +117,9 @@ function ResumePreview({ resume, onTemplateChange }) {
           <div
             className="resume-preview-document"
             ref={documentRef}
-            style={{ "--preview-scale": scale }}
+            style={{
+              "--preview-scale": scale,
+            }}
           >
             {renderTemplate(resume)}
           </div>

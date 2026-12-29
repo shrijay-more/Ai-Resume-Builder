@@ -75,7 +75,8 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease,
+  transition:
+    border-color 0.2s ease,
     background-color 0.2s ease;
 }
 
@@ -97,15 +98,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 180px;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  padding: 12px;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
   background-color: #f0fdf4;
   color: #15803d;
+}
+
+.template-preview-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.template-option-preview > svg {
+  flex-shrink: 0;
 }
 
 .template-option-details {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 8px;
+  width: 100%;
   padding: 14px;
 }
 
@@ -134,6 +156,7 @@
 
 .template-coming-soon {
   align-self: flex-start;
+  margin-top: auto;
   padding: 5px 8px;
   border-radius: 6px;
   background-color: #f1f5f9;
@@ -223,7 +246,11 @@
   }
 
   .template-option-preview {
-    min-height: 140px;
+    padding: 8px;
+  }
+
+  .template-option-details {
+    padding: 12px;
   }
 }
 
@@ -232,8 +259,21 @@
     grid-template-columns: 1fr;
   }
 
+  .template-option-preview {
+    max-height: 300px;
+    padding: 12px;
+  }
+
   .template-modal-footer button {
     flex: 1;
     padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-option,
+  .template-cancel-button,
+  .template-continue-button {
+    transition: none;
   }
 }

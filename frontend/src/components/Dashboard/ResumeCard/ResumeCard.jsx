@@ -1,5 +1,11 @@
 import "./ResumeCard.css";
-import { FileText, Pencil, Trash2, Clock, LoaderCircle } from "lucide-react";
+import {
+  Pencil,
+  Trash2,
+  Clock,
+  LoaderCircle,
+} from "lucide-react";
+import ResumeThumbnail from "../ResumeThumbnail/ResumeThumbnail.jsx"
 
 function ResumeCard({
   resume,
@@ -8,7 +14,8 @@ function ResumeCard({
   isDeleting = false,
   isDeleteInProgress = false,
 }) {
-  const templateName = resume.selectedTemplate || "professional";
+  const templateName =
+    resume.selectedTemplate || "professional";
 
   const updatedDate = resume.updatedAt
     ? new Date(resume.updatedAt).toLocaleDateString("en-US", {
@@ -17,17 +24,21 @@ function ResumeCard({
         year: "numeric",
       })
     : "Not available";
+
   return (
     <article className="resume-card">
       <div className="resume-card-preview" aria-hidden="true">
-        <div className="resume-card-document">
-          <FileText size={64} strokeWidth={1.3} />
-        </div>
+        <ResumeThumbnail resume={resume} />
       </div>
-      <div className="resume-card-content">
-        <h3 title={resume.title}>{resume.title || "Untitled Resume"}</h3>
 
-        <span className="resume-card-template">{templateName}</span>
+      <div className="resume-card-content">
+        <h3 title={resume.title}>
+          {resume.title || "Untitled Resume"}
+        </h3>
+
+        <span className="resume-card-template">
+          {templateName}
+        </span>
 
         <div className="resume-card-date">
           <Clock size={14} />
@@ -58,7 +69,10 @@ function ResumeCard({
             title={isDeleting ? "Deleting..." : "Delete Resume"}
           >
             {isDeleting ? (
-              <LoaderCircle size={18} className="resume-delete-spinner" />
+              <LoaderCircle
+                size={18}
+                className="resume-delete-spinner"
+              />
             ) : (
               <Trash2 size={18} />
             )}

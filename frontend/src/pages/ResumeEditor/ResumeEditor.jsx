@@ -15,14 +15,18 @@ import getResumeFileName from "../../utils/getResumeFileName.js";
 
 function ResumeEditor() {
   const { id } = useParams();
+
   return <ResumeEditorContent key={id} id={id} />;
 }
 
 function ResumeEditorContent({ id }) {
   const operationInProgressRef = useRef(false);
   const summaryGenerationInProgressRef = useRef(false);
-  const [isPreparingPDF, setIsPreparingPDF] = useState(false);
   const editorRef = useRef(null);
+
+  const [isPreparingPDF, setIsPreparingPDF] = useState(false);
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [draftTitle, setDraftTitle] = useState("");
 
   const {
     resume,
@@ -38,6 +42,10 @@ function ResumeEditorContent({ id }) {
     id,
     operationInProgressRef,
   });
+
+  const hasUnconfirmedTitleChanges =
+    isEditingTitle &&
+    draftTitle.trim() !== (resume?.title || "Untitled Resume").trim();
 
   const { addSectionEntry, updateSectionEntry, removeSectionEntry } =
     useResumeSections(setResume);
@@ -90,7 +98,11 @@ function ResumeEditorContent({ id }) {
   });
 
   const handleManualSave = () => {
-    if (summaryGenerationInProgressRef.current) {
+    if (
+      isEditingTitle ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
       return;
     }
 
@@ -99,6 +111,7 @@ function ResumeEditorContent({ id }) {
 
   const handleDownloadPDF = async () => {
     if (
+      isEditingTitle ||
       isLoading ||
       error ||
       !resume ||
@@ -157,11 +170,13 @@ function ResumeEditorContent({ id }) {
 
   const handleTemplateChange = (selectedTemplate) => {
     if (
+      isEditingTitle ||
       summaryGenerationInProgressRef.current ||
       operationInProgressRef.current
     ) {
       return;
     }
+
     const supportedTemplates = ["professional"];
 
     if (!supportedTemplates.includes(selectedTemplate)) {
@@ -216,6 +231,11 @@ function ResumeEditorContent({ id }) {
       <ResumeEditorHeader
         title={resume?.title}
         onTitleChange={handleTitleChange}
+        isEditingTitle={isEditingTitle}
+        setIsEditingTitle={setIsEditingTitle}
+        draftTitle={draftTitle}
+        setDraftTitle={setDraftTitle}
+        hasUnconfirmedTitleChanges={hasUnconfirmedTitleChanges}
         isTitleEditDisabled={
           isLoading || Boolean(error) || !resume || isOperationPending
         }
@@ -226,12 +246,23 @@ function ResumeEditorContent({ id }) {
         isPreparingPDF={isPreparingPDF}
         hasUnsavedChanges={hasUnsavedChanges}
         saveError={saveError}
-        isSaveDisabled={isLoading || !resume || isOperationPending}
+        isSaveDisabled={
+          isLoading ||
+          Boolean(error) ||
+          !resume ||
+          isOperationPending ||
+          isEditingTitle
+        }
         isDownloadDisabled={
-          isLoading || Boolean(error) || !resume || isOperationPending
+          isLoading ||
+          Boolean(error) ||
+          !resume ||
+          isOperationPending ||
+          isEditingTitle
         }
         isResumeReady={!isLoading && !error && Boolean(resume)}
       />
+
       {isLoading ? (
         <div className="editor-status-wrapper">
           <div className="editor-loading" role="status">
@@ -240,6 +271,7 @@ function ResumeEditorContent({ id }) {
               className="editor-spinner"
               aria-hidden="true"
             />
+
             <h3>Loading your resume...</h3>
             <p>Please wait a moment</p>
           </div>
@@ -252,8 +284,10 @@ function ResumeEditorContent({ id }) {
               className="editor-error-icon"
               aria-hidden="true"
             />
+
             <h3>Unable to load resume</h3>
             <p role="alert">{error || "No resume data available"}</p>
+
             <button
               type="button"
               className="editor-retry-button"
@@ -271,9 +305,14 @@ function ResumeEditorContent({ id }) {
               <h2>Resume Details</h2>
               <p>Build your professional resume.</p>
             </div>
+
             <fieldset
               className="editor-form-fieldset"
-              disabled={isGeneratingSummary || isPreparingPDF}
+              disabled={
+                isGeneratingSummary ||
+                isPreparingPDF ||
+                isEditingTitle
+              }
             >
               <ResumeEditorForm
                 resume={resume}
@@ -287,19 +326,23 @@ function ResumeEditorContent({ id }) {
                 onGenerateSummary={handleGenerateSummary}
                 isGeneratingSummary={isGeneratingSummary}
                 summaryError={summaryError}
-                isSummaryGenerationDisabled={isOperationPending}
+                isSummaryGenerationDisabled={
+                  isOperationPending || isEditingTitle
+                }
                 onAddSectionEntry={addSectionEntry}
                 onUpdateSectionEntry={updateSectionEntry}
                 onRemoveSectionEntry={removeSectionEntry}
               />
             </fieldset>
           </section>
+
           <ResumePreview
             resume={resume}
             onTemplateChange={handleTemplateChange}
           />
         </main>
       )}
+
       <UnsavedChangesModal
         isOpen={isNavigationBlocked}
         onSaveAndLeave={handleSaveAndLeave}
@@ -317,4 +360,5 @@ function ResumeEditorContent({ id }) {
     </div>
   );
 }
+
 export default ResumeEditor;

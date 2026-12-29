@@ -1,6 +1,5 @@
 import "./ResumeEditorHeader.css";
-import { useState, useRef, useEffect } from "react";
-import { Pencil, Check, X } from "lucide-react";
+import { useRef, useEffect } from "react";
 import {
   ArrowLeft,
   Save,
@@ -9,10 +8,19 @@ import {
   CheckCircle2,
   CircleDot,
   CircleAlert,
+  Pencil,
+  Check,
+  X,
 } from "lucide-react";
+
 function ResumeEditorHeader({
   title,
   onTitleChange,
+  isEditingTitle,
+  setIsEditingTitle,
+  draftTitle,
+  setDraftTitle,
+  hasUnconfirmedTitleChanges,
   isTitleEditDisabled,
   onBack,
   onSave,
@@ -25,23 +33,24 @@ function ResumeEditorHeader({
   isDownloadDisabled,
   isResumeReady,
 }) {
-  const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [draftTitle, setDraftTitle] = useState("");
   const titleInputRef = useRef(null);
 
-  const displayTitle = title || "Untitled Resume";
+  const displayTitle = title?.trim() || "Untitled Resume";
 
   const isUntitledResume =
-    displayTitle.trim().toLowerCase() === "untitled resume";
+    displayTitle.toLowerCase() === "untitled resume";
 
   const isTitleValid =
-    draftTitle.trim().length > 0 && draftTitle.trim().length <= 100;
+    draftTitle.trim().length > 0 &&
+    draftTitle.trim().length <= 100;
 
   const handleStartTitleEdit = () => {
     if (isTitleEditDisabled) return;
+
     setDraftTitle(displayTitle);
     setIsEditingTitle(true);
   };
+
   useEffect(() => {
     if (isEditingTitle && titleInputRef.current) {
       titleInputRef.current.focus();
@@ -51,23 +60,30 @@ function ResumeEditorHeader({
 
   const handleConfirmTitle = () => {
     if (!isTitleValid || isTitleEditDisabled) return;
+
     const wasUpdated = onTitleChange(draftTitle.trim());
+
     if (wasUpdated) {
       setIsEditingTitle(false);
       setDraftTitle("");
     }
   };
+
   const handleCancelTitleEdit = () => {
+    if (isTitleEditDisabled) return;
+
     setIsEditingTitle(false);
     setDraftTitle("");
   };
 
   const handleTitleKeyDown = (event) => {
     if (event.nativeEvent.isComposing) return;
+
     if (event.key === "Enter") {
       event.preventDefault();
       handleConfirmTitle();
     }
+
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
@@ -88,6 +104,16 @@ function ResumeEditorHeader({
       statusText = saveError;
       statusClass = "is-error";
       StatusIcon = CircleAlert;
+    } else if (isEditingTitle) {
+      statusText = hasUnconfirmedTitleChanges
+        ? "Confirm or cancel your title changes"
+        : "Editing resume title";
+
+      statusClass = hasUnconfirmedTitleChanges
+        ? "is-unsaved"
+        : "";
+
+      StatusIcon = Pencil;
     } else if (hasUnsavedChanges) {
       statusText = "Unsaved changes";
       statusClass = "is-unsaved";
@@ -98,6 +124,7 @@ function ResumeEditorHeader({
       StatusIcon = CheckCircle2;
     }
   }
+
   return (
     <header className="resume-editor-header">
       <div className="editor-header-left">
@@ -110,6 +137,7 @@ function ResumeEditorHeader({
         >
           <ArrowLeft size={22} />
         </button>
+
         <div className="editor-header-info">
           <div className="editor-title-row">
             {isEditingTitle ? (
@@ -119,11 +147,14 @@ function ResumeEditorHeader({
                   type="text"
                   className="editor-title-input"
                   value={draftTitle}
-                  onChange={(event) => setDraftTitle(event.target.value)}
+                  onChange={(event) =>
+                    setDraftTitle(event.target.value)
+                  }
                   onKeyDown={handleTitleKeyDown}
                   maxLength={100}
                   placeholder="Enter resume title"
                   aria-label="Resume title"
+                  aria-invalid={!isTitleValid}
                   disabled={isTitleEditDisabled}
                 />
 
@@ -142,6 +173,7 @@ function ResumeEditorHeader({
                   type="button"
                   className="editor-title-action editor-title-cancel"
                   onClick={handleCancelTitleEdit}
+                  disabled={isTitleEditDisabled}
                   aria-label="Cancel title editing"
                   title="Cancel editing"
                 >
@@ -180,7 +212,9 @@ function ResumeEditorHeader({
             {StatusIcon && (
               <StatusIcon
                 size={14}
-                className={isSaving ? "editor-save-spinner" : undefined}
+                className={
+                  isSaving ? "editor-save-spinner" : undefined
+                }
                 aria-hidden="true"
               />
             )}
@@ -189,12 +223,18 @@ function ResumeEditorHeader({
           </p>
         </div>
       </div>
+
       <div className="editor-header-actions">
         <button
           type="button"
           className="editor-save-button"
           onClick={onSave}
-          disabled={isSaveDisabled || isSaving || !hasUnsavedChanges}
+          disabled={
+            isSaveDisabled ||
+            isSaving ||
+            isEditingTitle ||
+            !hasUnsavedChanges
+          }
           aria-busy={isSaving}
         >
           {isSaving ? (
@@ -206,13 +246,19 @@ function ResumeEditorHeader({
           ) : (
             <Save size={18} aria-hidden="true" />
           )}
+
           <span>{isSaving ? "Saving..." : "Save"}</span>
         </button>
+
         <button
           type="button"
           className="editor-download-button"
           onClick={onDownload}
-          disabled={isDownloadDisabled || isPreparingPDF}
+          disabled={
+            isDownloadDisabled ||
+            isPreparingPDF ||
+            isEditingTitle
+          }
           aria-busy={isPreparingPDF}
         >
           {isPreparingPDF ? (
@@ -224,7 +270,10 @@ function ResumeEditorHeader({
           ) : (
             <Download size={18} aria-hidden="true" />
           )}
-          <span>{isPreparingPDF ? "Preparing PDF..." : "Download PDF"}</span>
+
+          <span>
+            {isPreparingPDF ? "Preparing PDF..." : "Download PDF"}
+          </span>
         </button>
       </div>
     </header>

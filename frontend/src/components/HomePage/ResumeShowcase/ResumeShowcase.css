@@ -1,6 +1,6 @@
 .resume-showcase {
   width: 100%;
-  padding: 90px 60px;
+  padding: 70px 60px;
   background-color: #ffffff;
 }
 
@@ -136,30 +136,4 @@
   .template-image{
     height: 380px;
   }
-}
-
-.showcase-action{
-  display: flex;
-  justify-content: center;
-  margin-top: 45px;
-}
-
-.showcase-button{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 26px;
-   background-color: #16a34a;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.showcase-button:hover{
-  background-color: #15803d;
-  transform: translateY(-3px);
 }

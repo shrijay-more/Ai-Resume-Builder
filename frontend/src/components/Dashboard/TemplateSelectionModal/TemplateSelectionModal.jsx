@@ -1,27 +1,7 @@
 import "./TemplateSelectionModal.css";
 import { useState, useEffect, useRef } from "react";
 import { X, FileText, CheckCircle2, ArrowRight } from "lucide-react";
-
-const templates = [
-  {
-    id: "professional",
-    name: "Professional",
-    description: "Clean, structured and professional.",
-    available: true,
-  },
-  {
-    id: "modern",
-    name: "Modern",
-    description: "A contemporary resume design.",
-    available: false,
-  },
-  {
-    id: "minimal",
-    name: "Minimal",
-    description: "A simple and elegant layout.",
-    available: false,
-  },
-];
+import { templates } from "../../../constants/resumeTemplates";
 
 function TemplateSelectionModal({
   onClose,
@@ -95,9 +75,16 @@ function TemplateSelectionModal({
             onClick={() => setSelectedTemplate(template.id)}
           >
             <div className="template-option-preview">
-              <FileText size={64} strokeWidth={1.2}></FileText>
+              {template.preview ? (
+                <img
+                  src={template.preview}
+                  alt={`${template.name} resume template preview`}
+                  className="template-preview-image"
+                />
+              ) : (
+                <FileText size={64} strokeWidth={1.2} aria-hidden="true" />
+              )}
             </div>
-
             <div className="template-option-details">
               <div className="template-option-heading">
                 <h3>{template.name}</h3>

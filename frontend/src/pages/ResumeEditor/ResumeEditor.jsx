@@ -1,7 +1,7 @@
 import "./ResumeEditor.css";
 import { useParams } from "react-router-dom";
 import { RefreshCw, LoaderCircle, CircleAlert } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
 import ResumePreview from "../../components/ResumeEditor/ResumePreview/ResumePreview.jsx";
@@ -20,6 +20,8 @@ function ResumeEditor() {
 function ResumeEditorContent({ id }) {
   const operationInProgressRef = useRef(false);
   const summaryGenerationInProgressRef = useRef(false);
+  const [isPreparingPDF, setIsPreparingPDF] = useState(false);
+  const editorRef = useRef(null);
 
   const {
     resume,
@@ -65,7 +67,11 @@ function ResumeEditorContent({ id }) {
     });
 
   const isOperationPending =
-    isSaving || isUploadingPicture || isRemovingPicture || isGeneratingSummary;
+    isSaving ||
+    isUploadingPicture ||
+    isRemovingPicture ||
+    isGeneratingSummary ||
+    isPreparingPDF;
 
   const {
     isNavigationBlocked,
@@ -90,21 +96,58 @@ function ResumeEditorContent({ id }) {
     return handleSave();
   };
 
-  const handleDownloadPDF = () => {
+  const handleDownloadPDF = async () => {
     if (
       isLoading ||
       error ||
       !resume ||
+      !editorRef.current ||
       operationInProgressRef.current ||
       summaryGenerationInProgressRef.current
     ) {
       return;
     }
 
-    window.print();
+    operationInProgressRef.current = true;
+    setIsPreparingPDF(true);
+
+    let timeoutId;
+
+    try {
+      const images = Array.from(
+        editorRef.current.querySelectorAll(".resume-preview-document img"),
+      );
+
+      await Promise.race([
+        Promise.all(images.map((image) => image.decode())),
+        new Promise((_, reject) => {
+          timeoutId = setTimeout(() => {
+            reject(new Error("Image loading timed out"));
+          }, 5000);
+        }),
+      ]);
+
+      window.print();
+    } catch {
+      const shouldContinue = window.confirm(
+        "Some resume images could not be loaded. Do you want to continue exporting the PDF?",
+      );
+
+      if (shouldContinue) {
+        window.print();
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      operationInProgressRef.current = false;
+      setIsPreparingPDF(false);
+    }
   };
+
   const handleTemplateChange = (selectedTemplate) => {
-    if (summaryGenerationInProgressRef.current) {
+    if (
+      summaryGenerationInProgressRef.current ||
+      operationInProgressRef.current
+    ) {
       return;
     }
     const supportedTemplates = ["professional"];
@@ -130,13 +173,14 @@ function ResumeEditorContent({ id }) {
   };
 
   return (
-    <div className="resume-editor">
+    <div className="resume-editor" ref={editorRef}>
       <ResumeEditorHeader
         title={resume?.title}
         onBack={handleBack}
         onSave={handleManualSave}
         onDownload={handleDownloadPDF}
         isSaving={isSaving}
+        isPreparingPDF={isPreparingPDF}
         hasUnsavedChanges={hasUnsavedChanges}
         saveError={saveError}
         isSaveDisabled={isLoading || !resume || isOperationPending}
@@ -153,7 +197,6 @@ function ResumeEditorContent({ id }) {
               className="editor-spinner"
               aria-hidden="true"
             />
-
             <h3>Loading your resume...</h3>
             <p>Please wait a moment</p>
           </div>
@@ -166,10 +209,8 @@ function ResumeEditorContent({ id }) {
               className="editor-error-icon"
               aria-hidden="true"
             />
-
             <h3>Unable to load resume</h3>
             <p role="alert">{error || "No resume data available"}</p>
-
             <button
               type="button"
               className="editor-retry-button"
@@ -189,7 +230,7 @@ function ResumeEditorContent({ id }) {
             </div>
             <fieldset
               className="editor-form-fieldset"
-              disabled={isGeneratingSummary}
+              disabled={isGeneratingSummary || isPreparingPDF}
             >
               <ResumeEditorForm
                 resume={resume}

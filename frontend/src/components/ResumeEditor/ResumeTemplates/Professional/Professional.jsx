@@ -18,17 +18,17 @@ function Professional({ resume }) {
   const professionalLinks = [
     {
       label: "LinkedIn",
-      url: profile.linkedinUrl,
+      url: getSafeUrl(profile.linkedinUrl),
     },
     {
       label: "GitHub",
-      url: profile.githubUrl,
+      url: getSafeUrl(profile.githubUrl),
     },
     {
       label: "Portfolio",
-      url: profile.portfolioUrl,
+      url: getSafeUrl(profile.portfolioUrl),
     },
-  ].filter((link) => link.url?.trim());
+  ].filter((link) => Boolean(link.url));
 
   // Education Section
   const visibleEducation = (resume?.education || []).filter(
@@ -60,10 +60,10 @@ function Professional({ resume }) {
       project.projectName?.trim() ||
       project.description?.trim() ||
       project.technologies?.some((technology) => technology.trim()) ||
-      project.githubUrl?.trim() ||
-      project.liveProjectUrl?.trim() ||
-      project.startDate ||
-      project.endDate,
+      getSafeUrl(project.githubUrl) ||
+      getSafeUrl(project.liveProjectUrl) ||
+      formatResumeDate(project.startDate) ||
+      formatResumeDate(project.endDate),
   );
 
   const visibleSkills = (resume.skills || [])

@@ -53,6 +53,27 @@
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
 }
 
+.personal-details-field input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+.personal-details-field input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.personal-details-field input[aria-invalid="true"]:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.personal-details-field-error {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #dc2626;
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 480px) {
   .personal-details-form {
     padding: 16px;

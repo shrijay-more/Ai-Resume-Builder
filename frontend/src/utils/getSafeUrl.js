@@ -1,15 +1,33 @@
 function getSafeUrl(value) {
-    const trimmedValue = value?.trim();
+  if (typeof value !== "string") {
+    return "";
+  }
 
-    if (!trimmedValue) return "";
+  const trimmedValue = value.trim();
 
-    try {
-      const url = new URL(trimmedValue);
+  if (!trimmedValue) {
+    return "";
+  }
 
-      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-    } catch {
+  if (!/^https?:\/\//i.test(trimmedValue)) {
+    return "";
+  }
+
+  try {
+    const url = new URL(trimmedValue);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
       return "";
     }
+
+    if (url.username || url.password) {
+      return "";
+    }
+
+    return url.href;
+  } catch {
+    return "";
+  }
 }
 
-export default getSafeUrl
+export default getSafeUrl;

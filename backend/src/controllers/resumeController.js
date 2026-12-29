@@ -12,6 +12,8 @@ import {
   arraySectionFields,
   resumeLimits,
 } from "../constants/Fields.js";
+import isValidUrl from "../utils/isValidUrl.js";
+
 const getEntryFieldMaxLength = (field) => {
   if (field === "description") {
     return resumeLimits.entryFields.description;
@@ -233,12 +235,17 @@ export const updateResume = async (req, res) => {
             message: `${field} must be a string`,
           });
         }
-
         const maxLength = resumeLimits.profile[field];
         if (value.length > maxLength) {
           return res.status(400).json({
             success: false,
             message: `${field} must not exceed ${maxLength} characters`,
+          });
+        }
+        if (field.endsWith("Url") && !isValidUrl(value)) {
+          return res.status(400).json({
+            success: false,
+            message: `${field} must be a valid HTTP or HTTPS URL without embedded credentials`,
           });
         }
       }
@@ -342,11 +349,16 @@ export const updateResume = async (req, res) => {
             }
             if (expectedType === "string") {
               const maxLength = getEntryFieldMaxLength(field);
-
               if (value.length > maxLength) {
                 return res.status(400).json({
                   success: false,
                   message: `${field} in ${section} entry ${index + 1} must not exceed ${maxLength} characters`,
+                });
+              }
+              if (field.endsWith("Url") && !isValidUrl(value)) {
+                return res.status(400).json({
+                  success: false,
+                  message: `${field} in ${section} entry ${index + 1} must be a valid HTTP or HTTPS URL without embedded credentials`,
                 });
               }
             }

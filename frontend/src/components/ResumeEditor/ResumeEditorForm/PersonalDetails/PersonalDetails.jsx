@@ -1,5 +1,7 @@
 import "./PersonalDetails.css";
 import ProfilePicture from "./ProfilePicture/ProfilePicture.jsx";
+import isValidUrl from "../../../../utils/isValidUrl.js";
+import { useState } from "react";
 
 function PersonalDetails({
   profile,
@@ -11,6 +13,24 @@ function PersonalDetails({
   isSaving,
   pictureError,
 }) {
+  const [touchedFields, setTouchedFields] = useState({});
+
+  const handleUrlBlur = (field) => {
+    setTouchedFields((previous) => ({
+      ...previous,
+      [field]: true,
+    }));
+  };
+
+  const hasUrlError = (field) => {
+    return Boolean(touchedFields[field]) && !isValidUrl(profile[field] ?? "");
+  };
+
+  const linkedinUrlError = hasUrlError("linkedinUrl");
+  const githubUrlError = hasUrlError("githubUrl");
+  const portfolioUrlError = hasUrlError("portfolioUrl");
+  const urlErrorMessage =
+    "Enter a valid HTTP or HTTPS URL without embedded credentials.";
   return (
     <div className="personal-details-form">
       <ProfilePicture
@@ -101,14 +121,25 @@ function PersonalDetails({
         </div>
       </div>
       <div className="personal-details-field">
-        <label htmlFor="linkedinUrl">linkedIn URL</label>
+        <label htmlFor="linkedinUrl">LinkedIn URL</label>
+
         <input
           type="url"
           id="linkedinUrl"
           value={profile.linkedinUrl || ""}
           onChange={(e) => onChange("linkedinUrl", e.target.value)}
+          onBlur={() => handleUrlBlur("linkedinUrl")}
+          aria-invalid={linkedinUrlError}
+          aria-describedby={linkedinUrlError ? "linkedinUrl-error" : undefined}
+          maxLength={2048}
           placeholder="https://linkedin.com/in/username"
         />
+
+        {linkedinUrlError && (
+          <p id="linkedinUrl-error" className="personal-details-field-error">
+            {urlErrorMessage}
+          </p>
+        )}
       </div>
       <div className="personal-details-field">
         <label htmlFor="githubUrl">GitHub URL</label>
@@ -117,11 +148,20 @@ function PersonalDetails({
           type="url"
           id="githubUrl"
           value={profile.githubUrl || ""}
-          onChange={(event) => onChange("githubUrl", event.target.value)}
+          onChange={(e) => onChange("githubUrl", e.target.value)}
+          onBlur={() => handleUrlBlur("githubUrl")}
+          aria-invalid={githubUrlError}
+          aria-describedby={githubUrlError ? "githubUrl-error" : undefined}
+          maxLength={2048}
           placeholder="https://github.com/username"
         />
-      </div>
 
+        {githubUrlError && (
+          <p id="githubUrl-error" className="personal-details-field-error">
+            {urlErrorMessage}
+          </p>
+        )}
+      </div>
       <div className="personal-details-field">
         <label htmlFor="portfolioUrl">Portfolio URL</label>
 
@@ -129,9 +169,21 @@ function PersonalDetails({
           type="url"
           id="portfolioUrl"
           value={profile.portfolioUrl || ""}
-          onChange={(event) => onChange("portfolioUrl", event.target.value)}
+          onChange={(e) => onChange("portfolioUrl", e.target.value)}
+          onBlur={() => handleUrlBlur("portfolioUrl")}
+          aria-invalid={portfolioUrlError}
+          aria-describedby={
+            portfolioUrlError ? "portfolioUrl-error" : undefined
+          }
+          maxLength={2048}
           placeholder="https://yourportfolio.com"
         />
+
+        {portfolioUrlError && (
+          <p id="portfolioUrl-error" className="personal-details-field-error">
+            {urlErrorMessage}
+          </p>
+        )}
       </div>
     </div>
   );

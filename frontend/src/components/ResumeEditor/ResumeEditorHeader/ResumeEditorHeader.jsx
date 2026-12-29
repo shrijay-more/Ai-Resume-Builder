@@ -14,6 +14,7 @@ function ResumeEditorHeader({
   onSave,
   onDownload,
   isSaving,
+  isPreparingPDF,
   hasUnsavedChanges,
   saveError,
   isSaveDisabled,
@@ -98,10 +99,19 @@ function ResumeEditorHeader({
           type="button"
           className="editor-download-button"
           onClick={onDownload}
-          disabled={isDownloadDisabled}
+          disabled={isDownloadDisabled || isPreparingPDF}
+          aria-busy={isPreparingPDF}
         >
-          <Download size={18} aria-hidden="true" />
-          <span>Download PDF</span>
+          {isPreparingPDF ? (
+            <LoaderCircle
+              size={18}
+              className="editor-save-spinner"
+              aria-hidden="true"
+            />
+          ) : (
+            <Download size={18} aria-hidden="true" />
+          )}
+          <span>{isPreparingPDF ? "Preparing PDF..." : "Download PDF"}</span>
         </button>
       </div>
     </header>

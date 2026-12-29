@@ -2,15 +2,16 @@ import { useState, useEffect } from "react";
 import API from "../../../services/api.js";
 import prepareResumePayload from "../../../utils/prepareResumePayload.js";
 import reconcileSavedResume from "../../../utils/reconcileResume.js";
+import validateResumeUrls from "../../../utils/validateResumeUrls.js";
 
 function useResumeData({ id, operationInProgressRef }) {
-  
   const [resume, setResume] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
-  const [saveError, setSaveError] = useState("");
+  const [apiSaveError, setApiSaveError] = useState("");
+  const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [savedSnapshot, setSavedSnapshot] = useState(null);
 
   const currentSnapshot = resume
@@ -20,6 +21,11 @@ function useResumeData({ id, operationInProgressRef }) {
     currentSnapshot !== null &&
     savedSnapshot !== null &&
     currentSnapshot !== savedSnapshot;
+
+  const validationError =
+    resume && showValidationErrors ? validateResumeUrls(resume) : "";
+
+  const saveError = hasUnsavedChanges ? validationError || apiSaveError : "";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,7 +40,8 @@ function useResumeData({ id, operationInProgressRef }) {
         setResume(loadedResume);
         setSavedSnapshot(JSON.stringify(prepareResumePayload(loadedResume)));
         setError("");
-        setSaveError("");
+        setApiSaveError("");
+        setShowValidationErrors(false);
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
@@ -67,10 +74,16 @@ function useResumeData({ id, operationInProgressRef }) {
       return false;
     }
 
+    const urlValidationError = validateResumeUrls(resume);
+    setApiSaveError("");
+    if (urlValidationError) {
+      setShowValidationErrors(true);
+      return false;
+    }
+
+    setShowValidationErrors(false);
     operationInProgressRef.current = true;
     setIsSaving(true);
-    setSaveError("");
-
     try {
       const payload = prepareResumePayload(resume);
 
@@ -86,7 +99,7 @@ function useResumeData({ id, operationInProgressRef }) {
 
       return true;
     } catch (error) {
-      setSaveError(
+      setApiSaveError(
         error.response?.data?.message ||
           "Failed to save resume. Please try again.",
       );

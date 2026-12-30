@@ -1,6 +1,6 @@
 import "./ResumeEditor.css";
 import { useParams } from "react-router-dom";
-import { RefreshCw, LoaderCircle, CircleAlert } from "lucide-react";
+import { RefreshCw, LoaderCircle, CircleAlert, Bot } from "lucide-react";
 import { useRef, useState } from "react";
 import ResumeEditorHeader from "../../components/ResumeEditor/ResumeEditorHeader/ResumeEditorHeader.jsx";
 import ResumeEditorForm from "../../components/ResumeEditor/ResumeEditorForm/ResumeEditorForm.jsx";
@@ -8,11 +8,15 @@ import ResumePreview from "../../components/ResumeEditor/ResumePreview/ResumePre
 import UnsavedChangesModal from "../../components/ResumeEditor/UnsavecChangesModal/UnsavedChangesModal.jsx";
 import useResumeSections from "./hooks/useResumeSections.js";
 import useResumeData from "./hooks/useResumeData.js";
+import useResumeChat from "./hooks/useResumeChat.js";
+import ResumeAssistant from "../../components/ResumeEditor/ResumeEditorForm/ResumeAssistant/ResumeAssistant.jsx";
 import useProfilePicture from "./hooks/useProfilePicture.js";
 import useSummaryGeneration from "./hooks/useSummaryGeneration.js";
 import useEditorNavigation from "./hooks/useEditorNavigation.js";
 import getResumeFileName from "../../utils/getResumeFileName.js";
 import { isSupportedResumeTemplate } from "../../constants/resumeTemplates.js";
+const isAssistantEnabled = import.meta.env.VITE_RESUME_CHAT_ENABLED === "true";
+
 function ResumeEditor() {
   const { id } = useParams();
 
@@ -23,10 +27,13 @@ function ResumeEditorContent({ id }) {
   const operationInProgressRef = useRef(false);
   const summaryGenerationInProgressRef = useRef(false);
   const editorRef = useRef(null);
+  const assistantButtonRef = useRef(null);
 
   const [isPreparingPDF, setIsPreparingPDF] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
+  const [assistantView, setAssistantView] = useState("closed");
+  const [isSavingForAssistant, setIsSavingForAssistant] = useState(false);
 
   const {
     resume,
@@ -80,7 +87,8 @@ function ResumeEditorContent({ id }) {
     isUploadingPicture ||
     isRemovingPicture ||
     isGeneratingSummary ||
-    isPreparingPDF;
+    isPreparingPDF ||
+    isSavingForAssistant;
 
   const {
     isNavigationBlocked,
@@ -96,6 +104,90 @@ function ResumeEditorContent({ id }) {
     operationInProgressRef,
     summaryGenerationInProgressRef,
   });
+
+  const isResumeReady = !isLoading && !error && Boolean(resume);
+
+  const isAssistantBusy =
+    isOperationPending || isEditingTitle || isNavigationBlocked;
+
+  const canSendToAssistant =
+    isAssistantEnabled &&
+    isResumeReady &&
+    assistantView === "open" &&
+    !hasUnsavedChanges &&
+    !isAssistantBusy;
+
+  // This hook stays mounted when the assistant is closed or minimized.
+  // ResumeEditorContent is keyed by resume ID, so switching resumes clears it.
+  const chat = useResumeChat({
+    resumeId: id,
+    canSend: canSendToAssistant,
+  });
+
+  const handleOpenAssistant = () => {
+    if (
+      !isAssistantEnabled ||
+      !isResumeReady ||
+      isAssistantBusy ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
+      return;
+    }
+
+    if (assistantView === "open") return;
+
+    setAssistantView(hasUnsavedChanges ? "save" : "open");
+  };
+
+  const handleCloseAssistant = () => {
+    setAssistantView("closed");
+    assistantButtonRef.current?.focus();
+  };
+
+  const handleSaveForAssistant = async () => {
+    if (
+      !isAssistantEnabled ||
+      !isResumeReady ||
+      isAssistantBusy ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
+      return;
+    }
+
+    if (!hasUnsavedChanges) {
+      setAssistantView((previous) => (previous === "save" ? "open" : previous));
+      return;
+    }
+
+    setIsSavingForAssistant(true);
+
+    try {
+      const success = await handleSave();
+
+      if (success) {
+        // Do not reopen the window if the user closed it during the save.
+        setAssistantView((previous) =>
+          previous === "save" ? "open" : previous,
+        );
+      }
+    } finally {
+      setIsSavingForAssistant(false);
+    }
+  };
+
+  const handleAssistantSend = (message) => {
+    if (
+      !canSendToAssistant ||
+      operationInProgressRef.current ||
+      summaryGenerationInProgressRef.current
+    ) {
+      return Promise.resolve(false);
+    }
+
+    return chat.sendMessage(message);
+  };
 
   const handleManualSave = () => {
     if (
@@ -296,13 +388,38 @@ function ResumeEditorContent({ id }) {
         <main className="editor-workspace">
           <section className="editor-form-panel">
             <div className="editor-panel-heading">
-              <h2>Resume Details</h2>
-              <p>Build your professional resume.</p>
+              <div className="editor-panel-heading-copy">
+                <h2>Resume Details</h2>
+                <p>Build your professional resume.</p>
+              </div>
+
+              {isAssistantEnabled && (
+                <button
+                  ref={assistantButtonRef}
+                  type="button"
+                  className="editor-assistant-button"
+                  onClick={handleOpenAssistant}
+                  disabled={isAssistantBusy}
+                  aria-label="Open AI Resume Assistant"
+                  aria-expanded={
+                    assistantView === "open" || assistantView === "save"
+                  }
+                  title="AI Resume Assistant"
+                >
+                  <Bot size={22} aria-hidden="true" />
+                  <span>AI Chat</span>
+                </button>
+              )}
             </div>
 
             <fieldset
               className="editor-form-fieldset"
-              disabled={isGeneratingSummary || isPreparingPDF || isEditingTitle}
+              disabled={
+                isGeneratingSummary ||
+                isPreparingPDF ||
+                isEditingTitle ||
+                isSavingForAssistant
+              }
             >
               <ResumeEditorForm
                 resume={resume}
@@ -331,6 +448,28 @@ function ResumeEditorContent({ id }) {
             onTemplateChange={handleTemplateChange}
           />
         </main>
+      )}
+
+      {isAssistantEnabled && isResumeReady && (
+        <ResumeAssistant
+          view={assistantView}
+          onClose={handleCloseAssistant}
+          onMinimize={() => setAssistantView("minimized")}
+          onExpand={handleOpenAssistant}
+          onSave={handleSaveForAssistant}
+          messages={chat.messages}
+          pendingMessage={chat.pendingMessage}
+          isSending={chat.isSending}
+          chatError={chat.chatError}
+          onSend={handleAssistantSend}
+          onClear={chat.clearChat}
+          hasUnsavedChanges={hasUnsavedChanges}
+          isSaving={isSaving}
+          isBusy={isAssistantBusy}
+          isEditingTitle={isEditingTitle}
+          saveError={saveError}
+          canSend={canSendToAssistant}
+        />
       )}
 
       <UnsavedChangesModal

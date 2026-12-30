@@ -85,3 +85,19 @@ export const descriptionImprovementLimiter = createLimiter({
   keyGenerator: (req) => String(req.user._id),
   message: "Description improvement limit reached. Please try again later.",
 });
+
+export const resumeChatLimiter = createLimiter({
+  windowMs: HOUR,
+  limit: 20,
+  keyGenerator: (req) => String(req.user._id),
+  message:
+    "AI chat limit reached. Please try again later.",
+});
+
+export const resumeChatGlobalLimiter = createLimiter({
+  windowMs: MINUTE,
+  limit: 10,
+  keyGenerator: () => "resume-chat-global",
+  message:
+    "The AI assistant is currently busy. Please try again shortly.",
+});

@@ -1,11 +1,16 @@
 import express from "express";
 
 import { protect } from "../middleware/authMiddleware.js";
+
 import {
   summaryGenerationLimiter,
   descriptionImprovementLimiter,
+  resumeChatLimiter,
+  resumeChatGlobalLimiter,
 } from "../middleware/rateLimiters.js";
+
 import { improveDescription } from "../controllers/descriptionController.js";
+
 import {
   createResume,
   getUserResumes,
@@ -17,7 +22,10 @@ import {
 } from "../controllers/resumeController.js";
 
 import upload from "../config/multer.js";
+
 import { generateSummary } from "../controllers/aiController.js";
+
+import { chatWithResume } from "../controllers/resumeChatController.js";
 
 const router = express.Router();
 
@@ -38,7 +46,11 @@ router.post(
   uploadProfilePicture,
 );
 
-router.delete("/:id/profile-picture", protect, removeProfilePicture);
+router.delete(
+  "/:id/profile-picture",
+  protect,
+  removeProfilePicture,
+);
 
 router.post(
   "/:id/generate-summary",
@@ -52,6 +64,15 @@ router.post(
   protect,
   descriptionImprovementLimiter,
   improveDescription,
+);
+
+// AI Resume Assistant
+router.post(
+  "/:id/chat",
+  protect,
+  resumeChatLimiter,
+  resumeChatGlobalLimiter,
+  chatWithResume,
 );
 
 export default router;

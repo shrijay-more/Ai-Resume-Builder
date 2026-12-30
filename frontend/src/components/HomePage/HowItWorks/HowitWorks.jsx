@@ -16,7 +16,7 @@ const steps = [
     icon: Sparkles,
     title: "Build Your Resume",
     description:
-      "Organise your information, choose your resume layout and get an AI-powered professional summary.",
+      "Choose your resume layout, enhance summaries and descriptions with AI, and get personalized guidance from your AI Resume Assistant.",
   },
   {
     id: 3,

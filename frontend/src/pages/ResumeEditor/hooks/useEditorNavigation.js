@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { useNavigate, useBlocker } from "react-router-dom";
+import useAuth from "../../../context/useAuth";
+import { getStoredToken } from "../../../services/api";
 
 function useEditorNavigation({
   hasUnsavedChanges,
@@ -9,12 +11,17 @@ function useEditorNavigation({
   operationInProgressRef,
   summaryGenerationInProgressRef,
 }) {
+  const { token } = useAuth();
   const navigate = useNavigate();
   const saveAndLeaveRequestedRef = useRef(false);
   const shouldBlockNavigation = hasUnsavedChanges || isOperationPending;
 
-  const blocker = useBlocker(shouldBlockNavigation);
+  const shouldBlock = useCallback(
+    () => shouldBlockNavigation && Boolean(token) && getStoredToken() === token,
+    [shouldBlockNavigation, token],
+  );
 
+  const blocker = useBlocker(shouldBlock);
   useEffect(() => {
     if (!saveAndLeaveRequestedRef.current || isOperationPending) {
       return;
@@ -42,6 +49,7 @@ function useEditorNavigation({
     if (!shouldBlockNavigation) return;
 
     const handleBeforeUnload = (event) => {
+      if (!shouldBlock()) return;
       event.preventDefault();
       event.returnValue = true;
     };
@@ -51,7 +59,7 @@ function useEditorNavigation({
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [shouldBlockNavigation]);
+  }, [shouldBlockNavigation,shouldBlock]);
 
   const handleBack = () => {
     navigate("/dashboard");

@@ -6,7 +6,7 @@ import { useState } from "react";
 import GoogleAuth from "../../components/GoogleAuth/GoogleAuth.jsx";
 import getRedirectPath from "../../utils/getRedirectPath.js";
 function Login() {
-  const { login } = useAuth();
+  const { login, sessionMessage } = useAuth();
   const [rememberMe, setRememberMe] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -14,7 +14,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -48,6 +48,11 @@ function Login() {
           <h2>ResumeCraft</h2>
           <p>Welcome back! Please login to your account</p>
         </div>
+        {sessionMessage && (
+          <p className="login-session-message" role="alert">
+            {sessionMessage}
+          </p>
+        )}
         <form className="login-form" onSubmit={handleLogin}>
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
@@ -101,7 +106,7 @@ function Login() {
           {error && <p className="form-error">{error}</p>}
 
           <button type="submit" className="login-submit-btn" disabled={loading}>
-            {loading ? "Loggin in..." : "Login"}
+            {loading ? "Logging in..." : "Login"}
           </button>
           <div className="login-divider">
             <span>OR</span>

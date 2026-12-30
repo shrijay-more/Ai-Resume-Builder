@@ -38,7 +38,8 @@ export const protect = async (req, res, next) => {
     if (decoded.tokenVersion !== user.tokenVersion) {
       return res.status(401).json({
         success: false,
-        message: "Session expired. Please login again",
+        code: "SESSION_INVALIDATED",
+        message: "Your session is no longer active. Please login again.",
       });
     }
     // 4. Attach user to request

@@ -20,6 +20,20 @@ const generateToken = (user) => {
   return token;
 };
 
+const startNewSession = async (filter) => {
+  return User.findOneAndUpdate(
+    filter,
+    {
+      $inc: {
+        tokenVersion: 1,
+      },
+    },
+    {
+      returnDocument: "after",
+    },
+  );
+};
+
 export const registerUser = async (req, res) => {
   try {
     const { fullName, email, password } = req.body;
@@ -182,16 +196,28 @@ export const loginUser = async (req, res) => {
       throw new Error("JWT_SECRET is missing");
     }
 
-    const token = generateToken(user);
+    const sessionUser = await startNewSession({
+      _id: user._id,
+      authProvider: "local",
+      password: user.password,
+    });
+
+    if (!sessionUser) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password",
+      });
+    }
+    const token = generateToken(sessionUser);
     return res.status(200).json({
       success: true,
       message: "Login successful",
       token,
       user: {
-        id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-        authProvider: user.authProvider,
+        id: sessionUser._id,
+        fullName: sessionUser.fullName,
+        email: sessionUser.email,
+        authProvider: sessionUser.authProvider,
       },
     });
   } catch (error) {
@@ -294,9 +320,21 @@ export const googleLogin = async (req, res) => {
       });
     }
 
-    // 8. Generate our own JWT
-    const token = generateToken(user);
+    // 8. Start a new session and generate our own JWT
+    user = await startNewSession({
+      _id: user._id,
+      googleId: payload.sub,
+      authProvider: "google",
+    });
 
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Unable to establish Google login session",
+      });
+    }
+
+    const token = generateToken(user);
     // 9. Return response
     return res.status(200).json({
       success: true,
@@ -327,21 +365,30 @@ export const googleLogin = async (req, res) => {
 
 export const logoutUser = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
-    if (!user) {
-      return res.status(404).json({
+    const result = await User.updateOne(
+      {
+        _id: req.user._id,
+        tokenVersion: req.user.tokenVersion,
+      },
+      {
+        $inc: {
+          tokenVersion: 1,
+        },
+      },
+    );
+    if (result.matchedCount === 0) {
+      return res.status(401).json({
         success: false,
-        message: "user not found",
+        code: "SESSION_INVALIDATED",
+        message: "Your session is no longer active. Please login again.",
       });
     }
-    user.tokenVersion += 1;
-    await user.save();
     return res.status(200).json({
       success: true,
       message: "Logout successful",
     });
   } catch (error) {
-    console.error("Logout error", error.message);
+    console.error("Logout error:", error.message);
     return res.status(500).json({
       success: false,
       message: "Server error during logout",
@@ -500,15 +547,31 @@ export const resetPassword = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // 6. Update password and clear reset token
-    user.password = hashedPassword;
-    user.resetPasswordToken = null;
-    user.resetPasswordExpires = null;
+    const result = await User.updateOne(
+      {
+        _id: user._id,
+        authProvider: "local",
+        resetPasswordToken: hashedToken,
+        resetPasswordExpires: { $gt: new Date() },
+      },
+      {
+        $set: {
+          password: hashedPassword,
+          resetPasswordToken: null,
+          resetPasswordExpires: null,
+        },
+        $inc: {
+          tokenVersion: 1,
+        },
+      },
+    );
 
-    // 7. Invalidate existing sessions
-    user.tokenVersion += 1;
-
-    await user.save();
-
+    if (result.matchedCount === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid or expired password reset token",
+      });
+    }
     return res.status(200).json({
       success: true,
       message:

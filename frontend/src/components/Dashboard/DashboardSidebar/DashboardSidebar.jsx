@@ -35,16 +35,29 @@ function DashboardSidebar({ onLogout, isOpen, onClose }) {
       </div>
       <nav className="sidebar-navigation" aria-label="Workspace">
         <p className="sidebar-section-label">Workspace</p>
-        <NavLink to="/dashboard" end className="sidebar-link" onClick={onClose}>
+
+        <NavLink
+          to="/dashboard"
+          end
+          replace
+          className="sidebar-link"
+          onClick={onClose}
+        >
           <LayoutDashboard size={20} />
           <span>Dashboard</span>
         </NavLink>
-        <NavLink to="/templates" end className="sidebar-link" onClick={onClose}>
+
+        <NavLink
+          to="/templates"
+          end
+          replace
+          className="sidebar-link"
+          onClick={onClose}
+        >
           <LayoutTemplate size={20} />
           <span>Templates</span>
         </NavLink>
       </nav>
-
       <div className="sidebar-bottom">
         <Link to="/" className="sidebar-link">
           <House size={20} />

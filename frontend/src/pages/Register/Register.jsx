@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Register.css";
 import API from "../../services/api.js";
 import useAuth from "../../context/useAuth.js";
 import GoogleAuth from "../../components/GoogleAuth/GoogleAuth.jsx";
 
 function Register() {
+  const location = useLocation();
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -160,7 +161,10 @@ function Register() {
         </form>
 
         <p className="login-link">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account?{" "}
+          <Link to="/login" replace state={location.state}>
+            Login
+          </Link>
         </p>
       </div>
 

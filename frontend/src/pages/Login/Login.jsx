@@ -70,7 +70,15 @@ function Login() {
           <div className="form-group">
             <div className="password-label">
               <label htmlFor="password">Password</label>
-              <a href="/forgot-password">Forgot Password?</a>
+              <Link
+                to="/forgot-password"
+                state={{
+                  openedFromLogin: true,
+                  loginState: location.state,
+                }}
+              >
+                Forgot Password?
+              </Link>
             </div>
             <div className="password-input">
               <input
@@ -114,7 +122,10 @@ function Login() {
           <GoogleAuth rememberMe={rememberMe} />
         </form>
         <p className="register-link">
-          Don't have an account? <Link to="/register">Create Account</Link>
+          Don't have an account?{" "}
+          <Link to="/register" replace state={location.state}>
+            Create Account
+          </Link>
         </p>
       </div>
       <div className="login-banner">

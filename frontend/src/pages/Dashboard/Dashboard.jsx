@@ -44,7 +44,11 @@ function Dashboard() {
       const newResume = response.data.resume;
       setResumes((previousResumes) => [newResume, ...previousResumes]);
       setIsTemplateModalOpen(false);
-      navigate(`/resume/${newResume._id}/edit`);
+      navigate(`/resume/${newResume._id}/edit`, {
+        state: {
+          returnTo: "/dashboard",
+        },
+      });
     } catch (error) {
       setCreateError(
         error?.response?.data?.message ||
@@ -54,11 +58,13 @@ function Dashboard() {
       setIsCreating(false);
     }
   };
-
   const handleEditResume = (resumeId) => {
-    navigate(`/resume/${resumeId}/edit`);
+    navigate(`/resume/${resumeId}/edit`, {
+      state: {
+        returnTo: "/dashboard",
+      },
+    });
   };
-
   const handleDeleteResume = async (resumeId) => {
     if (deletingResumeId) return;
     const resumeToDelete = resumes.find((resume) => resume._id === resumeId);

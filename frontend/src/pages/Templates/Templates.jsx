@@ -24,7 +24,11 @@ function Templates() {
 
       const newResume = response.data.resume;
 
-      navigate(`/resume/${newResume._id}/edit`);
+      navigate(`/resume/${newResume._id}/edit`, {
+        state: {
+          returnTo: "/templates",
+        },
+      });
     } catch (error) {
       setCreateError(
         error.response?.data?.message ||
